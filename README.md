@@ -20,7 +20,7 @@ git clone https://github.com/sushovan-gh/evalgate-rag.git && cd evalgate-rag
 python3 -m venv .venv && . .venv/bin/activate
 make install-local    # pip install -e '.[dev,local,demo]'
 make local            # ingest eval/corpus into FAISS, serve POST /query on http://127.0.0.1:8080
-make demo             # second terminal: Streamlit UI on http://localhost:8501
+make demo             # second terminal: Streamlit UI on http://localhost:8503
 ```
 
 ```bash
@@ -31,7 +31,7 @@ make local-eval                                          # or in-process: evalga
 ```
 
 Prefer containers? `docker compose up` starts the API and the demo; the repository also opens
-in a dev container (`.devcontainer/`) with ports 8080 and 8501 forwarded. The demo's **Ask** tab
+in a dev container (`.devcontainer/`) with ports 8080 and 8503 forwarded. The demo's **Ask** tab
 shows the answer, cited chunks with scores, tokens and estimated AWS cost per query; the
 **Report** tab shows metrics against thresholds and baseline and can run a mock eval with a
 "bad PR" profile. Real local models (sentence-transformers embeddings, Ollama or any

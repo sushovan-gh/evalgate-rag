@@ -62,9 +62,9 @@ jobs:
       - name: Start local API and Streamlit demo
         run: |
           nohup evalgate-local serve --no-ingest --port 8080 > "$RUNNER_TEMP/api.log" 2>&1 &
-          nohup streamlit run demo/app.py --server.headless=true --server.port=8501 \
+          nohup streamlit run demo/app.py --server.headless=true --server.port=8503 \
             --browser.gatherUsageStats=false > "$RUNNER_TEMP/demo.log" 2>&1 &
-          for url in http://127.0.0.1:8080/healthz http://127.0.0.1:8501/_stcore/health; do
+          for url in http://127.0.0.1:8080/healthz http://127.0.0.1:8503/_stcore/health; do
             curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors "$url"
             echo
           done

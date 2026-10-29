@@ -3,7 +3,7 @@
 PYTHON ?= python3
 HOST ?= 127.0.0.1
 PORT ?= 8080
-DEMO_PORT ?= 8501
+DEMO_PORT ?= 8503
 TF_DIRS := infra/bootstrap infra/envs/dev infra/envs/prod $(wildcard infra/modules/*)
 
 .PHONY: help install install-local lint fmt test eval eval-degraded eval-baseline local local-ingest local-eval demo \
@@ -44,7 +44,7 @@ local: local-ingest ## Ingest, then serve the local query API on http://127.0.0.
 local-eval: ## Run the eval gate against local mode (FAISS + configured local providers)
 	evalgate run --mode local --out reports/local
 
-demo: ## Streamlit demo on http://localhost:8501 (uses the local API, else in-process)
+demo: ## Streamlit demo on http://localhost:8503 (uses the local API, else in-process)
 	streamlit run demo/app.py --server.headless=true --server.port=$(DEMO_PORT) --browser.gatherUsageStats=false
 
 docker-up: ## Build and start the API and demo containers

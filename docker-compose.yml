@@ -1,4 +1,4 @@
-# Local mode without AWS: `docker compose up`, then open http://localhost:8501.
+# Local mode without AWS: `docker compose up`, then open http://localhost:8503.
 # Generation through Ollama on the host:
 #   EVALGATE_GENERATION_PROVIDER=ollama EVALGATE_LLM_BASE_URL=http://host.docker.internal:11434/v1 docker compose up
 name: evalgate-rag
@@ -45,10 +45,10 @@ services:
       - demo/app.py
       - --server.headless=true
       - --server.address=0.0.0.0
-      - --server.port=8501
+      - --server.port=8503
       - --browser.gatherUsageStats=false
     ports:
-      - "127.0.0.1:8501:8501"
+      - "127.0.0.1:8503:8503"
     environment:
       EVALGATE_API_URL: http://api:8080
       EVALGATE_DEMO_TARGET: local-api
@@ -57,7 +57,7 @@ services:
         - CMD
         - python
         - -c
-        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2)
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8503/_stcore/health', timeout=2)
       interval: 10s
       timeout: 3s
       retries: 10

@@ -19,9 +19,9 @@ evalgate-local ingest              # sync eval/corpus into the index (incrementa
 evalgate-local query "How do I export a notebook?" --top-k 2 [--json]
 evalgate-local serve               # ingest, then serve on 127.0.0.1:8080 (--host, --port, --no-ingest)
 make local                         # ingest + serve
-make demo                          # Streamlit on :8501
+make demo                          # Streamlit on :8503
 make local-eval                    # evalgate run --mode local
-docker compose up                  # API on :8080 and demo on :8501, index in a named volume
+docker compose up                  # API on :8080 and demo on :8503, index in a named volume
 ```
 
 Ingestion is incremental: each document's SHA-256 is stored with the index, so unchanged files

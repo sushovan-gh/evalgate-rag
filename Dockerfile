@@ -1,4 +1,4 @@
-# Local mode image: FastAPI query API (port 8080) and Streamlit demo (port 8501).
+# Local mode image: FastAPI query API (port 8080) and Streamlit demo (port 8503).
 # No AWS account or credentials are needed. Build with real local embeddings via
 #   docker build --build-arg EXTRAS=local,local-ml,demo .
 FROM python:3.12-slim AS runtime
@@ -29,7 +29,7 @@ COPY demo ./demo
 
 USER app
 VOLUME ["/data"]
-EXPOSE 8080 8501
+EXPOSE 8080 8503
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=5 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('EVALGATE_PORT', '8080')}/healthz\", timeout=2)"]

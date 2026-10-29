@@ -10,14 +10,14 @@
   "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -e '.[dev,local,demo]' && evalgate-local ingest",
   "forwardPorts": [
     8080,
-    8501
+    8503
   ],
   "portsAttributes": {
     "8080": {
       "label": "Local query API",
       "onAutoForward": "notify"
     },
-    "8501": {
+    "8503": {
       "label": "Streamlit demo",
       "onAutoForward": "openBrowser"
     }
