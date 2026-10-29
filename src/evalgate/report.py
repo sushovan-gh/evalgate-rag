@@ -87,6 +87,12 @@ def render_markdown(
     for part, value in result.cost_breakdown.items():
         if part != "total_usd":
             lines.append(f"  - {part.removesuffix('_usd').replace('_', ' ')}: ${value:.8f} / query")
+    if result.mode == "local" and pipeline.get("local"):
+        local = pipeline["local"]
+        lines.append(
+            f"- Local providers: {local['vector_store']} store · {local['embedding_provider']} embeddings · "
+            f"{local['generation_provider']} generation (cost is the AWS estimate for the models above)",
+        )
     lines += ["", "</details>", ""]
 
     ranked = sorted(
@@ -121,13 +127,16 @@ def render_markdown(
     return "\n".join(lines)
 
 
-def to_json(result: RunResult, checks: Sequence[Check]) -> dict[str, Any]:
+def to_json(
+    result: RunResult, checks: Sequence[Check], baseline: dict[str, float] | None = None
+) -> dict[str, Any]:
     return {
         "passed": all(c.passed for c in checks),
         "mode": result.mode,
         "config_fingerprint": result.config_fingerprint,
         "config": result.config,
         "metrics": result.metrics,
+        "baseline": baseline,
         "cost_breakdown": result.cost_breakdown,
         "checks": [c.to_dict() for c in checks],
         "examples": [asdict(e) for e in result.examples],

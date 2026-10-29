@@ -241,6 +241,9 @@ infra/modules/**/.terraform.lock.hcl
 # Lambda deployment packages built by the archive provider
 .build/
 
+# Local mode index and model caches
+.local/
+
 # Eval reports
 reports/
 reports-*/

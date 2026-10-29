@@ -1,0 +1,69 @@
+# Local mode without AWS: `docker compose up`, then open http://localhost:8501.
+# Generation through Ollama on the host:
+#   EVALGATE_GENERATION_PROVIDER=ollama EVALGATE_LLM_BASE_URL=http://host.docker.internal:11434/v1 docker compose up
+name: evalgate-rag
+
+x-image: &image
+  build:
+    context: .
+    args:
+      EXTRAS: ${EVALGATE_EXTRAS:-local,demo}
+  image: evalgate-rag-local:dev
+
+services:
+  api:
+    <<: *image
+    command: ["evalgate-local", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      EVALGATE_EMBEDDING_PROVIDER: ${EVALGATE_EMBEDDING_PROVIDER:-}
+      EVALGATE_GENERATION_PROVIDER: ${EVALGATE_GENERATION_PROVIDER:-}
+      EVALGATE_LLM_MODEL: ${EVALGATE_LLM_MODEL:-}
+      EVALGATE_LLM_BASE_URL: ${EVALGATE_LLM_BASE_URL:-}
+      EVALGATE_LLM_API_KEY: ${EVALGATE_LLM_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - index:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  demo:
+    <<: *image
+    command:
+      - streamlit
+      - run
+      - demo/app.py
+      - --server.headless=true
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --browser.gatherUsageStats=false
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      EVALGATE_API_URL: http://api:8080
+      EVALGATE_DEMO_TARGET: local-api
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2)
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  index:

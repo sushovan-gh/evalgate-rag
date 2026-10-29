@@ -28,6 +28,28 @@ Embedding request bodies are model-specific; add a class next to `BedrockEmbedde
 3. Add the backend to the `vector_store_backend` validation and the `count` selection in
    `rag-platform`, and add the module to the CI validate matrix.
 
+## Add a local provider or store
+
+Local mode ([local.md](local.md)) keeps the same `Embedder`, `Generator` and `VectorStore`
+protocols as the Lambda, so a new local backend is a small class plus one registry entry:
+
+1. **Embeddings:** implement `dimensions` and `embed(texts) -> EmbeddingResult` (vectors plus
+   an input token count) in `src/evalgate_rag/local/providers.py`, add its name to
+   `EMBEDDING_PROVIDERS` in `config.py`, and return it from `build_embedder()`. Also extend
+   `embedder_identity()` so a model change triggers an index rebuild.
+2. **Generation:** implement `generate(...) -> GenerationResult` and register it in
+   `GENERATION_PROVIDERS` and `build_generator()`. Read secrets from environment variables
+   only and keep them out of `__repr__` and error messages (see `OpenAICompatibleGenerator`).
+3. **Vector store:** implement `upsert`, `query` and `delete` (see
+   `vectorstores/faiss_store.py`, including `save()`/`open()` if it persists), add the name
+   to `LOCAL_VECTOR_STORES` and construct it in `LocalRag` (`local/service.py`).
+4. Heavy dependencies go into an optional extra in `pyproject.toml` and are imported lazily,
+   so the Lambda package and the default offline mode stay dependency-free. Tests use
+   `pytest.importorskip` for them and fakes for network endpoints (see `tests/test_local_mode.py`).
+
+The `local:` config section is excluded from the fingerprint and from the Terraform-rendered
+Lambda configuration, so local choices never change a deployment or the eval baseline.
+
 ## Add a metric or a gate rule
 
 Add the metric to `src/evalgate/metrics.py`, aggregate it in `runner.py`, add it to

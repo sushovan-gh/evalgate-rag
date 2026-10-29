@@ -33,14 +33,17 @@ class Answer:
                 seen.append(citation["source"])
         return seen
 
-    def to_dict(self) -> dict[str, Any]:
-        return {
+    def to_dict(self, include_context: bool = False) -> dict[str, Any]:
+        body: dict[str, Any] = {
             "answer": self.answer,
             "citations": self.citations,
             "usage": vars(self.usage),
             "cost_usd": self.cost,
             "latency_ms": round(self.latency_ms, 1),
         }
+        if include_context:
+            body["contexts"] = self.contexts  # passage text, same order as citations
+        return body
 
 
 class RagPipeline:

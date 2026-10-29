@@ -26,8 +26,8 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
-      - name: Install
-        run: python -m pip install -e '.[dev]'
+      - name: Install (with local mode and demo extras so their tests run)
+        run: python -m pip install -e '.[dev,local,demo]'
 
       - name: Ruff lint
         run: ruff check --output-format=github .
@@ -37,6 +37,67 @@ jobs:
 
       - name: Pytest
         run: pytest
+
+  local-e2e:
+    name: Local mode end to end (no AWS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install -e '.[local,demo]'
+
+      - name: Ingest corpus into FAISS
+        run: evalgate-local ingest
+
+      - name: Eval gate in local mode
+        run: evalgate run --mode local --out reports/local
+
+      - name: Start local API and Streamlit demo
+        run: |
+          nohup evalgate-local serve --no-ingest --port 8080 > "$RUNNER_TEMP/api.log" 2>&1 &
+          nohup streamlit run demo/app.py --server.headless=true --server.port=8501 \
+            --browser.gatherUsageStats=false > "$RUNNER_TEMP/demo.log" 2>&1 &
+          for url in http://127.0.0.1:8080/healthz http://127.0.0.1:8501/_stcore/health; do
+            curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors "$url"
+            echo
+          done
+
+      - name: Eval gate against the local API
+        run: evalgate run --api-url http://127.0.0.1:8080 --no-sign --out reports/api
+
+      - name: Logs
+        if: failure()
+        run: cat "$RUNNER_TEMP/api.log" "$RUNNER_TEMP/demo.log"
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate compose file
+        run: docker compose config --quiet
+
+      - name: Build
+        run: docker build --tag evalgate-rag-local:ci .
+
+      - name: Smoke test
+        run: |
+          docker run --detach --name evalgate-api --publish 127.0.0.1:8080:8080 evalgate-rag-local:ci
+          curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz
+          curl --silent --fail -X POST http://127.0.0.1:8080/query \
+            -H 'Content-Type: application/json' -d '{"question": "How do I export a notebook?"}'
+
+      - name: Container logs
+        if: always()
+        run: docker logs evalgate-api || true
 
   terraform-fmt:
     name: Terraform fmt

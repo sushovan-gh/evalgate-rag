@@ -10,6 +10,36 @@ and cost per query, and merges or deploys are **blocked automatically** when any
 
 ---
 
+## Try it locally in 2 minutes
+
+No AWS account, API keys or model downloads: local mode runs the same pipeline on a FAISS
+index with offline providers, behind a FastAPI equivalent of the Lambda, plus a Streamlit demo.
+
+```bash
+git clone https://github.com/sushovan-gh/evalgate-rag.git && cd evalgate-rag
+python3 -m venv .venv && . .venv/bin/activate
+make install-local    # pip install -e '.[dev,local,demo]'
+make local            # ingest eval/corpus into FAISS, serve POST /query on http://127.0.0.1:8080
+make demo             # second terminal: Streamlit UI on http://localhost:8501
+```
+
+```bash
+curl -s localhost:8080/query -H 'Content-Type: application/json' \
+  -d '{"question": "How often are encryption keys rotated?", "top_k": 2}'
+evalgate run --api-url http://127.0.0.1:8080 --no-sign   # the eval gate against the local API
+make local-eval                                          # or in-process: evalgate run --mode local
+```
+
+Prefer containers? `docker compose up` starts the API and the demo; the repository also opens
+in a dev container (`.devcontainer/`) with ports 8080 and 8501 forwarded. The demo's **Ask** tab
+shows the answer, cited chunks with scores, tokens and estimated AWS cost per query; the
+**Report** tab shows metrics against thresholds and baseline and can run a mock eval with a
+"bad PR" profile. Real local models (sentence-transformers embeddings, Ollama or any
+OpenAI-compatible endpoint for generation) are one environment variable away; see
+[docs/local.md](docs/local.md).
+
+---
+
 ## The problem
 
 RAG systems fail quietly. A pull request that changes chunk size, `top_k`, the embedding model,
@@ -132,13 +162,16 @@ and the pipelines stay green, so the repository is fully usable without an AWS a
 config/                 pipeline.yaml (runtime behaviour), pricing.yaml (cost model)
 eval/                   golden.jsonl, corpus/, thresholds.yaml, baseline.json, profiles/
 src/evalgate_rag/       Lambda code: chunking, embeddings, vector stores, generation, handlers
+src/evalgate_rag/local/ local mode: FAISS-backed service, FastAPI app, local providers, CLI
+demo/                   Streamlit demo (ask questions, inspect eval reports)
 src/evalgate/           eval harness and gate CLI (`evalgate run`)
 tests/                  pytest suite (no network, no AWS)
 infra/modules/          reusable Terraform modules (see below)
 infra/envs/{dev,prod}/  environment roots (S3 backend, default tags, sizing)
 infra/bootstrap/        remote state bucket + GitHub OIDC roles
 .github/workflows/      ci.yml, eval-gate.yml, deploy.yml
-docs/                   architecture, eval gate, cost, extending, ADRs
+docs/                   architecture, eval gate, cost, local mode, extending, ADRs
+Dockerfile, docker-compose.yml, .devcontainer/   local mode in containers
 ```
 
 ## Terraform modules

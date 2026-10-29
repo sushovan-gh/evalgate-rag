@@ -13,7 +13,8 @@ locals {
   pricing_config_path  = coalesce(var.pricing_config_path, "${local.repo_root}/config/pricing.yaml")
   source_dir           = coalesce(var.source_dir, "${local.repo_root}/src")
 
-  pipeline = yamldecode(file(local.pipeline_config_path))
+  # The `local` section configures laptop/Docker providers only and is not sent to Lambda.
+  pipeline = { for key, value in yamldecode(file(local.pipeline_config_path)) : key => value if key != "local" }
   pricing  = yamldecode(file(local.pricing_config_path))
 
   pipeline_config_json = jsonencode(local.pipeline)

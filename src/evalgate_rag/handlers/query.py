@@ -1,6 +1,8 @@
 """Query Lambda behind API Gateway (HTTP API, payload format 2.0).
 
 POST /query {"question": "...", "top_k": 4} -> answer, citations, token usage and estimated cost.
+Set ``"include_context": true`` to also receive the retrieved passage text (used by the eval
+harness to score faithfulness against a deployed stack).
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ import logging
 import os
 from typing import Any
 
+from ..api_schema import MAX_QUESTION_CHARS, MAX_TOP_K, QueryRequest, validate_query
 from ..config import PipelineConfig
 from ..embeddings import BedrockEmbedder
 from ..generation import BedrockGenerator
@@ -22,8 +25,7 @@ from ..vectorstores import from_env
 logger = logging.getLogger()
 logger.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
-MAX_QUESTION_CHARS = 2000
-MAX_TOP_K = 20
+__all__ = ["MAX_QUESTION_CHARS", "MAX_TOP_K", "handler", "parse_request"]
 
 _pipeline: RagPipeline | None = None
 
@@ -50,7 +52,7 @@ def _response(status: int, body: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def parse_request(event: dict[str, Any]) -> tuple[str, int | None]:
+def parse_request(event: dict[str, Any]) -> QueryRequest:
     raw = event.get("body") or "{}"
     if event.get("isBase64Encoded"):
         raw = base64.b64decode(raw).decode()
@@ -58,35 +60,25 @@ def parse_request(event: dict[str, Any]) -> tuple[str, int | None]:
         payload = json.loads(raw)
     except json.JSONDecodeError as error:
         raise ValueError("Request body must be JSON") from error
-    if not isinstance(payload, dict):
-        raise ValueError("Request body must be a JSON object")
-    question = payload.get("question")
-    if not isinstance(question, str) or not question.strip():
-        raise ValueError("'question' must be a non-empty string")
-    if len(question) > MAX_QUESTION_CHARS:
-        raise ValueError(f"'question' must be at most {MAX_QUESTION_CHARS} characters")
-    top_k = payload.get("top_k")
-    if top_k is not None and (not isinstance(top_k, int) or not 1 <= top_k <= MAX_TOP_K):
-        raise ValueError(f"'top_k' must be an integer between 1 and {MAX_TOP_K}")
-    return question.strip(), top_k
+    return validate_query(payload)
 
 
 def handler(
     event: dict[str, Any], context: Any = None, pipeline: RagPipeline | None = None
 ) -> dict[str, Any]:
     try:
-        question, top_k = parse_request(event)
+        request = parse_request(event)
     except ValueError as error:
         return _response(400, {"error": str(error)})
 
     pipeline = pipeline or _get_pipeline()
     try:
-        answer = pipeline.answer(question, top_k)
+        answer = pipeline.answer(request.question, request.top_k)
     except Exception:  # never leak internals to callers
         logger.exception("query failed")
         return _response(500, {"error": "Internal error"})
 
-    body = answer.to_dict()
+    body = answer.to_dict(include_context=request.include_context)
     body["config_fingerprint"] = pipeline.config.fingerprint()
     emit_metrics(
         {

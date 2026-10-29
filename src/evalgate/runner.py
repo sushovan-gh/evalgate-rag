@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import urllib.request
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
@@ -51,21 +51,39 @@ def build_pipeline(mode: str, config: PipelineConfig, pricing: Pricing) -> RagPi
     elif mode == "live":
         embedder = BedrockEmbedder(config.embedding.model_id, config.embedding.dimensions)
         generator = BedrockGenerator(config.generation.model_id)
+    elif mode == "local":
+        # Providers from the `local` section of pipeline.yaml (FAISS, sentence-transformers,
+        # Ollama, ...). The index is built in memory so every eval run starts from the same state.
+        from evalgate_rag.local.service import LocalRag
+
+        return LocalRag(config, pricing, persist=False).pipeline
     else:
         raise ValueError(f"Unsupported mode {mode!r}")
     return RagPipeline(config, embedder, InMemoryVectorStore(), generator, pricing)
 
 
 class HttpApiTarget:
-    """Evaluates an already deployed stack through its HTTP API (SigV4-signed when IAM auth is on)."""
+    """Evaluates a running stack through its HTTP API: the deployed API Gateway endpoint
+    (SigV4-signed when IAM auth is on) or the local API from ``evalgate-local serve``.
+
+    Signed requests must use https. Plain http is accepted only with ``sign=False``, which is how
+    the local API (``http://127.0.0.1:8080``) is evaluated.
+    """
 
     def __init__(self, url: str, region: str, sign: bool = True) -> None:
         self.url = url.rstrip("/") + "/query" if not url.rstrip("/").endswith("/query") else url
         self.region = region
         self.sign = sign
+        self.last_response: dict[str, Any] = {}
+        allowed = {"https"} if sign else {"https", "http"}
+        if urlparse(self.url).scheme not in allowed:
+            raise ValueError("API URL must use https" + ("" if sign else " or http"))
 
-    def answer(self, question: str) -> Answer:
-        body = json.dumps({"question": question}).encode()
+    def answer(self, question: str, top_k: int | None = None) -> Answer:
+        request_body: dict[str, Any] = {"question": question, "include_context": True}
+        if top_k is not None:
+            request_body["top_k"] = top_k
+        body = json.dumps(request_body).encode()
         headers = {"Content-Type": "application/json"}
         if self.sign:
             import boto3
@@ -75,17 +93,17 @@ class HttpApiTarget:
             request = AWSRequest(method="POST", url=self.url, data=body, headers=headers)
             SigV4Auth(boto3.Session().get_credentials(), "execute-api", self.region).add_auth(request)
             headers = dict(request.headers.items())
-        if urlparse(self.url).scheme != "https":
-            raise ValueError("API URL must use https")
         req = urllib.request.Request(self.url, data=body, headers=headers, method="POST")  # noqa: S310
-        with urllib.request.urlopen(req, timeout=60) as response:  # noqa: S310 - https enforced above
+        with urllib.request.urlopen(req, timeout=120) as response:  # noqa: S310 - scheme checked in __init__
             payload = json.loads(response.read())
+        self.last_response = payload
         usage = payload.get("usage", {})
         return Answer(
             question=question,
             answer=payload.get("answer", ""),
             citations=payload.get("citations", []),
-            contexts=[],  # the API does not return passage text; faithfulness needs the judge
+            # Older deployments ignore include_context; faithfulness then falls back to 0.
+            contexts=[str(c) for c in payload.get("contexts", [])],
             usage=Usage(**{k: int(v) for k, v in usage.items()}),
             cost=payload.get("cost_usd", {}),
             latency_ms=float(payload.get("latency_ms", 0.0)),
@@ -157,10 +175,13 @@ def run_eval(
     aggregate["avg_output_tokens"] = round(m.mean([r.usage["output_tokens"] for r in results]), 1)
     aggregate["p95_latency_ms"] = round(m.percentile([r.latency_ms for r in results], 95), 1)
 
+    config_dict = config.to_dict()
+    if mode == "local":
+        config_dict["local"] = asdict(config.local.with_env())  # record env overrides that were used
     return RunResult(
         mode=mode if target is None or isinstance(target, RagPipeline) else "api",
         config_fingerprint=config.fingerprint(),
-        config=config.to_dict(),
+        config=config_dict,
         metrics=aggregate,
         cost_breakdown={part: round(m.mean(v), 8) for part, v in cost_parts.items()},
         examples=results,

@@ -113,3 +113,18 @@ def test_ingest_skips_unsupported_and_large():
     assert ingest.process_record(s3_record("docs/a.pdf"), s3, p)["action"] == "skipped"
     big = s3_record("docs/a.md", size=ingest.MAX_OBJECT_BYTES + 1)
     assert ingest.process_record(big, s3, p)["reason"] == "object too large"
+
+
+def test_query_include_context_returns_passages():
+    p = pipeline()
+    p.ingest("keys.md", "# Keys\n\nEncryption keys are rotated every 90 days.")
+    body = json.loads(query.handler(api_event({"question": "When are keys rotated?"}), pipeline=p)["body"])
+    assert "contexts" not in body
+    body = json.loads(
+        query.handler(api_event({"question": "When are keys rotated?", "include_context": True}), pipeline=p)[
+            "body"
+        ]
+    )
+    assert len(body["contexts"]) == len(body["citations"]) and "90 days" in body["contexts"][0]
+    bad = query.handler(api_event({"question": "q", "include_context": "yes"}), pipeline=p)
+    assert bad["statusCode"] == 400

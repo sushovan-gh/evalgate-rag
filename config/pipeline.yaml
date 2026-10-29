@@ -24,3 +24,16 @@ generation:
   system_prompt: >-
     You are a precise assistant. Answer the question using only the numbered context passages.
     Cite passages like [1]. If the context does not contain the answer, say you do not know.
+
+# Local mode (`make local`, `docker compose up`, Codespaces). Not deployed to AWS and not part of
+# the config fingerprint. Every key can be overridden with an environment variable, e.g.
+# EVALGATE_EMBEDDING_PROVIDER, EVALGATE_GENERATION_PROVIDER, EVALGATE_LLM_BASE_URL,
+# EVALGATE_LLM_MODEL, EVALGATE_INDEX_DIR, EVALGATE_VECTOR_STORE (see docs/local.md).
+local:
+  vector_store: faiss                 # faiss | memory
+  index_dir: .local/index             # FAISS index + metadata, gitignored
+  embedding_provider: hashing         # hashing (offline, deterministic) | sentence-transformers
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  generation_provider: extractive     # extractive (offline) | ollama | openai-compatible
+  generation_model: llama3.2
+  generation_base_url: http://localhost:11434/v1

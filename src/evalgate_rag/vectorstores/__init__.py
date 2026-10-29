@@ -1,7 +1,8 @@
 """Swappable vector-store backends.
 
-Every backend implements the same three operations (``upsert``, ``query``, ``delete``). The
-Terraform vector-store modules mirror this: each one exports the same output contract
+AWS: ``s3vectors`` (default) and ``opensearch``. Local: ``faiss`` (optionally persisted to
+disk) and ``memory``. Every backend implements the same three operations (``upsert``, ``query``,
+``delete``). The AWS Terraform vector-store modules mirror this: each one exports the same output contract
 (``backend``, ``lambda_environment``, ``read_policy_json``, ``write_policy_json``), so switching
 backends is a one-line change in an environment root and requires no change to the Lambda code.
 """
@@ -38,4 +39,12 @@ def from_env(environ: Mapping[str, str] | None = None) -> VectorStore:
         )
     if backend == "memory":
         return InMemoryVectorStore()
+    if backend == "faiss":
+        from .faiss_store import FaissVectorStore
+
+        return FaissVectorStore.open(
+            environ.get("EVALGATE_INDEX_DIR", ".local/index"),
+            dimension=int(environ["EMBEDDING_DIMENSIONS"]),
+            metric=environ.get("DISTANCE_METRIC", "cosine"),
+        )
     raise ValueError(f"Unknown VECTOR_STORE_BACKEND: {backend!r}")

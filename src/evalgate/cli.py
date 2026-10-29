@@ -2,7 +2,9 @@
 
     evalgate run                       # offline mock mode, no AWS credentials needed
     evalgate run --mode live --judge   # real Bedrock models + LLM-as-judge
+    evalgate run --mode local          # local providers from pipeline.yaml (FAISS, Ollama, ...)
     evalgate run --api-url https://... # evaluate a deployed stack
+    evalgate run --api-url http://127.0.0.1:8080 --no-sign   # evaluate the local API
     evalgate run --profile eval/profiles/degraded-retrieval.yaml   # simulate a bad change
 
 Exit codes: 0 gate passed, 1 gate failed, 2 configuration or runtime error.
@@ -37,7 +39,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="evalgate", description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="Run the golden dataset and apply the gate")
-    run.add_argument("--mode", choices=["mock", "live"], default=os.environ.get("EVALGATE_MODE", "mock"))
+    run.add_argument(
+        "--mode", choices=["mock", "local", "live"], default=os.environ.get("EVALGATE_MODE", "mock")
+    )
     run.add_argument("--config", type=Path, default=Path("config/pipeline.yaml"))
     run.add_argument("--pricing", type=Path, default=Path("config/pricing.yaml"))
     run.add_argument("--dataset", type=Path, default=Path("eval/golden.jsonl"))
@@ -104,7 +108,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     markdown = render_markdown(result, checks, baseline)
     (args.out / "report.md").write_text(markdown)
-    (args.out / "report.json").write_text(dumps(to_json(result, checks)))
+    (args.out / "report.json").write_text(dumps(to_json(result, checks, baseline)))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
@@ -128,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "run":
             return cmd_run(args)
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, ImportError, RuntimeError) as error:
         print(f"evalgate: error: {error}", file=sys.stderr)
         return 2
     return 2

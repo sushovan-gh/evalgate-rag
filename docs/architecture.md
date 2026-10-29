@@ -19,6 +19,13 @@ flowchart TB
   EV -->|live: --api-url, SigV4| L2
 ```
 
+## Local mode
+
+The same `RagPipeline` also runs outside AWS: `evalgate_rag.local` wires it to a FAISS index
+on disk, offline or local-model providers and a FastAPI app whose `POST /query` matches the
+Lambda contract. The eval harness can target it in-process (`--mode local`) or over HTTP
+(`--api-url ... --no-sign`). See [local.md](local.md).
+
 ## Request flow: query
 
 1. A client signs `POST /query` with SigV4 (`{"question": "...", "top_k": 4}`); API Gateway
