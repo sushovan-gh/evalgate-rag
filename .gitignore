@@ -218,3 +218,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.auto.tfvars
+backend.hcl
+# Lock files are committed for deployable roots only (envs/*, bootstrap), not reusable modules.
+infra/modules/**/.terraform.lock.hcl
+# Lambda deployment packages built by the archive provider
+.build/
+
+# Eval reports
+reports/
+reports-*/
+
+# Tool caches
+.tflint.d/
+infra/bootstrap/terraform.tfvars

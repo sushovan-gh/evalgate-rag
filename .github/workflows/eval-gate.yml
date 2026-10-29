@@ -1,0 +1,134 @@
+name: Eval gate
+
+# Scores the RAG pipeline defined in config/pipeline.yaml against the golden set and fails when
+# quality drops or cost rises past eval/thresholds.yaml. Make the "Eval gate / Offline eval"
+# check required in branch protection so regressions cannot be merged.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Offline eval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install -e .
+
+      # Compare against the baseline on the target branch, so a pull request cannot pass by
+      # lowering the baseline it is measured against. Baseline updates still show up in review.
+      - name: Resolve baseline
+        id: baseline
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          path=eval/baseline.json
+          if [ -n "$BASE_REF" ] && git fetch --quiet --depth=1 origin "$BASE_REF" \
+             && git show "FETCH_HEAD:eval/baseline.json" > "$RUNNER_TEMP/baseline.json" 2>/dev/null; then
+            path="$RUNNER_TEMP/baseline.json"
+            echo "Using baseline from $BASE_REF"
+          fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
+      - name: Run eval gate
+        id: eval
+        env:
+          BASELINE: ${{ steps.baseline.outputs.path }}
+        run: evalgate run --mode mock --baseline "$BASELINE" --out reports
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-report-offline
+          path: reports/
+          if-no-files-found: warn
+
+      - name: Comment on pull request
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- evalgate-report -->';
+            const path = 'reports/report.md';
+            const body = fs.existsSync(path)
+              ? fs.readFileSync(path, 'utf8')
+              : `${marker}\n### Eval gate\n\nThe eval did not produce a report. See the workflow logs.`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+  live:
+    name: Live eval (Bedrock)
+    needs: offline
+    if: vars.AWS_ROLE_ARN != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install -e .
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: evalgate-live-eval-${{ github.run_id }}
+
+      # Real embeddings and generation have different absolute scores from the offline mode, so
+      # this job gates on absolute thresholds only (no baseline) unless eval/baseline.live.json
+      # is committed.
+      - name: Run live eval
+        env:
+          JUDGE_FLAG: ${{ vars.EVALGATE_JUDGE == 'true' && '--judge' || '' }}
+        run: |
+          # shellcheck disable=SC2086
+          evalgate run --mode live --baseline eval/baseline.live.json --out reports-live $JUDGE_FLAG
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-report-live
+          path: reports-live/
+          if-no-files-found: warn

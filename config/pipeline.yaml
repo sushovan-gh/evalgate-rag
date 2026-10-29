@@ -1,0 +1,26 @@
+# RAG pipeline configuration: the single source of truth for runtime behaviour.
+#
+# Terraform serialises this file into the PIPELINE_CONFIG environment variable of the Lambda
+# functions, and the eval harness loads the same file. Any pull request that touches it is
+# therefore evaluated with exactly the values that will be deployed.
+chunking:
+  chunk_size: 120       # words per chunk
+  chunk_overlap: 30     # words shared between consecutive chunks
+  include_title: true   # prepend the document title to each chunk
+
+embedding:
+  model_id: amazon.titan-embed-text-v2:0
+  dimensions: 512       # Titan V2 supports 256, 512 or 1024
+
+retrieval:
+  top_k: 4
+  distance_metric: cosine
+  min_score: 0.0
+
+generation:
+  model_id: amazon.nova-lite-v1:0
+  max_output_tokens: 400
+  temperature: 0.0
+  system_prompt: >-
+    You are a precise assistant. Answer the question using only the numbered context passages.
+    Cite passages like [1]. If the context does not contain the answer, say you do not know.

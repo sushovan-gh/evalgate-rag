@@ -1,0 +1,7 @@
+{
+  "recall_at_k": 1.0,
+  "mrr": 0.9167,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8867,
+  "cost_per_query_usd": 7.202e-05
+}

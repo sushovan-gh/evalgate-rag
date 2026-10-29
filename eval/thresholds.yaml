@@ -1,0 +1,25 @@
+# Merge gate for the RAG pipeline. A pull request fails the "eval-gate" check when any rule fails.
+#
+# absolute:   hard floors / ceilings that must always hold.
+# regression: limits relative to eval/baseline.json (refresh it with `make eval-baseline`
+#             in the same PR when a change is intentionally accepted).
+absolute:
+  recall_at_k:
+    min: 0.90
+  mrr:
+    min: 0.80
+  faithfulness:
+    min: 0.90
+  answer_relevance:
+    min: 0.75
+  cost_per_query_usd:
+    max: 0.00015
+
+regression:
+  max_drop:
+    recall_at_k: 0.03
+    mrr: 0.05
+    faithfulness: 0.05
+    answer_relevance: 0.05
+  max_increase_pct:
+    cost_per_query_usd: 15

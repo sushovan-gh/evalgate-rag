@@ -1,0 +1,38 @@
+# Checkov configuration for `checkov --config-file .checkov.yaml`.
+# Every skipped check is a deliberate trade-off for a low-cost reference stack. Each one is
+# explained below; revisit the list when adapting the stack for regulated workloads.
+directory:
+  - infra
+framework:
+  - terraform
+compact: true
+quiet: true
+download-external-modules: false
+skip-check:
+  # Lambda functions call only public AWS endpoints (Bedrock, S3, S3 Vectors, AOSS) and are not
+  # placed in a VPC: a VPC would add NAT gateway or interface endpoint cost (~$7+/endpoint/month)
+  # without protecting any private resource.
+  - CKV_AWS_117
+  # Code signing needs an AWS Signer profile and a signing step in CI; listed as an extension in
+  # docs/extending.md.
+  - CKV_AWS_272
+  # The query function is invoked synchronously (a DLQ never fires). The ingestion function uses
+  # an asynchronous on-failure destination to SQS, the modern replacement for dead_letter_config.
+  - CKV_AWS_116
+  # Buckets use SSE-S3 (AES-256) with bucket keys. SSE-KMS with a customer key adds per-request
+  # KMS charges and key management; the modules accept a key where it matters for logs/Lambda.
+  - CKV_AWS_145
+  - CKV_AWS_158
+  # Cross-region replication doubles storage cost; documents can be re-synced from source and
+  # state is versioned.
+  - CKV_AWS_144
+  # S3 server access logging needs a dedicated log bucket; CloudTrail data events are the
+  # recommended audit trail for these buckets.
+  - CKV_AWS_18
+  # Retention is a per-environment variable (14 days in dev, 90 in prod) to control log cost.
+  - CKV_AWS_338
+  # The state bucket does not need event notifications.
+  - CKV2_AWS_62
+  # The read-only plan role needs describe/list actions (s3vectors:List*, aoss:List*) that do not
+  # support resource-level permissions.
+  - CKV_AWS_356

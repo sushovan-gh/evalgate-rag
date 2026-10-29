@@ -1,0 +1,5 @@
+# Copy to backend.hcl (git-ignored) and run: terraform init -backend-config=backend.hcl
+# Values come from the outputs of infra/bootstrap.
+bucket = "evalgate-tfstate-123456789012-us-east-1"
+key    = "evalgate-rag/dev/terraform.tfstate"
+region = "us-east-1"

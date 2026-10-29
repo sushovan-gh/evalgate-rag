@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new capability, backend or metric.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that the project does not support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How should it work? Mention affected modules, metrics or workflows.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

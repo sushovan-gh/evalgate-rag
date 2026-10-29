@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Eval harness / gate
+        - Lambda code (ingestion or query)
+        - Terraform modules
+        - GitHub Actions workflows
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. make eval
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Logs, eval report or plan output. Remove account IDs and other sensitive values.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "Terraform 1.x, AWS provider 6.x, Python 3.13"

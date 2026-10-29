@@ -1,0 +1,8 @@
+* @sushovan-gh
+
+# Changes to what the gate measures, or how strict it is, always need owner review.
+/eval/thresholds.yaml  @sushovan-gh
+/eval/baseline.json    @sushovan-gh
+/eval/golden.jsonl     @sushovan-gh
+/.github/workflows/    @sushovan-gh
+/infra/modules/github-oidc/ @sushovan-gh

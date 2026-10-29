@@ -1,0 +1,6 @@
+# Simulates a pull request that swaps in a larger model and widens the context window.
+# Expected outcome: quality holds but the eval gate FAILS on cost per query.
+generation:
+  model_id: amazon.nova-pro-v1:0
+retrieval:
+  top_k: 8

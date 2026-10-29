@@ -1,0 +1,25 @@
+# On-demand prices in USD used for cost-per-query estimation.
+#
+# These figures are illustrative list prices for us-east-1 and change over time. Check the
+# Amazon Bedrock, Lambda, API Gateway and S3 Vectors pricing pages and update this file; the
+# eval gate compares cost against the committed baseline, so the absolute numbers matter less
+# than keeping the table consistent across runs.
+models:
+  amazon.titan-embed-text-v2:0:
+    input_per_1k: 0.00002
+  amazon.nova-micro-v1:0:
+    input_per_1k: 0.000035
+    output_per_1k: 0.00014
+  amazon.nova-lite-v1:0:
+    input_per_1k: 0.00006
+    output_per_1k: 0.00024
+  amazon.nova-pro-v1:0:
+    input_per_1k: 0.0008
+    output_per_1k: 0.0032
+
+# Fixed per-request infrastructure overhead, estimated for one query.
+infrastructure_per_query_usd:
+  api_gateway_http: 0.000001        # 1.00 USD per million requests
+  lambda_requests: 0.0000002        # 0.20 USD per million requests
+  lambda_compute: 0.0000133         # ~2 s at 512 MB on arm64
+  s3_vectors_query: 0.0000025       # query API call plus data processed (small index)

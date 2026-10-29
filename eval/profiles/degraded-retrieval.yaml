@@ -1,0 +1,10 @@
+# Simulates a pull request that "optimises" retrieval by shrinking chunks and context.
+# Expected outcome: the eval gate FAILS on recall@k, MRR and answer relevance.
+chunking:
+  chunk_size: 12
+  chunk_overlap: 0
+  include_title: false
+retrieval:
+  top_k: 1
+embedding:
+  dimensions: 16
