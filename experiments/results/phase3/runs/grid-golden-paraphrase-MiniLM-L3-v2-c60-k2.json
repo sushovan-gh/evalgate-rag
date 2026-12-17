@@ -1,0 +1,734 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15
+   },
+   "retrieval": {
+    "top_k": 2
+   },
+   "local": {
+    "embedding_model": "sentence-transformers/paraphrase-MiniLM-L3-v2"
+   }
+  },
+  "config": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 2,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "dcdb2d2bf43d",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.01,
+   "queries": 0.09,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.9286,
+  "mrr": 0.9107,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8129,
+  "cost_per_query_usd": 4.196e-05,
+  "cost_per_1k_queries_usd": 0.042,
+  "avg_input_tokens": 243.3,
+  "avg_output_tokens": 42.3,
+  "p95_latency_ms": 5.0,
+  "p50_latency_ms": 2.97,
+  "mean_latency_ms": 3.16
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2
+   },
+   "judge": null,
+   "cost_usd": 4.096e-05,
+   "latency_ms": 4.98,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 252,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.5419999999999996e-05,
+   "latency_ms": 3.24,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 208,
+    "output_tokens": 24
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.0220000000000005e-05,
+   "latency_ms": 2.99,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 280,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.456e-05,
+   "latency_ms": 2.79,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 209,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.0560000000000005e-05,
+   "latency_ms": 2.94,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 262,
+    "output_tokens": 32
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.11e-05,
+   "latency_ms": 2.81,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 262,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.712e-05,
+   "latency_ms": 3.23,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 269,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.9e-05,
+   "latency_ms": 2.97,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 179,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 4.162e-05,
+   "latency_ms": 2.93,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 239,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.3140000000000004e-05,
+   "latency_ms": 3.03,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 252,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.948e-05,
+   "latency_ms": 3.08,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 238,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4
+   },
+   "judge": null,
+   "cost_usd": 4.156e-05,
+   "latency_ms": 2.79,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 238,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.144e-05,
+   "latency_ms": 3.0,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 252,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.436e-05,
+   "latency_ms": 3.03,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 228,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.3520000000000003e-05,
+   "latency_ms": 2.9,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 255,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 4.468e-05,
+   "latency_ms": 3.05,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 254,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.76e-05,
+   "latency_ms": 2.8,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 265,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.376e-05,
+   "latency_ms": 3.29,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 272,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 3.5039999999999997e-05,
+   "latency_ms": 2.9,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 254,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.128e-05,
+   "latency_ms": 3.6,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 253,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.418e-05,
+   "latency_ms": 2.93,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 257,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.084e-05,
+   "latency_ms": 2.82,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 202,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 3.956000000000001e-05,
+   "latency_ms": 5.66,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 257,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.032e-05,
+   "latency_ms": 2.77,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 202,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.398e-05,
+   "latency_ms": 2.94,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 266,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0769
+   },
+   "judge": null,
+   "cost_usd": 4.0980000000000004e-05,
+   "latency_ms": 3.04,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 242,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.452e-05,
+   "latency_ms": 2.92,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 259,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.408e-05,
+   "latency_ms": 2.94,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 207,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  }
+ ]
+}

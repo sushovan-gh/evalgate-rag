@@ -1,0 +1,7 @@
+dataset,embedder,generator,chunk_size,chunk_overlap,top_k,recall_at_k,mrr,faithfulness,answer_relevance,judge_faithfulness,judge_answer_relevance,judge_errors,cost_per_query_usd,avg_input_tokens,avg_output_tokens,p50_latency_ms,p95_latency_ms,mean_latency_ms,ingest_s,queries_s,judge_s
+golden,all-MiniLM-L6-v2,qwen2.5:0.5b,120,30,4,0.9643,0.9107,0.9464,0.7713,0.7778,0.8148,1,4.139e-05,602.7,22.0,1086.4,1843.3,1140.82,0.01,31.95,57.55
+golden,all-MiniLM-L6-v2,qwen2.5:1.5b,120,30,4,0.9643,0.9107,0.9643,0.8193,0.7963,0.8611,1,5.813e-05,602.7,19.8,1586.48,2350.0,1736.64,0.01,48.64,25.64
+golden,all-MiniLM-L6-v2,llama3.2:3b,120,30,4,0.9643,0.9107,1.0,0.5418,0.4722,0.537,1,5.698e-05,602.9,15.0,3122.36,5849.4,3379.31,0.01,94.63,25.91
+golden,all-MiniLM-L6-v2,extractive,120,30,4,0.9643,0.9107,1.0,0.8819,0.6667,0.7685,1,7.051e-05,715.0,43.3,4.68,6.7,4.81,0.01,0.15,32.02
+squad-300-100,all-MiniLM-L6-v2,qwen2.5:0.5b,120,30,4,0.88,0.7808,0.9378,0.6011,0.7292,0.7422,4,4.354e-05,594.4,39.2,1381.96,2889.5,1729.2,0.23,172.97,421.87
+squad-300-100,all-MiniLM-L6-v2,qwen2.5:1.5b,120,30,4,0.88,0.7808,0.97,0.7689,0.763,0.763,4,5.921e-05,594.4,26.2,1958.48,3745.5,2271.92,0.24,227.24,339.15

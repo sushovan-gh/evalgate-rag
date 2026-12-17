@@ -1,0 +1,828 @@
+{
+ "name": "min-score-0.5",
+ "kind": "regression",
+ "category": "config",
+ "description": "retrieval.min_score 0.0 -> 0.5 (over-filtering)",
+ "ordinary_ci": {
+  "ruff_check": {
+   "passed": true,
+   "seconds": 0.03,
+   "tail": ""
+  },
+  "ruff_format": {
+   "passed": true,
+   "seconds": 0.03,
+   "tail": ""
+  },
+  "pytest": {
+   "passed": false,
+   "seconds": 8.77,
+   "tail": "ion output: $0.00000264 / query\n  - infrastructure: $0.00001700 / query\n\n</details>\n\n<details><summary>Lowest-scoring questions</summary>\n\n| ID | Question | Recall@k | Relevance | Retrieved |\n|---|---|---:|---:|---|\n| `ap-01` | What is the API rate limit per token? | 0.00 | 0.00 |  |\n| `ap-02` | How are webhook deliveries signed? | 0.00 | 0.00 |  |\n| `ap-03` | How many items do list endpoints return per page? | 0.00 | 0.00 |  |\n| `bi-01` | How much does the Pro plan cost per month? | 0.00 | 0.00 |  |\n| `bi-02` | What is the refund policy for annual Pro subscriptions? | 0.00 | 0.00 |  |\n\n</details>\n\n**Failing checks**\n\n- `recall_at_k` absolute: 0.000 is not >= 0.900\n- `mrr` absolute: 0.000 is not >= 0.800\n- `answer_relevance` absolute: 0.000 is not >= 0.750\n\n__________________ test_eval_local_mode_passes_gate_like_mock __________________\n\nrepo_root = PosixPath('/workspace/evalgate-exp-work/copy')\n\n    def test_eval_local_mode_passes_gate_like_mock(repo_root):\n        from evalgate.cli import main\n    \n        out = repo_root / \".pytest-local-report\"\n        try:\n>           assert main([\"run\", \"--mode\", \"local\", \"--out\", str(out)]) == 0\nE           AssertionError: assert 1 == 0\nE            +  where 1 = <function main at 0x7f6f2773dc60>(['run', '--mode', 'local', '--out', '/workspace/evalgate-exp-work/copy/.pytest-local-report'])\n\ntests/test_local_mode.py:271: AssertionError\n----------------------------- Captured stdout call -----------------------------\n<!-- evalgate-report -->\n## evalgate report\n\n\u274c **Eval gate failed** \u00b7 mode `local` \u00b7 28 golden questions \u00b7 config `8e9fb824597b`\n\n| Metric | Value | Baseline \u0394 | Gate | Status |\n|---|---:|---:|---|:---:|\n| Recall@k | 0.000 | -1.000 | absolute >= 0.900<br>regression >= 0.970 | \u274c |\n| MRR | 0.000 | -0.917 | absolute >= 0.800<br>regression >= 0.867 | \u274c |\n| Faithfulness | 1.000 | +0.000 | absolute >= 0.900<br>regression >= 0.950 | \u2705 |\n| Answer relevance | 0.000 | -0.887 | absolute >= 0.750<br>regression >= 0.837 | \u274c |\n| Cost / query (USD) | $0.000024 | -66.7% | absolute <= $0.000150<br>regression <= $0.000083 | \u2705 |\n\n<details><summary>Cost model and pipeline settings</summary>\n\n- Generation model: `amazon.nova-lite-v1:0` \u00b7 embedding model: `amazon.titan-embed-text-v2:0` (512d)\n- Chunking: 120 words, 30 overlap \u00b7 top_k 4\n- Avg tokens / query: 67.6 in, 11.0 out\n- Estimated cost per 1,000 queries: $0.0239\n  - embedding: $0.00000025 / query\n  - generation input: $0.00000405 / query\n  - generation output: $0.00000264 / query\n  - infrastructure: $0.00001700 / query\n- Local providers: faiss store \u00b7 hashing embeddings \u00b7 extractive generation (cost is the AWS estimate for the models above)\n\n</details>\n\n<details><summary>Lowest-scoring questions</summary>\n\n| ID | Question | Recall@k | Relevance | Retrieved |\n|---|---|---:|---:|---|\n| `ap-01` | What is the API rate limit per token? | 0.00 | 0.00 |  |\n| `ap-02` | How are webhook deliveries signed? | 0.00 | 0.00 |  |\n| `ap-03` | How many items do list endpoints return per page? | 0.00 | 0.00 |  |\n| `bi-01` | How much does the Pro plan cost per month? | 0.00 | 0.00 |  |\n| `bi-02` | What is the refund policy for annual Pro subscriptions? | 0.00 | 0.00 |  |\n\n</details>\n\n**Failing checks**\n\n- `recall_at_k` absolute: 0.000 is not >= 0.900\n- `mrr` absolute: 0.000 is not >= 0.800\n- `answer_relevance` absolute: 0.000 is not >= 0.750\n- `recall_at_k` regression: 0.000 is not >= 0.970 (baseline 1, max drop 0.03)\n- `mrr` regression: 0.000 is not >= 0.867 (baseline 0.9167, max drop 0.05)\n- `answer_relevance` regression: 0.000 is not >= 0.837 (baseline 0.8867, max drop 0.05)\n\n=========================== short test summary info ============================\nFAILED tests/test_demo.py::test_demo_answers_in_process - assert False\nFAILED tests/test_eval_harness.py::test_cli_mock_run_passes_and_writes_reports\nFAILED tests/test_eval_harness.py::test_committed_baseline_matches_current_mock_run\nFAILED tests/test_local_mode.py::test_eval_local_mode_passes_gate_like_mock\n"
+  },
+  "terraform_fmt": {
+   "passed": true,
+   "seconds": 0.07,
+   "tail": ""
+  },
+  "terraform_validate": {
+   "passed": true,
+   "seconds": 24.88,
+   "failures": []
+  }
+ },
+ "mock_gate": {
+  "exit_code": 1,
+  "seconds": 0.13,
+  "report": {
+   "passed": false,
+   "mode": "mock",
+   "config_fingerprint": "8e9fb824597b",
+   "config": {
+    "chunking": {
+     "chunk_size": 120,
+     "chunk_overlap": 30,
+     "include_title": true
+    },
+    "embedding": {
+     "model_id": "amazon.titan-embed-text-v2:0",
+     "dimensions": 512
+    },
+    "retrieval": {
+     "top_k": 4,
+     "distance_metric": "cosine",
+     "min_score": 0.5
+    },
+    "generation": {
+     "model_id": "amazon.nova-lite-v1:0",
+     "max_output_tokens": 400,
+     "temperature": 0.0,
+     "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+    },
+    "local": {
+     "vector_store": "faiss",
+     "index_dir": ".local/index",
+     "embedding_provider": "hashing",
+     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+     "generation_provider": "extractive",
+     "generation_model": "llama3.2",
+     "generation_base_url": "http://localhost:11434/v1",
+     "generation_timeout_s": 120.0
+    }
+   },
+   "metrics": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0,
+    "cost_per_query_usd": 2.395e-05,
+    "cost_per_1k_queries_usd": 0.0239,
+    "avg_input_tokens": 67.6,
+    "avg_output_tokens": 11.0,
+    "p95_latency_ms": 1.1
+   },
+   "baseline": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8867,
+    "cost_per_query_usd": 7.202e-05
+   },
+   "cost_breakdown": {
+    "embedding_usd": 2.5e-07,
+    "generation_input_usd": 4.05e-06,
+    "generation_output_usd": 2.64e-06,
+    "infrastructure_usd": 1.7e-05,
+    "total_usd": 2.395e-05
+   },
+   "checks": [
+    {
+     "metric": "recall_at_k",
+     "kind": "absolute",
+     "value": 0.0,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "mrr",
+     "kind": "absolute",
+     "value": 0.0,
+     "limit": 0.8,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "absolute",
+     "value": 1.0,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "absolute",
+     "value": 0.0,
+     "limit": 0.75,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "absolute",
+     "value": 2.395e-05,
+     "limit": 0.00015,
+     "comparator": "<=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "recall_at_k",
+     "kind": "regression",
+     "value": 0.0,
+     "limit": 0.97,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 1, max drop 0.03"
+    },
+    {
+     "metric": "mrr",
+     "kind": "regression",
+     "value": 0.0,
+     "limit": 0.8666999999999999,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 0.9167, max drop 0.05"
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "regression",
+     "value": 1.0,
+     "limit": 0.95,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 1, max drop 0.05"
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "regression",
+     "value": 0.0,
+     "limit": 0.8367,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 0.8867, max drop 0.05"
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "regression",
+     "value": 2.395e-05,
+     "limit": 8.2823e-05,
+     "comparator": "<=",
+     "passed": true,
+     "detail": "baseline 7.202e-05, max increase 15%"
+    }
+   ],
+   "examples": [
+    {
+     "id": "gs-01",
+     "question": "How long does the email verification link stay valid?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 69,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.406e-05,
+     "latency_ms": 0.7375620043603703
+    },
+    {
+     "id": "gs-02",
+     "question": "How many notes can a single notebook hold?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 66,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.382e-05,
+     "latency_ms": 1.1091340056736954
+    },
+    {
+     "id": "gs-03",
+     "question": "Which keyboard shortcut opens the command palette?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 68,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.398e-05,
+     "latency_ms": 0.7268609988386743
+    },
+    {
+     "id": "gs-04",
+     "question": "Where are custom templates stored?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 64,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.366e-05,
+     "latency_ms": 0.6576789965038188
+    },
+    {
+     "id": "sy-01",
+     "question": "How quickly are changes uploaded during sync?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 67,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.3899999999999998e-05,
+     "latency_ms": 0.6501179959741421
+    },
+    {
+     "id": "sy-02",
+     "question": "When are conflict copies deleted automatically?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 67,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.3899999999999998e-05,
+     "latency_ms": 0.647400003799703
+    },
+    {
+     "id": "sy-03",
+     "question": "How many recently opened notes does the mobile app store for offline use?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 19,
+      "input_tokens": 74,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.446e-05,
+     "latency_ms": 0.6583180002053268
+    },
+    {
+     "id": "sy-04",
+     "question": "What does an amber dot in the status bar mean?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 67,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.3899999999999998e-05,
+     "latency_ms": 0.654795003356412
+    },
+    {
+     "id": "sh-01",
+     "question": "What can a viewer do with a shared notebook?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 66,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.382e-05,
+     "latency_ms": 0.6467010025517084
+    },
+    {
+     "id": "sh-02",
+     "question": "Are public links enabled by default on the Team plan?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 69,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.406e-05,
+     "latency_ms": 0.6597100000362843
+    },
+    {
+     "id": "sh-03",
+     "question": "How many guests can a Team workspace invite at no additional cost?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 72,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.43e-05,
+     "latency_ms": 0.6717569995089434
+    },
+    {
+     "id": "sh-04",
+     "question": "Can a guest be the owner of a notebook?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 65,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.374e-05,
+     "latency_ms": 0.6595629965886474
+    },
+    {
+     "id": "bi-01",
+     "question": "How much does the Pro plan cost per month?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 66,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.382e-05,
+     "latency_ms": 0.6572389975190163
+    },
+    {
+     "id": "bi-02",
+     "question": "What is the refund policy for annual Pro subscriptions?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 69,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.406e-05,
+     "latency_ms": 0.800761001300998
+    },
+    {
+     "id": "bi-03",
+     "question": "When does a plan downgrade take effect?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 65,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.374e-05,
+     "latency_ms": 1.0589869998511858
+    },
+    {
+     "id": "bi-04",
+     "question": "Which Team plans can pay by invoice?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 64,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.366e-05,
+     "latency_ms": 1.0566779965301976
+    },
+    {
+     "id": "se-01",
+     "question": "How often are encryption keys rotated?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 65,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.374e-05,
+     "latency_ms": 0.8245019998867065
+    },
+    {
+     "id": "se-02",
+     "question": "Can end-to-end encrypted notebooks be shared through public links?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 72,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.43e-05,
+     "latency_ms": 0.8780280040809885
+    },
+    {
+     "id": "se-03",
+     "question": "When do web client sessions expire?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 64,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.366e-05,
+     "latency_ms": 0.8238769951276481
+    },
+    {
+     "id": "ex-01",
+     "question": "How long is the full account export download link valid?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 69,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.406e-05,
+     "latency_ms": 0.7354030021815561
+    },
+    {
+     "id": "ex-02",
+     "question": "What happens when a previous version of a note is restored?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 15,
+      "input_tokens": 70,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.414e-05,
+     "latency_ms": 0.757229994633235
+    },
+    {
+     "id": "ex-03",
+     "question": "How long do deleted notes stay in the trash?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 66,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.382e-05,
+     "latency_ms": 0.6630179996136576
+    },
+    {
+     "id": "ap-01",
+     "question": "What is the API rate limit per token?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 65,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.374e-05,
+     "latency_ms": 0.6529450038215145
+    },
+    {
+     "id": "ap-02",
+     "question": "How are webhook deliveries signed?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 64,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.366e-05,
+     "latency_ms": 0.8386780027649365
+    },
+    {
+     "id": "ap-03",
+     "question": "How many items do list endpoints return per page?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 68,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.398e-05,
+     "latency_ms": 0.7694919986533932
+    },
+    {
+     "id": "tr-01",
+     "question": "What should I do if notes are not syncing and the status dot is red?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "troubleshooting.md",
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 72,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.43e-05,
+     "latency_ms": 0.9350289983558469
+    },
+    {
+     "id": "tr-02",
+     "question": "What is the attachment size limit on the Free plan?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "troubleshooting.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 68,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.398e-05,
+     "latency_ms": 0.9783630011952482
+    },
+    {
+     "id": "tr-03",
+     "question": "How fast does priority support respond for Team plan workspaces?",
+     "answer": "I do not know based on the provided context.",
+     "retrieved_sources": [],
+     "relevant_sources": [
+      "troubleshooting.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 16,
+      "input_tokens": 71,
+      "output_tokens": 11
+     },
+     "cost_usd": 2.4220000000000002e-05,
+     "latency_ms": 0.8648700022604316
+    }
+   ]
+  },
+  "tail": "<!-- evalgate-report -->\n## evalgate report\n\n\u274c **Eval gate failed** \u00b7 mode `mock` \u00b7 28 golden questions \u00b7 config `8e9fb824597b`\n\n| Metric | Value | Baseline \u0394 | Gate | Status |\n|---|---:|---:|---|:---:|\n| Recall@k | 0.000 | -1.000 | absolute >= 0.900<br>regression >= 0.970 | \u274c |\n| MRR | 0.000 | -0.917 | absolute >= 0.800<br>regression >= 0.867 | \u274c |\n| Faithfulness | 1.000 | +0.000 | absolute >= 0.900<br>regression >= 0.950 | \u2705 |\n| Answer relevance | 0.000 | -0.887 | absolute >= 0.750<br>regression >= 0.837 | \u274c |\n| Cost / query (USD) | $0.000024 | -66.7% | absolute <= $0.000150<br>regression <= $0.000083 | \u2705 |\n\n<details><summary>Cost model and pipeline settings</summary>\n\n- Generation model: `amazon.nova-lite-v1:0` \u00b7 embedding model: `amazon.titan-embed-text-v2:0` (512d)\n- Chunking: 120 words, 30 overlap \u00b7 top_k 4\n- Avg tokens / query: 67.6 in, 11.0 out\n- Estimated cost per 1,000 queries: $0.0239\n  - embedding: $0.00000025 / query\n  - generation input: $0.00000405 / query\n  - generation output: $0.00000264 / query\n  - infrastructure: $0.00001700 / query\n\n</details>\n\n<details><summary>Lowest-scoring questions</summary>\n\n| ID | Question | Recall@k | Relevance | Retrieved |\n|---|---|---:|---:|---|\n| `ap-01` | What is the API rate limit per token? | 0.00 | 0.00 |  |\n| `ap-02` | How are webhook deliveries signed? | 0.00 | 0.00 |  |\n| `ap-03` | How many items do list endpoints return per page? | 0.00 | 0.00 |  |\n| `bi-01` | How much does the Pro plan cost per month? | 0.00 | 0.00 |  |\n| `bi-02` | What is the refund policy for annual Pro subscriptions? | 0.00 | 0.00 |  |\n\n</details>\n\n**Failing checks**\n\n- `recall_at_k` absolute: 0.000 is not >= 0.900\n- `mrr` absolute: 0.000 is not >= 0.800\n- `answer_relevance` absolute: 0.000 is not >= 0.750\n- `recall_at_k` regression: 0.000 is not >= 0.970 (baseline 1, max drop 0.03)\n- `mrr` regression: 0.000 is not >= 0.867 (baseline 0.9167, max drop 0.05)\n- `answer_relevance` regression: 0.000 is not >= 0.837 (baseline 0.8867, max drop 0.05)\n\n"
+ },
+ "eval_runs": {
+  "st-golden": {
+   "exit_code": 0,
+   "seconds": 5.58,
+   "tail": ""
+  },
+  "st-squad": {
+   "exit_code": 0,
+   "seconds": 13.05,
+   "tail": ""
+  },
+  "llm-golden": {
+   "exit_code": 0,
+   "seconds": 31.77,
+   "tail": ""
+  }
+ }
+}

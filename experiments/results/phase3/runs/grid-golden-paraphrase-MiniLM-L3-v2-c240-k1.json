@@ -1,0 +1,723 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {
+   "chunking": {
+    "chunk_size": 240,
+    "chunk_overlap": 60
+   },
+   "retrieval": {
+    "top_k": 1
+   },
+   "local": {
+    "embedding_model": "sentence-transformers/paraphrase-MiniLM-L3-v2"
+   }
+  },
+  "config": {
+   "chunking": {
+    "chunk_size": 240,
+    "chunk_overlap": 60,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 1,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "3c2e2174e94a",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.07,
+   "queries": 0.1,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.5536,
+  "mrr": 0.5714,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.5997,
+  "cost_per_query_usd": 4.794e-05,
+  "cost_per_1k_queries_usd": 0.0479,
+  "avg_input_tokens": 340.5,
+  "avg_output_tokens": 42.9,
+  "p95_latency_ms": 5.4,
+  "p50_latency_ms": 3.03,
+  "mean_latency_ms": 3.39
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 3.826e-05,
+   "latency_ms": 3.03,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 307,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.7300000000000005e-05,
+   "latency_ms": 7.23,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 386,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4286
+   },
+   "judge": null,
+   "cost_usd": 5.36e-05,
+   "latency_ms": 3.18,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 371,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 3.9819999999999995e-05,
+   "latency_ms": 5.38,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 334,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.124e-05,
+   "latency_ms": 2.91,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 356,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.6739999999999995e-05,
+   "latency_ms": 2.78,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 356,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 5.576e-05,
+   "latency_ms": 3.29,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 377,
+    "output_tokens": 66
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.1667
+   },
+   "judge": null,
+   "cost_usd": 4.398e-05,
+   "latency_ms": 2.91,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 370,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 4.75e-05,
+   "latency_ms": 2.77,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 337,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.9080000000000004e-05,
+   "latency_ms": 2.91,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 339,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4286
+   },
+   "judge": null,
+   "cost_usd": 5.22e-05,
+   "latency_ms": 3.58,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 334,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.714e-05,
+   "latency_ms": 3.94,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 335,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.176e-05,
+   "latency_ms": 2.79,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 328,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.7720000000000004e-05,
+   "latency_ms": 2.99,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 332,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.7900000000000006e-05,
+   "latency_ms": 2.78,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 328,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 4.762e-05,
+   "latency_ms": 5.19,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 327,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.096e-05,
+   "latency_ms": 2.86,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 321,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5e-05,
+   "latency_ms": 3.14,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 328,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 3.798e-05,
+   "latency_ms": 2.84,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 303,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.44e-05,
+   "latency_ms": 3.03,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 305,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 5.066e-05,
+   "latency_ms": 3.11,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 373,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2857
+   },
+   "judge": null,
+   "cost_usd": 5.3740000000000004e-05,
+   "latency_ms": 2.88,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 369,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 4.712e-05,
+   "latency_ms": 2.83,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 303,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.638e-05,
+   "latency_ms": 3.67,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 303,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 4.2119999999999997e-05,
+   "latency_ms": 3.72,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 371,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6923
+   },
+   "judge": null,
+   "cost_usd": 5.424e-05,
+   "latency_ms": 3.21,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 375,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6
+   },
+   "judge": null,
+   "cost_usd": 4.7640000000000005e-05,
+   "latency_ms": 2.85,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 331,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2727
+   },
+   "judge": null,
+   "cost_usd": 4.9540000000000003e-05,
+   "latency_ms": 2.98,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 334,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  }
+ ]
+}

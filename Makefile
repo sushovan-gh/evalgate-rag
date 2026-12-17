@@ -7,7 +7,7 @@ DEMO_PORT ?= 8503
 TF_DIRS := infra/bootstrap infra/envs/dev infra/envs/prod $(wildcard infra/modules/*)
 
 .PHONY: help install install-local lint fmt test eval eval-degraded eval-baseline local local-ingest local-eval demo \
-	docker-up tf-validate tflint checkov actionlint clean
+	docker-up tf-validate tflint checkov actionlint clean experiments experiments-analyze
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -71,6 +71,18 @@ lint: ## All static checks
 	ruff check .
 	ruff format --check .
 	$(MAKE) tf-validate tflint checkov actionlint
+
+experiments: ## Paper experiments, phases 1-3 (hours on CPU; needs '.[experiments]' and Ollama, see experiments/RESULTS.md)
+	$(PYTHON) -m experiments.datasets
+	$(PYTHON) -m experiments.phase2 --tracks st:golden,st:squad --repeats 3
+	$(PYTHON) -m experiments.phase2 --tracks llm:golden --skip-ci --repeats 3 --work-suffix=-llm
+	$(PYTHON) -m experiments.sweep llm
+	$(PYTHON) -m experiments.sweep grid
+	$(PYTHON) -m experiments.sweep runtime --repeats 3
+	$(PYTHON) -m experiments.analyze
+
+experiments-analyze: ## Rebuild experiment tables and figures from the committed raw results
+	$(PYTHON) -m experiments.analyze
 
 clean: ## Remove build artifacts and caches
 	find . -type d \( -name .terraform -o -name __pycache__ -o -name .pytest_cache -o -name .ruff_cache -o -name '*.egg-info' -o -name .build \) -prune -exec rm -rf {} +

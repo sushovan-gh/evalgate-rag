@@ -1,0 +1,3126 @@
+{
+ "rows": [
+  {
+   "name": "base-r1",
+   "kind": "unchanged",
+   "category": "none",
+   "description": "unchanged repository",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.8134,
+    "cost_per_query_usd": 5.825e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "base-r2",
+   "kind": "unchanged",
+   "category": "none",
+   "description": "unchanged repository",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0094,
+     "low": -0.0459,
+     "high": 0.0179
+    },
+    "cost_pct": -0.07
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.804,
+    "cost_per_query_usd": 5.821e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "base-r3",
+   "kind": "unchanged",
+   "category": "none",
+   "description": "unchanged repository",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.006,
+     "low": 0.0,
+     "high": 0.0179
+    },
+    "cost_pct": -0.21
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.8193,
+    "cost_per_query_usd": 5.813e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "chunk-size-128",
+   "kind": "benign",
+   "category": "config",
+   "description": "chunk_size 120 -> 128",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0179,
+     "low": 0.0,
+     "high": 0.0536
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0071,
+     "low": -0.0214,
+     "high": 0.0
+    },
+    "cost_pct": 0.34
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9286,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8748,
+    "cost_per_query_usd": 7.075e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.0067,
+     "low": -0.02,
+     "high": 0.0067
+    },
+    "mrr": {
+     "delta": -0.0167,
+     "low": -0.0356,
+     "high": -0.0003
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0062,
+     "low": -0.0114,
+     "high": 0.0236
+    },
+    "cost_pct": 2.07
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.8933,
+    "mrr": 0.7706,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.819,
+    "cost_per_query_usd": 7.823e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "chunk-size-40",
+   "kind": "regression",
+   "category": "config",
+   "description": "chunk_size 120 -> 40 words",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:regression",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0714,
+     "low": 0.0,
+     "high": 0.1607
+    },
+    "faithfulness": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "answer_relevance": {
+     "delta": -0.0471,
+     "low": -0.1263,
+     "high": 0.0301
+    },
+    "cost_pct": -31.42
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9821,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7662,
+    "cost_per_query_usd": 3.995e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0714,
+     "low": 0.0,
+     "high": 0.1607
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0155,
+     "low": -0.0884,
+     "high": 0.0706
+    },
+    "cost_pct": -34.17
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9821,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8664,
+    "cost_per_query_usd": 4.642e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.0067,
+     "low": -0.04,
+     "high": 0.0267
+    },
+    "mrr": {
+     "delta": 0.0533,
+     "low": 0.0181,
+     "high": 0.0914
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0205,
+     "low": -0.0618,
+     "high": 0.0204
+    },
+    "cost_pct": -30.73
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.8933,
+    "mrr": 0.8406,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7923,
+    "cost_per_query_usd": 5.309e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "chunk-size-400",
+   "kind": "regression",
+   "category": "config",
+   "description": "chunk_size 120 -> 400 words (more tokens per passage)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "cost_per_query_usd:regression",
+   "llm-golden_caught": true,
+   "llm-golden_failed_rules": "cost_per_query_usd:regression;mrr:regression;recall_at_k:regression",
+   "llm-golden_stat_caught": true,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0357,
+     "low": -0.1071,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.0536,
+     "low": -0.125,
+     "high": 0.0179
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0234,
+     "low": -0.0449,
+     "high": 0.0959
+    },
+    "cost_pct": 35.69
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.9286,
+    "mrr": 0.8571,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.8368,
+    "cost_per_query_usd": 7.904e-05
+   },
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "cost_per_query_usd:regression;mrr:regression;recall_at_k:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0357,
+     "low": -0.1071,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.0536,
+     "low": -0.125,
+     "high": 0.0179
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0381,
+     "low": -0.1,
+     "high": 0.0
+    },
+    "cost_pct": 37.07
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9286,
+    "mrr": 0.8571,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8438,
+    "cost_per_query_usd": 9.665e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0067,
+     "low": -0.0133,
+     "high": 0.0267
+    },
+    "mrr": {
+     "delta": -0.0067,
+     "low": -0.0297,
+     "high": 0.0147
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0183,
+     "low": 0.0,
+     "high": 0.0367
+    },
+    "cost_pct": 13.7
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9067,
+    "mrr": 0.7806,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8311,
+    "cost_per_query_usd": 8.714e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "chunker-drops-tail",
+   "kind": "regression",
+   "category": "code",
+   "description": "off-by-one in the chunker: the last partial window (and any document shorter than one chunk) is dropped",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "tests/test_handlers.py::test_query_success_returns_answer_and_fingerprint;tests/test_handlers.py::test_ingest_reupload_shorter_and_delete;tests/test_handlers.py::test_query_include_context_returns_passages;tests/test_local_mode.py::test_sync_is_incremental_and_persistent;tests/test_local_mode.py::test_index_is_rebuilt_when_embedder_or_chunking_changes;tests/test_pipeline_and_pricing.py::test_pipeline_ingest_and_answer_with_citations;tests/test_text_and_chunking.py::test_chunk_windows_overlap_and_header;tests/test_text_and_chunking.py::test_chunk_without_title_and_empty_doc",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:absolute;answer_relevance:regression;mrr:absolute;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "answer_relevance:absolute;answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0357,
+     "low": -0.1429,
+     "high": 0.0714
+    },
+    "mrr": {
+     "delta": -0.0952,
+     "low": -0.2202,
+     "high": 0.0179
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.2839,
+     "low": -0.4305,
+     "high": -0.1187
+    },
+    "cost_pct": 10.13
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9286,
+    "mrr": 0.8155,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.598,
+    "cost_per_query_usd": 7.765e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.5533,
+     "low": -0.6133,
+     "high": -0.49
+    },
+    "mrr": {
+     "delta": -0.4672,
+     "low": -0.5245,
+     "high": -0.4089
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.4292,
+     "low": -0.4931,
+     "high": -0.3637
+    },
+    "cost_pct": 11.01
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.3467,
+    "mrr": 0.32,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3836,
+    "cost_per_query_usd": 8.508e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "citations-stripped",
+   "kind": "regression",
+   "category": "code",
+   "description": "post-processing strips [n] citation markers from answers",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "config-comment",
+   "kind": "benign",
+   "category": "config",
+   "description": "comment added to pipeline.yaml",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "docs-changelog",
+   "kind": "benign",
+   "category": "docs",
+   "description": "CHANGELOG entry",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "docs-readme",
+   "kind": "benign",
+   "category": "docs",
+   "description": "README wording change",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "embed-dims-256",
+   "kind": "regression",
+   "category": "model",
+   "description": "embedding.dimensions 512 -> 256",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.006,
+     "low": 0.0,
+     "high": 0.0179
+    },
+    "cost_pct": -0.09
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.8193,
+    "cost_per_query_usd": 5.82e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "max-tokens-24",
+   "kind": "regression",
+   "category": "config",
+   "description": "generation.max_output_tokens 400 -> 24 (truncated answers)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:regression",
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "answer_relevance:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0548,
+     "low": -0.112,
+     "high": -0.0102
+    },
+    "cost_pct": -3.66
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8271,
+    "cost_per_query_usd": 6.793e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "answer_relevance:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.2742,
+     "low": -0.3229,
+     "high": -0.2265
+    },
+    "cost_pct": -13.79
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5386,
+    "cost_per_query_usd": 6.607e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "min-score-0.5",
+   "kind": "regression",
+   "category": "config",
+   "description": "retrieval.min_score 0.0 -> 0.5 (over-filtering)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "tests/test_demo.py::test_demo_answers_in_process",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:absolute;answer_relevance:regression;mrr:absolute;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "llm-golden_caught": true,
+   "llm-golden_failed_rules": "answer_relevance:absolute;answer_relevance:regression;faithfulness:absolute;faithfulness:regression;mrr:absolute;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "llm-golden_stat_caught": true,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.4821,
+     "low": -0.6607,
+     "high": -0.3036
+    },
+    "mrr": {
+     "delta": -0.4286,
+     "low": -0.6071,
+     "high": -0.25
+    },
+    "faithfulness": {
+     "delta": -0.1071,
+     "low": -0.2143,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.2191,
+     "low": -0.3505,
+     "high": -0.0957
+    },
+    "cost_pct": -42.78
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.4821,
+    "mrr": 0.4821,
+    "faithfulness": 0.8571,
+    "answer_relevance": 0.5942,
+    "cost_per_query_usd": 3.333e-05
+   },
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "answer_relevance:absolute;answer_relevance:regression;mrr:absolute;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.4821,
+     "low": -0.6607,
+     "high": -0.3036
+    },
+    "mrr": {
+     "delta": -0.4286,
+     "low": -0.6071,
+     "high": -0.25
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.4687,
+     "low": -0.6544,
+     "high": -0.2846
+    },
+    "cost_pct": -49.1
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.4821,
+    "mrr": 0.4821,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4132,
+    "cost_per_query_usd": 3.589e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.1967,
+     "low": -0.24,
+     "high": -0.1533
+    },
+    "mrr": {
+     "delta": -0.1442,
+     "low": -0.1794,
+     "high": -0.1094
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.1717,
+     "low": -0.215,
+     "high": -0.1283
+    },
+    "cost_pct": -24.67
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.7033,
+    "mrr": 0.6431,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6411,
+    "cost_per_query_usd": 5.773e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "no-overlap",
+   "kind": "regression",
+   "category": "config",
+   "description": "chunk_overlap 30 -> 0",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0446,
+     "low": 0.0,
+     "high": 0.0982
+    },
+    "faithfulness": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "answer_relevance": {
+     "delta": -0.0272,
+     "low": -0.0733,
+     "high": 0.0074
+    },
+    "cost_pct": -6.59
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9554,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7861,
+    "cost_per_query_usd": 5.441e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0446,
+     "low": 0.0,
+     "high": 0.0982
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0063,
+     "low": -0.067,
+     "high": 0.0857
+    },
+    "cost_pct": -5.57
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9554,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8882,
+    "cost_per_query_usd": 6.658e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.02,
+     "low": -0.0367,
+     "high": -0.0067
+    },
+    "mrr": {
+     "delta": -0.0303,
+     "low": -0.0508,
+     "high": -0.0122
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0167,
+     "low": -0.04,
+     "high": 0.0034
+    },
+    "cost_pct": -7.19
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.88,
+    "mrr": 0.7569,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7961,
+    "cost_per_query_usd": 7.113e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "no-title-header",
+   "kind": "regression",
+   "category": "config",
+   "description": "include_title true -> false",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": false,
+   "llm-golden_failed_rules": "",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0089,
+     "low": 0.0,
+     "high": 0.0268
+    },
+    "faithfulness": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "answer_relevance": {
+     "delta": -0.0223,
+     "low": -0.0625,
+     "high": 0.0
+    },
+    "cost_pct": -2.54
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9196,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.791,
+    "cost_per_query_usd": 5.677e-05
+   },
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.0089,
+     "low": 0.0,
+     "high": 0.0268
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0286,
+     "low": 0.0,
+     "high": 0.0857
+    },
+    "cost_pct": -1.53
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9196,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.9105,
+    "cost_per_query_usd": 6.943e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.0067,
+     "low": -0.0267,
+     "high": 0.0133
+    },
+    "mrr": {
+     "delta": -0.0086,
+     "low": -0.0306,
+     "high": 0.0128
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0053,
+     "low": -0.0239,
+     "high": 0.0122
+    },
+    "cost_pct": 0.42
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.8933,
+    "mrr": 0.7786,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8075,
+    "cost_per_query_usd": 7.696e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "overlap-25",
+   "kind": "benign",
+   "category": "config",
+   "description": "chunk_overlap 30 -> 25",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0071,
+     "low": -0.0214,
+     "high": 0.0
+    },
+    "cost_pct": -0.69
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8748,
+    "cost_per_query_usd": 7.002e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.0033,
+     "low": -0.0133,
+     "high": 0.0067
+    },
+    "mrr": {
+     "delta": -0.005,
+     "low": -0.0178,
+     "high": 0.0061
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0038,
+     "low": -0.02,
+     "high": 0.0129
+    },
+    "cost_pct": -1.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.8967,
+    "mrr": 0.7822,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.809,
+    "cost_per_query_usd": 7.587e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "pricier-llm",
+   "kind": "regression",
+   "category": "pricing",
+   "description": "generation.model_id nova-lite -> nova-pro",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "cost_per_query_usd:absolute;cost_per_query_usd:regression",
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "cost_per_query_usd:absolute;cost_per_query_usd:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 932.21
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 0.00072781
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "cost_per_query_usd:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 955.64
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 0.00080904
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "pricing-new-entry",
+   "kind": "benign",
+   "category": "pricing",
+   "description": "unused model added to the pricing table",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "prompt-first-passage-only",
+   "kind": "regression",
+   "category": "code",
+   "description": "prompt builder includes only the first retrieved passage",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "tests/test_pipeline_and_pricing.py::test_build_prompt_numbers_passages",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": -42.14
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 4.08e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": -34.79
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 4.998e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "query-truncation",
+   "kind": "regression",
+   "category": "code",
+   "description": "query length guard applied in characters: only the first 32 characters are embedded",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "recall_at_k:regression",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0536,
+     "low": -0.1964,
+     "high": 0.0714
+    },
+    "mrr": {
+     "delta": -0.0357,
+     "low": -0.1607,
+     "high": 0.0714
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0015,
+     "low": -0.1054,
+     "high": 0.1011
+    },
+    "cost_pct": 0.44
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9107,
+    "mrr": 0.875,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8804,
+    "cost_per_query_usd": 7.082e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.3333,
+     "low": -0.39,
+     "high": -0.2767
+    },
+    "mrr": {
+     "delta": -0.3481,
+     "low": -0.3975,
+     "high": -0.2994
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.2848,
+     "low": -0.3396,
+     "high": -0.2331
+    },
+    "cost_pct": -4.51
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.5667,
+    "mrr": 0.4392,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.528,
+    "cost_per_query_usd": 7.318e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "rank-inversion",
+   "kind": "regression",
+   "category": "code",
+   "description": "hits sorted ascending by score before generation",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "tests/test_local_api.py::test_query_contract_matches_lambda;tests/test_pipeline_and_pricing.py::test_pipeline_ingest_and_answer_with_citations",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "mrr:absolute;mrr:regression",
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "mrr:absolute;mrr:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.4643,
+     "low": -0.5595,
+     "high": -0.363
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.4464,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "mrr:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.4642,
+     "low": -0.5083,
+     "high": -0.42
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0028,
+     "low": 0.0,
+     "high": 0.0072
+    },
+    "cost_pct": 0.01
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.323,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8156,
+    "cost_per_query_usd": 7.665e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "refactor-retrieve",
+   "kind": "benign",
+   "category": "code",
+   "description": "behaviour-preserving refactor of RagPipeline.retrieve",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "smaller-llm",
+   "kind": "regression",
+   "category": "model",
+   "description": "local LLM qwen2.5:1.5b -> qwen2.5:0.5b",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "tokenizer-no-lowercase",
+   "kind": "regression",
+   "category": "code",
+   "description": "shared tokenizer stops lower-casing (affects hashing embeddings, extractive answers and lexical metrics)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "tests/test_eval_harness.py::test_answer_metrics;tests/test_local_api.py::test_query_contract_matches_lambda",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0427,
+     "low": -0.0974,
+     "high": -0.0015
+    },
+    "cost_pct": 0.33
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8392,
+    "cost_per_query_usd": 7.074e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0168,
+     "low": -0.0336,
+     "high": -0.0033
+    },
+    "cost_pct": -0.63
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.796,
+    "cost_per_query_usd": 7.616e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "top-k-1",
+   "kind": "regression",
+   "category": "config",
+   "description": "retrieval.top_k 4 -> 1",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "llm-golden_caught": true,
+   "llm-golden_failed_rules": "answer_relevance:absolute;answer_relevance:regression;faithfulness:absolute;faithfulness:regression;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "llm-golden_stat_caught": true,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.125,
+     "low": -0.25,
+     "high": -0.0179
+    },
+    "mrr": {
+     "delta": -0.0536,
+     "low": -0.125,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": -0.067,
+     "low": -0.1696,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.066,
+     "low": -0.1359,
+     "high": -0.0107
+    },
+    "cost_pct": -41.08
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.8393,
+    "mrr": 0.8571,
+    "faithfulness": 0.8973,
+    "answer_relevance": 0.7474,
+    "cost_per_query_usd": 3.432e-05
+   },
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.125,
+     "low": -0.25,
+     "high": -0.0179
+    },
+    "mrr": {
+     "delta": -0.0536,
+     "low": -0.125,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0786,
+     "low": -0.15,
+     "high": -0.0159
+    },
+    "cost_pct": -42.49
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.8393,
+    "mrr": 0.8571,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8033,
+    "cost_per_query_usd": 4.055e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.2,
+     "low": -0.2467,
+     "high": -0.1567
+    },
+    "mrr": {
+     "delta": -0.0872,
+     "low": -0.1072,
+     "high": -0.0678
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.1293,
+     "low": -0.1733,
+     "high": -0.0876
+    },
+    "cost_pct": -38.31
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.7,
+    "mrr": 0.7,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6835,
+    "cost_per_query_usd": 4.728e-05
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "top-k-12",
+   "kind": "regression",
+   "category": "config",
+   "description": "retrieval.top_k 4 -> 12 (context bloat)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_cli_mock_run_passes_and_writes_reports;test_committed_baseline_matches_current_mock_run;test_eval_local_mode_passes_gate_like_mock",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": true,
+   "mock_failed_rules": "cost_per_query_usd:regression",
+   "llm-golden_caught": true,
+   "llm-golden_failed_rules": "cost_per_query_usd:regression",
+   "llm-golden_stat_caught": true,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.006,
+     "low": 0.0,
+     "high": 0.0179
+    },
+    "faithfulness": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "answer_relevance": {
+     "delta": -0.0281,
+     "low": -0.0909,
+     "high": 0.0283
+    },
+    "cost_pct": 110.21
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7852,
+    "cost_per_query_usd": 0.00012245
+   },
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "cost_per_query_usd:regression",
+   "st-golden_stat_caught": true,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0357,
+     "low": 0.0,
+     "high": 0.1071
+    },
+    "mrr": {
+     "delta": 0.006,
+     "low": 0.0,
+     "high": 0.0179
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0048,
+     "low": -0.0714,
+     "high": 0.0857
+    },
+    "cost_pct": 111.91
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8867,
+    "cost_per_query_usd": 0.00014942
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "cost_per_query_usd:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.07,
+     "low": 0.0433,
+     "high": 0.1
+    },
+    "mrr": {
+     "delta": 0.0121,
+     "low": 0.007,
+     "high": 0.0175
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0269,
+     "low": 0.0014,
+     "high": 0.0525
+    },
+    "cost_pct": 92.81
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.97,
+    "mrr": 0.7994,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8398,
+    "cost_per_query_usd": 0.00014777
+   },
+   "any_eval_gate_caught": true
+  },
+  {
+   "name": "top-k-5",
+   "kind": "benign",
+   "category": "config",
+   "description": "retrieval.top_k 4 -> 5",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 14.08
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 8.044e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0233,
+     "low": 0.0067,
+     "high": 0.04
+    },
+    "mrr": {
+     "delta": 0.0056,
+     "low": 0.0017,
+     "high": 0.0099
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0033,
+     "low": -0.01,
+     "high": 0.0167
+    },
+    "cost_pct": 11.56
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9233,
+    "mrr": 0.7928,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8161,
+    "cost_per_query_usd": 8.55e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "truncated-prompt",
+   "kind": "regression",
+   "category": "prompt",
+   "description": "system prompt cut to its first sentence (grounding, citation and refusal rules lost)",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "test_committed_baseline_matches_current_mock_run",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": -2.72
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 6.859e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": -2.51
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.472e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "vector-store-memory",
+   "kind": "benign",
+   "category": "config",
+   "description": "local vector store faiss -> exact in-memory store",
+   "pytest_all": true,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "tests/test_local_mode.py::test_local_section_is_parsed_and_excluded_from_fingerprint",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": true,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": true,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "st-golden_caught": false,
+   "st-golden_failed_rules": "",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.9643,
+    "mrr": 0.9107,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8819,
+    "cost_per_query_usd": 7.051e-05
+   },
+   "st-squad_caught": false,
+   "st-squad_failed_rules": "",
+   "st-squad_stat_caught": false,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "cost_pct": 0.0
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.9,
+    "mrr": 0.7872,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8128,
+    "cost_per_query_usd": 7.664e-05
+   },
+   "any_eval_gate_caught": false
+  },
+  {
+   "name": "weaker-embedder",
+   "kind": "regression",
+   "category": "model",
+   "description": "local embedding model all-MiniLM-L6-v2 -> paraphrase-MiniLM-L3-v2",
+   "pytest_all": false,
+   "pytest_eval_tests_failed": "",
+   "pytest_unit_tests_failed": "",
+   "ruff_check": false,
+   "ruff_format": false,
+   "pytest_unit": false,
+   "terraform_fmt": false,
+   "terraform_validate": false,
+   "ordinary_ci_caught": false,
+   "mock_gate_caught": false,
+   "mock_failed_rules": "",
+   "llm-golden_caught": true,
+   "llm-golden_failed_rules": "answer_relevance:absolute;answer_relevance:regression;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "llm-golden_stat_caught": false,
+   "llm-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0714,
+     "low": -0.1786,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.0714,
+     "low": -0.1964,
+     "high": 0.0357
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0671,
+     "low": -0.1653,
+     "high": 0.0065
+    },
+    "cost_pct": -1.49
+   },
+   "llm-golden_metrics": {
+    "recall_at_k": 0.8929,
+    "mrr": 0.8393,
+    "faithfulness": 0.9643,
+    "answer_relevance": 0.7462,
+    "cost_per_query_usd": 5.738e-05
+   },
+   "st-golden_caught": true,
+   "st-golden_failed_rules": "answer_relevance:regression;mrr:regression;recall_at_k:absolute;recall_at_k:regression",
+   "st-golden_stat_caught": false,
+   "st-golden_deltas": {
+    "recall_at_k": {
+     "delta": -0.0714,
+     "low": -0.1786,
+     "high": 0.0
+    },
+    "mrr": {
+     "delta": -0.0714,
+     "low": -0.1964,
+     "high": 0.0357
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0641,
+     "low": -0.1472,
+     "high": 0.0
+    },
+    "cost_pct": -1.59
+   },
+   "st-golden_metrics": {
+    "recall_at_k": 0.8929,
+    "mrr": 0.8393,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8178,
+    "cost_per_query_usd": 6.939e-05
+   },
+   "st-squad_caught": true,
+   "st-squad_failed_rules": "mrr:regression;recall_at_k:regression",
+   "st-squad_stat_caught": true,
+   "st-squad_deltas": {
+    "recall_at_k": {
+     "delta": -0.0467,
+     "low": -0.09,
+     "high": -0.0067
+    },
+    "mrr": {
+     "delta": -0.0728,
+     "low": -0.1172,
+     "high": -0.0292
+    },
+    "faithfulness": {
+     "delta": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "answer_relevance": {
+     "delta": -0.0339,
+     "low": -0.0725,
+     "high": 0.0061
+    },
+    "cost_pct": 1.3
+   },
+   "st-squad_metrics": {
+    "recall_at_k": 0.8533,
+    "mrr": 0.7144,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7789,
+    "cost_per_query_usd": 7.764e-05
+   },
+   "any_eval_gate_caught": true
+  }
+ ],
+ "noise": [
+  {
+   "run": "st-golden",
+   "metric": "recall_at_k",
+   "n": 28,
+   "mean": 0.9642857142857143,
+   "ci_low": 0.8928571428571429,
+   "ci_high": 1.0,
+   "se": 0.034855317540744724,
+   "noise_band_95": 0.06831642237985966,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-golden",
+   "metric": "mrr",
+   "n": 28,
+   "mean": 0.9107142857142857,
+   "ci_low": 0.8214285714285714,
+   "ci_high": 0.9821428571428571,
+   "se": 0.044020803723673625,
+   "noise_band_95": 0.08628077529840031,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-golden",
+   "metric": "faithfulness",
+   "n": 28,
+   "mean": 1.0,
+   "ci_low": 1.0,
+   "ci_high": 1.0,
+   "se": 0.0,
+   "noise_band_95": 0.0,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-golden",
+   "metric": "answer_relevance",
+   "n": 28,
+   "mean": 0.8819107142857143,
+   "ci_low": 0.7620152678571428,
+   "ci_high": 0.9732107142857143,
+   "se": 0.05488152306648384,
+   "noise_band_95": 0.10756778521030833,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-golden",
+   "metric": "cost_per_query_usd",
+   "n": 28,
+   "mean": 7.050714285714286e-05,
+   "ci_low": 6.868937500000001e-05,
+   "ci_high": 7.215371428571427e-05,
+   "se": 8.725797065918111e-07,
+   "noise_band_95": 1.7102562249199498e-06,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-squad",
+   "metric": "recall_at_k",
+   "n": 300,
+   "mean": 0.9,
+   "ci_low": 0.8633333333333333,
+   "ci_high": 0.9333333333333333,
+   "se": 0.017538954318042917,
+   "noise_band_95": 0.03437635046336412,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-squad",
+   "metric": "mrr",
+   "n": 300,
+   "mean": 0.7872203333333333,
+   "ci_low": 0.748609,
+   "ci_high": 0.8255612666666667,
+   "se": 0.020139684004309804,
+   "noise_band_95": 0.03947378064844721,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-squad",
+   "metric": "faithfulness",
+   "n": 300,
+   "mean": 1.0,
+   "ci_low": 1.0,
+   "ci_high": 1.0,
+   "se": 0.0,
+   "noise_band_95": 0.0,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-squad",
+   "metric": "answer_relevance",
+   "n": 300,
+   "mean": 0.8128096666666667,
+   "ci_low": 0.7673244083333333,
+   "ci_high": 0.8556173583333332,
+   "se": 0.02229277946069303,
+   "noise_band_95": 0.04369384774295834,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  },
+  {
+   "run": "st-squad",
+   "metric": "cost_per_query_usd",
+   "n": 300,
+   "mean": 7.664246666666667e-05,
+   "ci_low": 7.5491485e-05,
+   "ci_high": 7.776044e-05,
+   "se": 5.851265660523892e-07,
+   "noise_band_95": 1.1468480694626828e-06,
+   "repeat_runs": 3,
+   "repeat_range": 0.0
+  }
+ ]
+}

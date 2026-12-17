@@ -1,0 +1,824 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {},
+  "config": {
+   "chunking": {
+    "chunk_size": 400,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 4,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "505c474540ef",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.14,
+   "queries": 0.17,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.9286,
+  "mrr": 0.8571,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8438,
+  "cost_per_query_usd": 9.665e-05,
+  "cost_per_1k_queries_usd": 0.0966,
+  "avg_input_tokens": 1144.8,
+  "avg_output_tokens": 44.8,
+  "p95_latency_ms": 8.7,
+  "p50_latency_ms": 5.21,
+  "mean_latency_ms": 5.55
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2
+   },
+   "judge": null,
+   "cost_usd": 9.112000000000001e-05,
+   "latency_ms": 5.51,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1116,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "End-to-end encrypted notebooks cannot be searched from the web client and cannot be shared through public links. [2]"
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.506e-05,
+   "latency_ms": 5.06,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1182,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "getting-started.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A workspace contains notebooks, and a notebook contains notes. [1] A single notebook can hold up to 5,000 notes. [1]"
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.128000000000001e-05,
+   "latency_ms": 4.79,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1151,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "getting-started.md",
+    "security-and-encryption.md",
+    "export-and-backup.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Keyboard shortcuts Press Ctrl+K (Cmd+K on macOS) to open the command palette. [1]"
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010407999999999999,
+   "latency_ms": 8.69,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 1173,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "getting-started.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Custom templates are stored in a notebook named Templates, and any note placed in that notebook becomes available from the New from template menu. [2] By default the mobile app stores the 500 most recently opened notes for offline use; the desktop app stores every note. [3]"
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.936e-05,
+   "latency_ms": 4.9,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1158,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "How sync works Changes are uploaded in the background within five seconds of the last keystroke. [1] An amber dot means changes are waiting to upload, and a red dot means sync has failed and needs attention. [1]"
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010293999999999999,
+   "latency_ms": 4.47,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 1126,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "sharing-and-permissions.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Conflict copies When the same paragraph is edited on two devices while both are offline, Quillnote keeps the version that synced first and saves the other version as a conflict copy. [1] Conflict copies appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [1]"
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010436000000000001,
+   "latency_ms": 5.88,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1223,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "By default the mobile app stores the 500 most recently opened notes for offline use; the desktop app stores every note. [1] The app is slow on large notebooks Notebooks with more than 2,000 notes load more slowly on mobile. [3]"
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": null,
+   "cost_usd": 9.654e-05,
+   "latency_ms": 5.19,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1170,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Sync status A green dot in the status bar means everything is synced. [1] Notes are not syncing First check the sync status dot in the status bar. [4]"
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 9.946e-05,
+   "latency_ms": 4.84,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1203,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "getting-started.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Notes and notebooks can be shared with other people inside or outside a workspace. [1] A note can be shared more broadly than its notebook, but never more narrowly. [1]"
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.27e-05,
+   "latency_ms": 4.77,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1094,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "security-and-encryption.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [1] Quillnote offers three plans: Free, Pro and Team. [2]"
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.606e-05,
+   "latency_ms": 5.9,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1165,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "getting-started.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Guests People outside the workspace can be invited as guests. [1] On the Team plan a workspace may invite up to 50 guests at no additional cost. [1]"
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.591999999999999e-05,
+   "latency_ms": 6.18,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1148,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [1] Guests can only be viewers or editors, never owners. [1]"
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.952000000000002e-05,
+   "latency_ms": 5.23,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1124,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "getting-started.md",
+    "export-and-backup.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Pro plan The Pro plan costs 6 dollars per month, or 60 dollars per year when billed annually. [1] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [1]"
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.248000000000001e-05,
+   "latency_ms": 5.21,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1078,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Annual Pro subscriptions can be refunded in full within 14 days of purchase; monthly subscriptions are not refundable. [1]"
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.764000000000002e-05,
+   "latency_ms": 5.01,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1157,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Changing plans and refunds Upgrades take effect immediately and are prorated for the rest of the billing cycle. [1] Downgrades take effect at the end of the current billing cycle. [1]"
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 9.238e-05,
+   "latency_ms": 5.16,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1073,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Payment methods Quillnote accepts major credit cards and, for Team plans with more than 20 members, payment by invoice. [1]"
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.847999999999999e-05,
+   "latency_ms": 4.77,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 1113,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Security and Encryption [1] Encryption keys are rotated every 90 days. [1]"
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010364,
+   "latency_ms": 5.91,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1222,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "End-to-end encrypted notebooks Pro and Team users can mark a notebook as end-to-end encrypted. [2] End-to-end encrypted notebooks cannot be searched from the web client and cannot be shared through public links. [2]"
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.234e-05,
+   "latency_ms": 5.62,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1085,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Session management Sessions on the web client expire after 14 days of inactivity. [2] Quillnote keeps notes synchronised across the desktop, mobile and web clients. [3]"
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.192e-05,
+   "latency_ms": 5.33,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1097,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "plans-and-billing.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Full account export A full account export is requested from the Data page in account settings. [1] The download link stays valid for seven days. [1]"
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010070000000000001,
+   "latency_ms": 8.81,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1155,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "A previous version can be restored from the History panel; restoring creates a new version rather than deleting newer ones. [1] Workspace administrators on the Team plan can restore notes from any member's trash during that period. [1]"
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.879999999999999e-05,
+   "latency_ms": 4.97,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1168,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "security-and-encryption.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Trash Deleted notes move to the trash and are permanently removed after 30 days. [1] Workspace administrators on the Team plan can restore notes from any member's trash during that period. [1]"
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 9.752e-05,
+   "latency_ms": 4.94,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1143,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "security-and-encryption.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Authentication API requests are authenticated with personal access tokens created on the Developer page in account settings. [1] Rate limits The API allows 120 requests per minute per token. [1]"
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.533999999999999e-05,
+   "latency_ms": 4.63,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1119,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [1] Failed deliveries are retried with exponential backoff for up to 24 hours. [1]"
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.678e-05,
+   "latency_ms": 5.39,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1146,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Bulk endpoints accept up to 100 notes per request. [1] Pagination List endpoints return at most 50 items per page and include a next_page token when more results are available. [1]"
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0769
+   },
+   "judge": null,
+   "cost_usd": 9.588000000000001e-05,
+   "latency_ms": 6.46,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1157,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "answer": "Sync status A green dot in the status bar means everything is synced. [1] Notes are not syncing First check the sync status dot in the status bar. [2]"
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6
+   },
+   "judge": null,
+   "cost_usd": 9.743999999999999e-05,
+   "latency_ms": 5.12,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1161,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "getting-started.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Free plan The Free plan includes up to 1,000 notes, two synced devices and 100 MB of new attachment uploads per month. [1]"
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.640000000000001e-05,
+   "latency_ms": 6.53,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1147,
+    "output_tokens": 43
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Team plan workspaces get priority support with a response within four business hours. [2] On the Team plan a workspace may invite up to 50 guests at no additional cost. [4]"
+  }
+ ]
+}

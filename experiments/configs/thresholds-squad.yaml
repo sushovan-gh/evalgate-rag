@@ -1,0 +1,11 @@
+# Gate rules for the SQuAD subset. The committed eval/thresholds.yaml floors were set for the
+# bundled golden set, so on a different dataset only the regression rules (same limits as
+# eval/thresholds.yaml) are applied, against a baseline measured on the unchanged repository.
+regression:
+  max_drop:
+    recall_at_k: 0.03
+    mrr: 0.05
+    faithfulness: 0.05
+    answer_relevance: 0.05
+  max_increase_pct:
+    cost_per_query_usd: 15

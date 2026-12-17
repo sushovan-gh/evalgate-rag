@@ -1,0 +1,917 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {},
+  "config": {
+   "chunking": {
+    "chunk_size": 120,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 12,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "f18cbec889d0",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.4,
+   "queries": 0.19,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 1.0,
+  "mrr": 0.9167,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8867,
+  "cost_per_query_usd": 0.00014942,
+  "cost_per_1k_queries_usd": 0.1494,
+  "avg_input_tokens": 2022.8,
+  "avg_output_tokens": 45.2,
+  "p95_latency_ms": 7.8,
+  "p50_latency_ms": 5.41,
+  "mean_latency_ms": 5.77
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.1667,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014476000000000002,
+   "latency_ms": 5.81,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1994,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A verification link is sent to the email address and expires after 24 hours. [7] The download link stays valid for seven days. [11]"
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015158,
+   "latency_ms": 5.53,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 2140,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "security-and-encryption.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md",
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A single notebook can hold up to 5,000 notes. [1] A single notebook can hold up to 5,000 notes. [2]"
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015332,
+   "latency_ms": 6.14,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 2113,
+    "output_tokens": 39
+   },
+   "retrieved": [
+    "getting-started.md",
+    "security-and-encryption.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Keyboard shortcuts Press Ctrl+K (Cmd+K on macOS) to open the command palette. [1] To force an update, open the command palette and run Reindex search. [5]"
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015382,
+   "latency_ms": 5.74,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 2002,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Custom templates are stored in a notebook named Templates, and any note placed in that notebook becomes available from the New from template menu. [1] By default the mobile app stores the 500 most recently opened notes for offline use; the desktop app stores every note. [5]"
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001524,
+   "latency_ms": 6.53,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 2042,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "plans-and-billing.md",
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "How sync works Changes are uploaded in the background within five seconds of the last keystroke. [1] An amber dot means changes are waiting to upload, and a red dot means sync has failed and needs attention. [2]"
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014554,
+   "latency_ms": 4.82,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 1924,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Conflict copies appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [2] appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [3]"
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015848000000000001,
+   "latency_ms": 5.87,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 2121,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "getting-started.md",
+    "plans-and-billing.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "By default the mobile app stores the 500 most recently opened notes for offline use; the desktop app stores every note. [1] Attachments larger than 25 MB are not downloaded for offline use on mobile unless the note is pinned. [1]"
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": null,
+   "cost_usd": 0.00015258,
+   "latency_ms": 5.35,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 2104,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md",
+    "security-and-encryption.md",
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Sync status A green dot in the status bar means everything is synced. [1] Notes are not syncing First check the sync status dot in the status bar. [6]"
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015484000000000003,
+   "latency_ms": 4.94,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 2126,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "getting-started.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Notes and notebooks can be shared with other people inside or outside a workspace. [1] A note can be shared more broadly than its notebook, but never more narrowly. [2]"
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014345999999999999,
+   "latency_ms": 6.82,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1924,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "sync-and-offline.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "on the Team plan and must be enabled by a workspace administrator. [1] Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [2]"
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014478000000000003,
+   "latency_ms": 7.77,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1977,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Guests People outside the workspace can be invited as guests. [1] On the Team plan a workspace may invite up to 50 guests at no additional cost. [1]"
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014974,
+   "latency_ms": 7.63,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 2045,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Guests can only be viewers or editors, never owners. [1] An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [2]"
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015046000000000002,
+   "latency_ms": 6.64,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1973,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "getting-started.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Pro plan The Pro plan costs 6 dollars per month, or 60 dollars per year when billed annually. [1] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [1]"
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014588,
+   "latency_ms": 5.41,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1968,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sharing-and-permissions.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Annual Pro subscriptions can be refunded in full within 14 days of purchase; monthly subscriptions are not refundable. [1] Quillnote offers three plans: Free, Pro and Team. [2]"
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014270000000000003,
+   "latency_ms": 5.0,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1928,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sync-and-offline.md",
+    "security-and-encryption.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Downgrades take effect at the end of the current billing cycle. [1] Changing plans and refunds Upgrades take effect immediately and are prorated for the rest of [3]"
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 0.00015064,
+   "latency_ms": 4.95,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 2028,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "troubleshooting.md",
+    "security-and-encryption.md",
+    "export-and-backup.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Payment methods Quillnote accepts major credit cards and, for Team plans with more than 20 members, payment by invoice. [2] on the Team plan and must be enabled by a workspace administrator. [3]"
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014146000000000002,
+   "latency_ms": 4.96,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 1996,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "api-and-integrations.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Security and Encryption [1] Encryption keys are rotated every 90 days. [1]"
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015452,
+   "latency_ms": 6.79,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 2066,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "api-and-integrations.md",
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "End-to-end encrypted notebooks cannot be searched from the web client and cannot be shared through public links. [2] in end-to-end encrypted notebooks are only searchable on devices where the notebook is unlocked. [4]"
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014466000000000001,
+   "latency_ms": 4.97,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1957,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "getting-started.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Session management Sessions on the web client expire after 14 days of inactivity. [1] Quillnote keeps notes synchronised across the desktop, mobile and web clients. [7]"
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.000144,
+   "latency_ms": 5.02,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1965,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "security-and-encryption.md",
+    "plans-and-billing.md",
+    "api-and-integrations.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Full account export A full account export is requested from the Data page in account settings. [1] The download link stays valid for seven days. [1]"
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014924,
+   "latency_ms": 5.16,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1988,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "A previous version can be restored from the History panel; restoring creates a new version rather than deleting newer ones. [1] A previous version can be restored from the History panel; restoring creates a [2]"
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014686,
+   "latency_ms": 5.0,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1985,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Trash Deleted notes move to the trash and are permanently removed after 30 days. [1] Webhooks Webhooks notify an external URL when notes are created, updated or deleted. [8]"
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 0.0001499,
+   "latency_ms": 5.11,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 2016,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Authentication API requests are authenticated with personal access tokens created on the Developer page in account settings. [1] Rate limits The API allows 120 requests per minute per token. [1]"
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015318,
+   "latency_ms": 4.9,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 2059,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md",
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [1] Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [2]"
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014868000000000002,
+   "latency_ms": 5.07,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 2011,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Pagination List endpoints return at most 50 items per page and include a next_page token when more results are available. [1] Bulk endpoints accept up to 100 notes per request. [2]"
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0769
+   },
+   "judge": null,
+   "cost_usd": 0.00015264,
+   "latency_ms": 6.14,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 2103,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md",
+    "getting-started.md",
+    "security-and-encryption.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "answer": "Sync status A green dot in the status bar means everything is synced. [1] Notes are not syncing First check the sync status dot in the status bar. [3]"
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00015378,
+   "latency_ms": 8.11,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 2032,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "export-and-backup.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Free plan The Free plan includes up to 1,000 notes, two synced devices and 100 MB of new attachment uploads per month. [1] Attachments fail to upload Single attachments are limited to 200 MB on Pro and Team plans and 25 MB on the Free plan. [2]"
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00014998,
+   "latency_ms": 5.28,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 2052,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "security-and-encryption.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Team plan workspaces get priority support with a response within four business hours. [1] on the Team plan and must be enabled by a workspace administrator. [3]"
+  }
+ ]
+}

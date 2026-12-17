@@ -1,0 +1,3012 @@
+{
+ "meta": {
+  "dataset": "squad-300-100",
+  "dataset_has_answers": true,
+  "questions": 100,
+  "documents": 390,
+  "track": "llm",
+  "sets": {
+   "local": {
+    "generation_model": "qwen2.5:1.5b"
+   }
+  },
+  "config": {
+   "chunking": {
+    "chunk_size": 120,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 4,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "ollama",
+    "generation_model": "qwen2.5:1.5b",
+    "generation_base_url": "http://127.0.0.1:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "d79f5276c220",
+  "judge_model": "qwen2.5:3b",
+  "timings_s": {
+   "ingest": 0.24,
+   "queries": 227.24,
+   "judge": 339.15
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.88,
+  "mrr": 0.7808,
+  "faithfulness": 0.97,
+  "answer_relevance": 0.7689,
+  "cost_per_query_usd": 5.921e-05,
+  "cost_per_1k_queries_usd": 0.0592,
+  "avg_input_tokens": 594.4,
+  "avg_output_tokens": 26.2,
+  "p95_latency_ms": 3745.5,
+  "judge_faithfulness": 0.763,
+  "judge_answer_relevance": 0.763,
+  "judge_errors": 4,
+  "p50_latency_ms": 1958.48,
+  "mean_latency_ms": 2271.92
+ },
+ "examples": [
+  {
+   "id": "570d2556fed7b91900d45c48",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.368e-05,
+   "latency_ms": 3735.3,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 378,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a09-p001.md",
+    "squad-a18-p015.md",
+    "squad-a43-p021.md",
+    "squad-a43-p024.md"
+   ],
+   "relevant": [
+    "squad-a09-p001.md"
+   ],
+   "answer": "The Lambing Flat riots took place in New South Wales. [1]"
+  },
+  {
+   "id": "570d26efb3d812140066d490",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.49e-05,
+   "latency_ms": 1657.33,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 568,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a09-p015.md",
+    "squad-a09-p002.md",
+    "squad-a09-p005.md",
+    "squad-a09-p022.md"
+   ],
+   "relevant": [
+    "squad-a09-p002.md"
+   ],
+   "answer": "The State of Victoria has 8 electorates. [1]"
+  },
+  {
+   "id": "570d391fb3d812140066d575",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.332e-05,
+   "latency_ms": 2083.8,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 697,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a09-p013.md",
+    "squad-a09-p009.md",
+    "squad-a09-p012.md",
+    "squad-a09-p005.md"
+   ],
+   "relevant": [
+    "squad-a09-p013.md"
+   ],
+   "answer": "The coldest section of Victoria is the Victorian Alps in the northeast. [1]"
+  },
+  {
+   "id": "570d391fb3d812140066d578",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.986000000000001e-05,
+   "latency_ms": 1958.48,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 764,
+    "output_tokens": 28
+   },
+   "retrieved": [
+    "squad-a09-p013.md",
+    "squad-a09-p009.md",
+    "squad-a18-p019.md"
+   ],
+   "relevant": [
+    "squad-a09-p013.md"
+   ],
+   "answer": "The temperature in the highest portion of the mountain range in winter is below 0 \u00b0C (32 \u00b0F). [1]"
+  },
+  {
+   "id": "570d418dfed7b91900d45dc1",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.172e-05,
+   "latency_ms": 1631.44,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 524,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "squad-a09-p022.md",
+    "squad-a09-p015.md",
+    "squad-a09-p002.md",
+    "squad-a09-p012.md"
+   ],
+   "relevant": [
+    "squad-a09-p015.md"
+   ],
+   "answer": "The Governor of Victoria is Linda Dessau. [1]"
+  },
+  {
+   "id": "570d44abb3d812140066d600",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.708e-05,
+   "latency_ms": 1761.21,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 605,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a09-p017.md",
+    "squad-a09-p010.md",
+    "squad-a09-p015.md"
+   ],
+   "relevant": [
+    "squad-a09-p017.md"
+   ],
+   "answer": "Victoria has about 63,519 full-time teachers."
+  },
+  {
+   "id": "570d44abb3d812140066d601",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.94e-05,
+   "latency_ms": 2369.46,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 579,
+    "output_tokens": 31
+   },
+   "retrieved": [
+    "squad-a09-p017.md",
+    "squad-a45-p001.md",
+    "squad-a09-p010.md",
+    "squad-a45-p045.md"
+   ],
+   "relevant": [
+    "squad-a09-p017.md"
+   ],
+   "answer": "Over 462,000 students were enrolled in primary schools and more than 390,000 in secondary schools."
+  },
+  {
+   "id": "570d4606b3d812140066d61c",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.062e-05,
+   "latency_ms": 3328.27,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 655,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a09-p023.md",
+    "squad-a09-p018.md",
+    "squad-a09-p007.md",
+    "squad-a09-p016.md"
+   ],
+   "relevant": [
+    "squad-a09-p018.md"
+   ],
+   "answer": "Almost two-thirds of the nation's milk is produced in Victoria. [1]"
+  },
+  {
+   "id": "571136b8a58dae1900cd6d23",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.654000000000001e-05,
+   "latency_ms": 3946.47,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 561,
+    "output_tokens": 23
+   },
+   "retrieved": [
+    "squad-a11-p030.md",
+    "squad-a11-p005.md",
+    "squad-a11-p020.md"
+   ],
+   "relevant": [
+    "squad-a11-p005.md"
+   ],
+   "answer": "An example of a simple motion is the Stephenson, Joy and Walschaerts motions. [2]"
+  },
+  {
+   "id": "57114dfb50c2381900b54a56",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.2140000000000006e-05,
+   "latency_ms": 2784.52,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 522,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a11-p017.md",
+    "squad-a11-p000.md",
+    "squad-a11-p041.md",
+    "squad-a11-p045.md"
+   ],
+   "relevant": [
+    "squad-a11-p017.md"
+   ],
+   "answer": "The typical working fluid in a steam engine is water. [1]"
+  },
+  {
+   "id": "57115c7450c2381900b54a9d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.032e-05,
+   "latency_ms": 2138.97,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 616,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "squad-a11-p029.md",
+    "squad-a11-p041.md",
+    "squad-a11-p035.md"
+   ],
+   "relevant": [
+    "squad-a11-p029.md"
+   ],
+   "answer": "Steam turbines in power stations use surface condensers as a cold sink in the absence of CHP. [1]"
+  },
+  {
+   "id": "57115ff82419e314009555c6",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.4879999999999996e-05,
+   "latency_ms": 1664.61,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 565,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a11-p034.md",
+    "squad-a11-p042.md",
+    "squad-a11-p029.md",
+    "squad-a11-p021.md"
+   ],
+   "relevant": [
+    "squad-a11-p034.md"
+   ],
+   "answer": "Stators are fixed, similar to stators, to the turbine casing."
+  },
+  {
+   "id": "5711623e50c2381900b54ab9",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.654e-05,
+   "latency_ms": 2579.45,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 477,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "squad-a11-p038.md",
+    "squad-a11-p021.md",
+    "squad-a11-p036.md",
+    "squad-a11-p040.md"
+   ],
+   "relevant": [
+    "squad-a11-p038.md"
+   ],
+   "answer": "A typical steam engine has two mechanisms to keep boiler pressure from getting too high. [1] explicitly states that \"two independent mechanisms for ensuring that the pressure in the boiler does not go too high\" are present."
+  },
+  {
+   "id": "5711651050c2381900b54acc",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 6.238000000000001e-05,
+   "latency_ms": 1819.38,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 651,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "squad-a11-p029.md",
+    "squad-a11-p041.md",
+    "squad-a11-p045.md"
+   ],
+   "relevant": [
+    "squad-a11-p042.md"
+   ],
+   "answer": "In addition to recirculating water, condensers use surface condensers as a cold sink. [1]"
+  },
+  {
+   "id": "5711669550c2381900b54ae1",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 4.768e-05,
+   "latency_ms": 1882.62,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 485,
+    "output_tokens": 6
+   },
+   "retrieved": [
+    "squad-a44-p013.md",
+    "squad-a44-p036.md",
+    "squad-a44-p001.md",
+    "squad-a44-p020.md"
+   ],
+   "relevant": [
+    "squad-a11-p045.md"
+   ],
+   "answer": "I do not know."
+  },
+  {
+   "id": "5725b41838643c19005acb81",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.518e-05,
+   "latency_ms": 2598.43,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 565,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a14-p000.md",
+    "squad-a14-p007.md",
+    "squad-a14-p028.md"
+   ],
+   "relevant": [
+    "squad-a14-p000.md"
+   ],
+   "answer": "The first manned Apollo flight occurred in 1968. [1]"
+  },
+  {
+   "id": "5725c123271a42140099d134",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.202e-05,
+   "latency_ms": 2617.35,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 490,
+    "output_tokens": 22
+   },
+   "retrieved": [
+    "squad-a14-p012.md",
+    "squad-a14-p010.md",
+    "squad-a14-p037.md"
+   ],
+   "relevant": [
+    "squad-a14-p012.md"
+   ],
+   "answer": "The administrators and directors Gilruth, von Braun, and Debus reported to Mueller. [1]"
+  },
+  {
+   "id": "5725c2a038643c19005acc6d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 8.464e-05,
+   "latency_ms": 9612.43,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 598,
+    "output_tokens": 131
+   },
+   "retrieved": [
+    "squad-a14-p012.md",
+    "squad-a14-p013.md",
+    "squad-a14-p034.md"
+   ],
+   "relevant": [
+    "squad-a14-p013.md"
+   ],
+   "answer": "General Samuel C. Phillips was recruited by Mueller to be a manager for NASA projects on a loaned situation. Mueller got Webb's permission to recruit General Phillips, who gained a reputation for his effective management of the Minuteman program, as OMSF program controller. Phillips' superior officer Bernard A. Schriever agreed to loan Phillips to NASA, along with a staff of officers under him, on the condition that Phillips be made Apollo Program Director. Mueller agreed, and Phillips managed Apollo from January 1964, until it achieved the first manned landing in July 1969, after which he returned to Air Force duty."
+  },
+  {
+   "id": "5725c7f5271a42140099d1a2",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.93e-05,
+   "latency_ms": 2997.7,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 500,
+    "output_tokens": 8
+   },
+   "retrieved": [
+    "squad-a14-p017.md",
+    "squad-a14-p012.md",
+    "squad-a14-p016.md",
+    "squad-a14-p014.md"
+   ],
+   "relevant": [
+    "squad-a14-p017.md"
+   ],
+   "answer": "No, that's no good."
+  },
+  {
+   "id": "5725ceb989a1e219009abf0d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.816e-05,
+   "latency_ms": 5613.97,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 741,
+    "output_tokens": 27
+   },
+   "retrieved": [
+    "squad-a14-p023.md",
+    "squad-a14-p021.md",
+    "squad-a14-p027.md"
+   ],
+   "relevant": [
+    "squad-a14-p023.md"
+   ],
+   "answer": "The initial LM weighed approximately 33,300 pounds (15,100 kg) in kgs."
+  },
+  {
+   "id": "5725d51589a1e219009abf72",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.312e-05,
+   "latency_ms": 3345.89,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 666,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "squad-a14-p003.md",
+    "squad-a14-p028.md",
+    "squad-a14-p051.md",
+    "squad-a14-p045.md"
+   ],
+   "relevant": [
+    "squad-a14-p028.md"
+   ],
+   "answer": "Apollo 17 was significant for the sixth Moon landing and the ninth manned mission beyond low Earth orbit. [1]"
+  },
+  {
+   "id": "5725dd1689a1e219009abfe4",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.982e-05,
+   "latency_ms": 1765.4,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 475,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a14-p037.md",
+    "squad-a14-p015.md",
+    "squad-a14-p012.md",
+    "squad-a14-p033.md"
+   ],
+   "relevant": [
+    "squad-a14-p037.md"
+   ],
+   "answer": "George Low ended up replacing Joseph Francis Shea as ASPO Manager. [1]"
+  },
+  {
+   "id": "5725e547ec44d21400f3d723",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.818e-05,
+   "latency_ms": 2218.16,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 552,
+    "output_tokens": 32
+   },
+   "retrieved": [
+    "squad-a14-p045.md",
+    "squad-a14-p039.md",
+    "squad-a14-p019.md"
+   ],
+   "relevant": [
+    "squad-a14-p045.md"
+   ],
+   "answer": "For the last five missions, the mass of the CSM and LM would be increased, along with the payload capacity of the Saturn V. [1]"
+  },
+  {
+   "id": "5725be0f271a42140099d11b",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.9231
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.348000000000001e-05,
+   "latency_ms": 2618.79,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 583,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "squad-a16-p003.md",
+    "squad-a16-p001.md",
+    "squad-a16-p014.md",
+    "squad-a16-p011.md"
+   ],
+   "relevant": [
+    "squad-a16-p001.md"
+   ],
+   "answer": "Yes, the rainforest managed to thrive during the glacial periods. [1] states: \"The rainforest still managed to thrive during these glacial periods, allowing for the survival and evolution of a broad diversity of species.\""
+  },
+  {
+   "id": "57283adcff5b5019007d9f96",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 6.338e-05,
+   "latency_ms": 2295.04,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 662,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "squad-a16-p001.md",
+    "squad-a16-p003.md",
+    "squad-a16-p016.md",
+    "squad-a16-p004.md"
+   ],
+   "relevant": [
+    "squad-a16-p001.md"
+   ],
+   "answer": "Climate fluctuations during the last 34 million years have allowed savanna regions to expand into the tropics. [1]"
+  },
+  {
+   "id": "57283adcff5b5019007d9f97",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.822e-05,
+   "latency_ms": 1308.21,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 610,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a16-p003.md",
+    "squad-a16-p001.md",
+    "squad-a16-p011.md"
+   ],
+   "relevant": [
+    "squad-a16-p001.md"
+   ],
+   "answer": "During the Oligocene, the Amazon rainforest spanned a relatively narrow band."
+  },
+  {
+   "id": "5725c41eec44d21400f3d50c",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 7.612e-05,
+   "latency_ms": 3959.03,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 618,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "squad-a41-p033.md",
+    "squad-a41-p032.md",
+    "squad-a41-p023.md"
+   ],
+   "relevant": [
+    "squad-a16-p003.md"
+   ],
+   "answer": "The analysis from the sediment deposits indicated that since ~3000 yr BP, human impact has been seen in the delta. This was due to increasing land clearance (Bronze Age agriculture) in the upland areas, which led to increased sediment load of the Rhine and faster delta growth. The analysis also noted that the shifting of river channels to new locations, termed avulsion, was the main process distributing sediment across the subrecent delta."
+  },
+  {
+   "id": "5725c63438643c19005acca1",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.458000000000001e-05,
+   "latency_ms": 2223.0,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 673,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "squad-a16-p004.md",
+    "squad-a14-p030.md",
+    "squad-a41-p031.md",
+    "squad-a16-p002.md"
+   ],
+   "relevant": [
+    "squad-a16-p004.md"
+   ],
+   "answer": "The dust travels over the Atlantic Ocean an average of 1,600 miles (2,600 km). [1]"
+  },
+  {
+   "id": "572847dd4b864d19001648bc",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 0.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.308e-05,
+   "latency_ms": 1725.97,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 500,
+    "output_tokens": 24
+   },
+   "retrieved": [
+    "squad-a16-p005.md",
+    "squad-a16-p011.md",
+    "squad-a16-p017.md"
+   ],
+   "relevant": [
+    "squad-a16-p005.md"
+   ],
+   "answer": "The feature of the Amazon that made people believe it couldn't have many inhabitants was the poor soil. [1]"
+  },
+  {
+   "id": "5725cf3238643c19005acd63",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.068e-05,
+   "latency_ms": 1598.95,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 481,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a16-p011.md",
+    "squad-a16-p007.md",
+    "squad-a16-p012.md"
+   ],
+   "relevant": [
+    "squad-a16-p007.md"
+   ],
+   "answer": "The development of Terra preta provided agriculture and silviculture in the previously hostile environment."
+  },
+  {
+   "id": "5729ef266aef05140015511d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.692e-05,
+   "latency_ms": 1800.05,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 568,
+    "output_tokens": 23
+   },
+   "retrieved": [
+    "squad-a16-p007.md",
+    "squad-a16-p011.md",
+    "squad-a16-p014.md"
+   ],
+   "relevant": [
+    "squad-a16-p007.md"
+   ],
+   "answer": "The development of Terra Preta allowed for agriculture and silviculture in the previously hostile environment. [1]"
+  },
+  {
+   "id": "5726722bdd62a815002e852b",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.152e-05,
+   "latency_ms": 1926.28,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 655,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a16-p009.md",
+    "squad-a16-p008.md",
+    "squad-a16-p003.md",
+    "squad-a16-p005.md"
+   ],
+   "relevant": [
+    "squad-a16-p009.md"
+   ],
+   "answer": "The average plant biomass is estimated at 356 \u00b1 47 tonnes per hectare."
+  },
+  {
+   "id": "5729f3831d0469140077967d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.454e-05,
+   "latency_ms": 1996.6,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 724,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a16-p010.md",
+    "squad-a16-p008.md",
+    "squad-a16-p006.md",
+    "squad-a16-p005.md"
+   ],
+   "relevant": [
+    "squad-a16-p010.md"
+   ],
+   "answer": "Piranha are known to bite and injure humans. [1]"
+  },
+  {
+   "id": "5729fd56af94a219006aa733",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.028e-05,
+   "latency_ms": 1694.64,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 422,
+    "output_tokens": 32
+   },
+   "retrieved": [
+    "squad-a16-p011.md",
+    "squad-a16-p006.md",
+    "squad-a16-p003.md",
+    "squad-a16-p000.md"
+   ],
+   "relevant": [
+    "squad-a16-p011.md"
+   ],
+   "answer": "Notable about the Amazon forest when it is seen from space is that areas cleared of forest are visible to the naked eye from outer space. [1]"
+  },
+  {
+   "id": "572a064a3f37b3190047865d",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 0.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 5.076e-05,
+   "latency_ms": 1732.63,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 474,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a16-p019.md",
+    "squad-a16-p011.md",
+    "squad-a16-p010.md"
+   ],
+   "relevant": [
+    "squad-a16-p016.md"
+   ],
+   "answer": "Answer: The territories being destroyed by ecocide in the Amazon are the rainforest. [1]"
+  },
+  {
+   "id": "572a07c11d046914007796d6",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.1200000000000004e-05,
+   "latency_ms": 1471.88,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 511,
+    "output_tokens": 14
+   },
+   "retrieved": [
+    "squad-a16-p017.md",
+    "squad-a16-p006.md",
+    "squad-a44-p011.md",
+    "squad-a16-p007.md"
+   ],
+   "relevant": [
+    "squad-a16-p017.md"
+   ],
+   "answer": "The Trio Tribe uses GPS devices to map lands. [1]"
+  },
+  {
+   "id": "572a09abaf94a219006aa75c",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.6279999999999996e-05,
+   "latency_ms": 1727.44,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 569,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a16-p018.md",
+    "squad-a16-p014.md",
+    "squad-a16-p011.md"
+   ],
+   "relevant": [
+    "squad-a16-p018.md"
+   ],
+   "answer": "The classification of aspects of the Amazon forest is important for mapping carbon related emissions. [1]"
+  },
+  {
+   "id": "572a0b101d046914007796e9",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.072e-05,
+   "latency_ms": 1878.79,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 644,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a16-p019.md",
+    "squad-a16-p020.md",
+    "squad-a16-p003.md",
+    "squad-a16-p011.md"
+   ],
+   "relevant": [
+    "squad-a16-p019.md"
+   ],
+   "answer": "The Amazon experienced its worst drought of recent history in 2005. [1]"
+  },
+  {
+   "id": "5725ce4d38643c19005acd50",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.280000000000001e-05,
+   "latency_ms": 2088.35,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 663,
+    "output_tokens": 24
+   },
+   "retrieved": [
+    "squad-a18-p000.md",
+    "squad-a18-p014.md",
+    "squad-a18-p005.md",
+    "squad-a18-p006.md"
+   ],
+   "relevant": [
+    "squad-a18-p000.md"
+   ],
+   "answer": "The name Fresno means \"ash tree\" in Spanish, and an ash leaf is featured on the city's flag."
+  },
+  {
+   "id": "5725daa8ec44d21400f3d6b3",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.818e-05,
+   "latency_ms": 1179.69,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 496,
+    "output_tokens": 5
+   },
+   "retrieved": [
+    "squad-a18-p007.md",
+    "squad-a18-p013.md",
+    "squad-a18-p001.md"
+   ],
+   "relevant": [
+    "squad-a18-p007.md"
+   ],
+   "answer": "1964"
+  },
+  {
+   "id": "5725e1c4271a42140099d2d8",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.5299999999999996e-05,
+   "latency_ms": 1595.99,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 557,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a18-p010.md",
+    "squad-a18-p009.md",
+    "squad-a18-p011.md"
+   ],
+   "relevant": [
+    "squad-a18-p010.md"
+   ],
+   "answer": "The Tower Theatre showed second and third run movies, along with classic films. [1]"
+  },
+  {
+   "id": "5725edfe38643c19005acea2",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 7.790000000000001e-05,
+   "latency_ms": 2521.64,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 905,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "squad-a18-p014.md",
+    "squad-a18-p021.md",
+    "squad-a18-p023.md",
+    "squad-a18-p002.md"
+   ],
+   "relevant": [
+    "squad-a18-p014.md"
+   ],
+   "answer": "The two principal Asian-American groups living in the west side neighborhood of Fresno are Hmong and Laotian. [1]"
+  },
+  {
+   "id": "5725f190ec44d21400f3d773",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.666e-05,
+   "latency_ms": 2249.6,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 458,
+    "output_tokens": 50
+   },
+   "retrieved": [
+    "squad-a18-p016.md",
+    "squad-a18-p011.md",
+    "squad-a18-p007.md"
+   ],
+   "relevant": [
+    "squad-a18-p016.md"
+   ],
+   "answer": "The neighborhood has very little retail activity, aside from the area near Fresno Street and State Route 99 Freeway (Kearney Palm Shopping Center, built in the late 1990s) and small corner markets scattered throughout."
+  },
+  {
+   "id": "5725f7cd38643c19005acf24",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 7.918000000000001e-05,
+   "latency_ms": 2581.31,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 948,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a18-p023.md",
+    "squad-a18-p021.md",
+    "squad-a18-p022.md"
+   ],
+   "relevant": [
+    "squad-a18-p021.md"
+   ],
+   "answer": "The percentage of White people in Fresno in 2010 was 30.0%."
+  },
+  {
+   "id": "5725f8f5ec44d21400f3d7b5",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.712000000000001e-05,
+   "latency_ms": 1988.24,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 785,
+    "output_tokens": 12
+   },
+   "retrieved": [
+    "squad-a18-p022.md",
+    "squad-a16-p005.md",
+    "squad-a18-p023.md"
+   ],
+   "relevant": [
+    "squad-a18-p022.md"
+   ],
+   "answer": "The average household size was 3.07."
+  },
+  {
+   "id": "5725fabc89a1e219009ac12b",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.9940000000000005e-05,
+   "latency_ms": 2432.74,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 632,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a16-p005.md",
+    "squad-a44-p029.md"
+   ],
+   "relevant": [
+    "squad-a18-p023.md"
+   ],
+   "answer": "I do not know. The context does not provide information about the Hmong population in Asia."
+  },
+  {
+   "id": "5725fcbe271a42140099d3b0",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.294e-05,
+   "latency_ms": 1494.46,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 535,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a18-p025.md",
+    "squad-a41-p016.md",
+    "squad-a41-p036.md"
+   ],
+   "relevant": [
+    "squad-a18-p025.md"
+   ],
+   "answer": "State Route 180 comes from the west via Mendota."
+  },
+  {
+   "id": "572f567cb2c2fd1400568042",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.784e-05,
+   "latency_ms": 2398.72,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 700,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "squad-a41-p002.md",
+    "squad-a41-p027.md",
+    "squad-a41-p000.md",
+    "squad-a41-p009.md"
+   ],
+   "relevant": [
+    "squad-a41-p002.md"
+   ],
+   "answer": "The Rhine river's measurement ends at Hoek van Holland, which is 1036. 20 km from the Old Rhine Bridge at Constance."
+  },
+  {
+   "id": "572f57c704bcaa1900d76870",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.860000000000001e-05,
+   "latency_ms": 2300.37,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 740,
+    "output_tokens": 28
+   },
+   "retrieved": [
+    "squad-a41-p004.md",
+    "squad-a41-p001.md",
+    "squad-a41-p020.md"
+   ],
+   "relevant": [
+    "squad-a41-p004.md"
+   ],
+   "answer": "The singular form of the names of the islands formed by the Rhine in the local Alemannic dialect is \"Isel\"."
+  },
+  {
+   "id": "572fe4a304bcaa1900d76e56",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 5.974e-05,
+   "latency_ms": 1442.0,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 620,
+    "output_tokens": 22
+   },
+   "retrieved": [
+    "squad-a41-p004.md",
+    "squad-a41-p032.md",
+    "squad-a41-p027.md",
+    "squad-a41-p022.md"
+   ],
+   "relevant": [
+    "squad-a41-p004.md"
+   ],
+   "answer": "The delta of the Rhine in the East is delimited by a modern canalized section. [1]"
+  },
+  {
+   "id": "572ff56304bcaa1900d76f2d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.262e-05,
+   "latency_ms": 2198.86,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 630,
+    "output_tokens": 31
+   },
+   "retrieved": [
+    "squad-a41-p020.md",
+    "squad-a41-p007.md",
+    "squad-a41-p017.md",
+    "squad-a41-p005.md"
+   ],
+   "relevant": [
+    "squad-a41-p017.md"
+   ],
+   "answer": "The other third of the Rhine flows through the Pannerdens Kanaal and redistributes in the IJssel and Nederrijn."
+  },
+  {
+   "id": "572ff935b2c2fd140056869e",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 5.94e-05,
+   "latency_ms": 1779.56,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 641,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a41-p023.md",
+    "squad-a41-p031.md",
+    "squad-a41-p016.md",
+    "squad-a18-p019.md"
+   ],
+   "relevant": [
+    "squad-a41-p023.md"
+   ],
+   "answer": "Between Brakel and Zaltbommel. [1]"
+  },
+  {
+   "id": "572ffa79a23a5019007fcbeb",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.5219999999999996e-05,
+   "latency_ms": 1831.05,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 508,
+    "output_tokens": 31
+   },
+   "retrieved": [
+    "squad-a41-p024.md",
+    "squad-a11-p008.md",
+    "squad-a41-p033.md"
+   ],
+   "relevant": [
+    "squad-a41-p024.md"
+   ],
+   "answer": "The plates reversed directions and began to compress the Tethys floor about 180 million years ago, in the Jurassic Period. [1]"
+  },
+  {
+   "id": "572ffce5a23a5019007fcc19",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.0820000000000004e-05,
+   "latency_ms": 1844.12,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 642,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a41-p029.md",
+    "squad-a41-p027.md",
+    "squad-a41-p025.md"
+   ],
+   "relevant": [
+    "squad-a41-p027.md"
+   ],
+   "answer": "During glacial times, the mouth of the Rhine was located offshore of Brest, France."
+  },
+  {
+   "id": "572ffd75b2c2fd14005686e8",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.804e-05,
+   "latency_ms": 2299.97,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 721,
+    "output_tokens": 31
+   },
+   "retrieved": [
+    "squad-a41-p028.md",
+    "squad-a41-p031.md",
+    "squad-a41-p027.md",
+    "squad-a41-p030.md"
+   ],
+   "relevant": [
+    "squad-a41-p028.md"
+   ],
+   "answer": "The North Sea was approximately 120 meters (390 feet) lower than it is today during the last cold phase. [1]"
+  },
+  {
+   "id": "57300580b2c2fd140056874d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.542000000000001e-05,
+   "latency_ms": 2472.03,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 644,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "squad-a41-p033.md",
+    "squad-a41-p032.md",
+    "squad-a41-p022.md"
+   ],
+   "relevant": [
+    "squad-a41-p033.md"
+   ],
+   "answer": "Humans started impacting the delta around Roman times, as indicated by passage [1]: \"Direct human impact in the delta started with peat mining, for salt and fuel, from Roman times onward.\""
+  },
+  {
+   "id": "573007fab2c2fd140056876e",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 6.538e-05,
+   "latency_ms": 2283.03,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 675,
+    "output_tokens": 32
+   },
+   "retrieved": [
+    "squad-a41-p036.md",
+    "squad-a41-p009.md",
+    "squad-a41-p008.md"
+   ],
+   "relevant": [
+    "squad-a41-p036.md"
+   ],
+   "answer": "The upper Rhine and upper Danube are crossed by the rivers that flow into them, specifically the Ill, Neckar, and Main. [1]"
+  },
+  {
+   "id": "57300bf504bcaa1900d77088",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": {
+    "faithfulness": 0.5,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 9.142000000000002e-05,
+   "latency_ms": 5923.48,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 473,
+    "output_tokens": 191
+   },
+   "retrieved": [
+    "squad-a41-p042.md",
+    "squad-a41-p039.md",
+    "squad-a41-p040.md",
+    "squad-a41-p041.md"
+   ],
+   "relevant": [
+    "squad-a41-p042.md"
+   ],
+   "answer": "The Rhine was considered an invader in WWII. [1] mentions that the Rhine was a subject of a film, \"The Bridge at Remagen, \" which was about the capture of the bridge by U.S. forces. [2] states that the Rhine fell to the First French Empire and its client states, indicating it was considered an invader. [3] refers to the Rhine crisis in 1840, which was prompted by French prime minister Adolphe Thiers's desire to reinstate the Rhine as a natural border, suggesting it was considered an invader. [4] notes that the Treaty of Versailles, which decreed the Rhineland would be occupied by the allies until 1935 and a demilitarized zone after that, was a provision that caused resentment in Germany and contributed to Adolf Hitler's rise to power, indicating it was considered an invader."
+  },
+  {
+   "id": "572fac17947a6a140053cb57",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.9860000000000006e-05,
+   "latency_ms": 1839.55,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 634,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a42-p024.md",
+    "squad-a42-p000.md",
+    "squad-a09-p008.md",
+    "squad-a42-p023.md"
+   ],
+   "relevant": [
+    "squad-a42-p000.md"
+   ],
+   "answer": "To what body are certain powers explicitly specified as being reserved for? The United Kingdom Parliament."
+  },
+  {
+   "id": "572fadcbb2c2fd140056832d",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.094e-05,
+   "latency_ms": 1919.09,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 640,
+    "output_tokens": 22
+   },
+   "retrieved": [
+    "squad-a42-p003.md",
+    "squad-a42-p036.md",
+    "squad-a42-p033.md"
+   ],
+   "relevant": [
+    "squad-a42-p003.md"
+   ],
+   "answer": "32.9% of the eligible voting population did not, or had been unable to, vote."
+  },
+  {
+   "id": "572fae4b04bcaa1900d76be0",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.114e-05,
+   "latency_ms": 2216.98,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 550,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "squad-a42-p004.md",
+    "squad-a42-p001.md",
+    "squad-a42-p022.md"
+   ],
+   "relevant": [
+    "squad-a42-p004.md"
+   ],
+   "answer": "The control of the UK's government by the Conservative Party, which was in power during the 1980s and 1990s, helped fuel a desire for a Scottish Parliament. [1]"
+  },
+  {
+   "id": "572faec7b2c2fd1400568336",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.354e-05,
+   "latency_ms": 1481.31,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 537,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a42-p005.md",
+    "squad-a42-p026.md",
+    "squad-a42-p007.md",
+    "squad-a18-p012.md"
+   ],
+   "relevant": [
+    "squad-a42-p005.md"
+   ],
+   "answer": "Some of the buildings in the Parliament complex have leaf-shaped designs. [1]"
+  },
+  {
+   "id": "572fbea404bcaa1900d76c5c",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.614e-05,
+   "latency_ms": 1708.2,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 560,
+    "output_tokens": 22
+   },
+   "retrieved": [
+    "squad-a42-p010.md",
+    "squad-a42-p014.md",
+    "squad-a42-p011.md"
+   ],
+   "relevant": [
+    "squad-a42-p010.md"
+   ],
+   "answer": "The seating of the debating chamber is arranged as it is to encourage consensus among elected members. [1]"
+  },
+  {
+   "id": "572fbf21a23a5019007fc93a",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.849999999999999e-05,
+   "latency_ms": 1845.14,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 575,
+    "output_tokens": 28
+   },
+   "retrieved": [
+    "squad-a42-p000.md",
+    "squad-a42-p005.md",
+    "squad-a42-p006.md",
+    "squad-a42-p011.md"
+   ],
+   "relevant": [
+    "squad-a42-p011.md"
+   ],
+   "answer": "The mace was presented to the Scottish Parliament by the Queen upon its official opening in July 1999. [1]"
+  },
+  {
+   "id": "572fc78d04bcaa1900d76d0b",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.022e-05,
+   "latency_ms": 1319.11,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 499,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "squad-a42-p020.md",
+    "squad-a42-p026.md",
+    "squad-a42-p010.md"
+   ],
+   "relevant": [
+    "squad-a42-p019.md"
+   ],
+   "answer": "The Scottish Parliament is in the fourth Session. [1]"
+  },
+  {
+   "id": "572fc80b04bcaa1900d76d13",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 4.9500000000000004e-05,
+   "latency_ms": 1545.77,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 458,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a44-p015.md",
+    "squad-a09-p024.md",
+    "squad-a41-p014.md",
+    "squad-a11-p019.md"
+   ],
+   "relevant": [
+    "squad-a42-p020.md"
+   ],
+   "answer": "Economy, Energy and Tourism is one of the themes of the Victoria tourism. [2]"
+  },
+  {
+   "id": "572fce13a23a5019007fca12",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.546e-05,
+   "latency_ms": 1939.22,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 505,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "squad-a42-p026.md",
+    "squad-a42-p025.md",
+    "squad-a42-p027.md"
+   ],
+   "relevant": [
+    "squad-a42-p026.md"
+   ],
+   "answer": "Explanatory Notes, a Policy Memorandum setting out the policy underlying the bill, and a Financial Memorandum setting out the costs and savings associated with it."
+  },
+  {
+   "id": "572fdc34a23a5019007fca94",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.754e-05,
+   "latency_ms": 1717.99,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 595,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a42-p037.md",
+    "squad-a42-p016.md",
+    "squad-a42-p036.md",
+    "squad-a43-p028.md"
+   ],
+   "relevant": [
+    "squad-a42-p037.md"
+   ],
+   "answer": "The seat of former party leader David McLetchie was Edinburgh Pentlands. [1]"
+  },
+  {
+   "id": "572fdc34a23a5019007fca96",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.624e-05,
+   "latency_ms": 1541.96,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 574,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a42-p037.md",
+    "squad-a45-p018.md",
+    "squad-a43-p038.md",
+    "squad-a09-p022.md"
+   ],
+   "relevant": [
+    "squad-a42-p037.md"
+   ],
+   "answer": "Annabel Goldie announced she would step down as leader of the Conservatives. [1]"
+  },
+  {
+   "id": "572ffabf04bcaa1900d76fa0",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 7.356e-05,
+   "latency_ms": 3273.6,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 648,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "squad-a43-p004.md",
+    "squad-a43-p003.md",
+    "squad-a43-p000.md",
+    "squad-a43-p023.md"
+   ],
+   "relevant": [
+    "squad-a43-p004.md"
+   ],
+   "answer": "The concept of political Islam is a creation of Americans to explain the Iranian Islamic Revolution and apolitical Islam was a historical fluke of the \"short-lived era of the heyday of secular Arab nationalism between 1945 and 1970\", and it is quietist/non-political Islam, not Islamism, that requires explanation."
+  },
+  {
+   "id": "572ffc99947a6a140053cefa",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 6.0320000000000005e-05,
+   "latency_ms": 2254.87,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 555,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "squad-a43-p006.md",
+    "squad-a43-p023.md",
+    "squad-a43-p013.md"
+   ],
+   "relevant": [
+    "squad-a43-p006.md"
+   ],
+   "answer": "Sadat was rewarded by the Islamists for his attempts to bring Egypt into modern times and civilization by releasing Islamists from prison and welcoming home exiles in a tacit exchange. [1]"
+  },
+  {
+   "id": "572fffb1b2c2fd14005686f9",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.888e-05,
+   "latency_ms": 1969.57,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 589,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "squad-a43-p010.md",
+    "squad-a43-p009.md",
+    "squad-a43-p017.md"
+   ],
+   "relevant": [
+    "squad-a43-p010.md"
+   ],
+   "answer": "Iqbal expressed fears that secularism and secular nationalism would weaken the spiritual foundations of Islam and Muslim society. [1]"
+  },
+  {
+   "id": "57300137b2c2fd1400568717",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.082e-05,
+   "latency_ms": 1954.77,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 626,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "squad-a43-p011.md",
+    "squad-a43-p017.md",
+    "squad-a43-p013.md",
+    "squad-a43-p012.md"
+   ],
+   "relevant": [
+    "squad-a43-p011.md"
+   ],
+   "answer": "Sayyid Abul Ala Maududi was an important early figure in the Islamic revival in India. [1]"
+  },
+  {
+   "id": "57300137b2c2fd140056871b",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.398e-05,
+   "latency_ms": 1292.29,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 549,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a43-p011.md",
+    "squad-a43-p012.md",
+    "squad-a43-p013.md",
+    "squad-a43-p009.md"
+   ],
+   "relevant": [
+    "squad-a43-p011.md"
+   ],
+   "answer": "Maududi's books placed Islam in a modern context. [1]"
+  },
+  {
+   "id": "5730088e947a6a140053cfae",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 6.26e-05,
+   "latency_ms": 2264.29,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 641,
+    "output_tokens": 28
+   },
+   "retrieved": [
+    "squad-a43-p017.md",
+    "squad-a43-p035.md",
+    "squad-a43-p022.md",
+    "squad-a43-p011.md"
+   ],
+   "relevant": [
+    "squad-a43-p017.md"
+   ],
+   "answer": "Khomeini's beliefs fall somewhere between the beliefs of Sunni Islamic thinkers like Mawdudi and Qutb. [1]"
+  },
+  {
+   "id": "57300ec0947a6a140053d004",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 6.236e-05,
+   "latency_ms": 2049.86,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 673,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a43-p019.md",
+    "squad-a43-p030.md",
+    "squad-a43-p005.md",
+    "squad-a43-p034.md"
+   ],
+   "relevant": [
+    "squad-a43-p019.md"
+   ],
+   "answer": "The United States deployed its 40th Army into Afghanistan in 1979."
+  },
+  {
+   "id": "573010fab2c2fd14005687d7",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.138e-05,
+   "latency_ms": 1478.75,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 518,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "squad-a43-p021.md",
+    "squad-a43-p023.md",
+    "squad-a43-p005.md"
+   ],
+   "relevant": [
+    "squad-a43-p021.md"
+   ],
+   "answer": "The attacks resonated most with conservative Muslims. [1]"
+  },
+  {
+   "id": "5730126ba23a5019007fcd0c",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.603999999999999e-05,
+   "latency_ms": 1692.63,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 574,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a43-p024.md",
+    "squad-a43-p023.md",
+    "squad-a43-p021.md"
+   ],
+   "relevant": [
+    "squad-a43-p023.md"
+   ],
+   "answer": "The leaders the extremists attacked were guilty of the sin of apostasy. [1]"
+  },
+  {
+   "id": "5730208fa23a5019007fcdef",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.958e-05,
+   "latency_ms": 1776.15,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 626,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a43-p025.md",
+    "squad-a43-p026.md",
+    "squad-a43-p001.md"
+   ],
+   "relevant": [
+    "squad-a43-p025.md"
+   ],
+   "answer": "The Hamas charter called for the destruction of Israel and the establishment of an Islamic state in Palestine."
+  },
+  {
+   "id": "5730285a04bcaa1900d7726e",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.73e-05,
+   "latency_ms": 1800.39,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 431,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a43-p029.md",
+    "squad-a41-p016.md",
+    "squad-a44-p026.md"
+   ],
+   "relevant": [
+    "squad-a43-p029.md"
+   ],
+   "answer": "The FIS was formed as a broad Islamist coalition in 1989."
+  },
+  {
+   "id": "57302ad804bcaa1900d772b0",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.038e-05,
+   "latency_ms": 3217.04,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 645,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a43-p032.md",
+    "squad-a43-p014.md",
+    "squad-a43-p022.md",
+    "squad-a43-p036.md"
+   ],
+   "relevant": [
+    "squad-a43-p032.md"
+   ],
+   "answer": "Ali Bhutto planned to ban alcohol and nightclubs within six months. [1]"
+  },
+  {
+   "id": "57302cd004bcaa1900d772d8",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 6.1000000000000005e-05,
+   "latency_ms": 2857.74,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 663,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a43-p034.md",
+    "squad-a43-p020.md",
+    "squad-a43-p021.md",
+    "squad-a43-p005.md"
+   ],
+   "relevant": [
+    "squad-a43-p034.md"
+   ],
+   "answer": "The Western forces invaded Iraq in March 2003. [1]"
+  },
+  {
+   "id": "573062662461fd1900a9cdf7",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.058e-05,
+   "latency_ms": 3243.17,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 643,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a44-p001.md",
+    "squad-a44-p000.md",
+    "squad-a44-p005.md"
+   ],
+   "relevant": [
+    "squad-a44-p001.md"
+   ],
+   "answer": "Imperialism extends a country's power and influence through diplomacy or military force. [1]"
+  },
+  {
+   "id": "57308ddc396df919000961a4",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 5.876000000000001e-05,
+   "latency_ms": 2231.64,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 629,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a44-p001.md",
+    "squad-a44-p004.md",
+    "squad-a44-p000.md",
+    "squad-a44-p005.md"
+   ],
+   "relevant": [
+    "squad-a44-p009.md"
+   ],
+   "answer": "Imperialism is most often associated with a state power. [1]"
+  },
+  {
+   "id": "573092088ab72b1400f9c596",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.296000000000001e-05,
+   "latency_ms": 3524.36,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 678,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a44-p003.md",
+    "squad-a44-p012.md",
+    "squad-a44-p038.md"
+   ],
+   "relevant": [
+    "squad-a44-p012.md"
+   ],
+   "answer": "The Asante and Lunda Empires were in the region of Sub-Saharan Africa. [2]"
+  },
+  {
+   "id": "57309446396df919000961bc",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 4.88e-05,
+   "latency_ms": 2330.09,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 470,
+    "output_tokens": 14
+   },
+   "retrieved": [
+    "squad-a44-p014.md",
+    "squad-a44-p030.md",
+    "squad-a44-p000.md",
+    "squad-a44-p015.md"
+   ],
+   "relevant": [
+    "squad-a44-p014.md"
+   ],
+   "answer": "The term \"Open Door Policy\" in China. [2]"
+  },
+  {
+   "id": "573098f38ab72b1400f9c5d2",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.25
+   },
+   "cost_usd": 5.6380000000000006e-05,
+   "latency_ms": 2269.49,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 590,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "squad-a44-p003.md",
+    "squad-a44-p018.md",
+    "squad-a44-p032.md",
+    "squad-a44-p014.md"
+   ],
+   "relevant": [
+    "squad-a44-p016.md"
+   ],
+   "answer": "European imperialism was focused on trade, colonization, and expansion. [1]"
+  },
+  {
+   "id": "5730a40f396df91900096235",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.7560000000000005e-05,
+   "latency_ms": 3745.53,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 613,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a44-p022.md",
+    "squad-a44-p016.md",
+    "squad-a44-p010.md",
+    "squad-a44-p032.md"
+   ],
+   "relevant": [
+    "squad-a44-p022.md"
+   ],
+   "answer": "The British East India Company was established in 1599."
+  },
+  {
+   "id": "5730a4d02461fd1900a9cf2a",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.948e-05,
+   "latency_ms": 2839.43,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 624,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a44-p023.md",
+    "squad-a44-p025.md",
+    "squad-a44-p032.md"
+   ],
+   "relevant": [
+    "squad-a44-p023.md"
+   ],
+   "answer": "France began in earnest to rebuild its global empire after 1850. [1]"
+  },
+  {
+   "id": "5730ac782461fd1900a9cf76",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.52e-05,
+   "latency_ms": 1604.36,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 586,
+    "output_tokens": 12
+   },
+   "retrieved": [
+    "squad-a44-p026.md",
+    "squad-a44-p027.md",
+    "squad-a41-p041.md"
+   ],
+   "relevant": [
+    "squad-a44-p027.md"
+   ],
+   "answer": "Germany's central interest was Europe itself. [1]"
+  },
+  {
+   "id": "5730b7ce069b5314008322c7",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.174000000000002e-05,
+   "latency_ms": 1822.59,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 674,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a44-p034.md",
+    "squad-a43-p038.md",
+    "squad-a44-p035.md"
+   ],
+   "relevant": [
+    "squad-a44-p034.md"
+   ],
+   "answer": "Smedley Butler called US foreign policy a \"racket\". [1]"
+  },
+  {
+   "id": "5730982f396df919000961e3",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 6.202e-05,
+   "latency_ms": 2684.62,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 496,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "squad-a45-p000.md",
+    "squad-a45-p047.md",
+    "squad-a45-p037.md",
+    "squad-a45-p029.md"
+   ],
+   "relevant": [
+    "squad-a45-p000.md"
+   ],
+   "answer": "The United Methodist Church is a mainline Protestant Methodist denomination that traces its roots back to the revival movement of John and Charles Wesley in England as well as the Great Awakening in the United States. It embraces both liturgical and evangelical elements and is active in ecumenical relations with other Christian groups and denominations."
+  },
+  {
+   "id": "57309cd6069b5314008321c4",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": {
+    "faithfulness": 0.5,
+    "answer_relevance": 0.5
+   },
+   "cost_usd": 5.824e-05,
+   "latency_ms": 1703.54,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 611,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "squad-a45-p006.md",
+    "squad-a45-p038.md",
+    "squad-a45-p021.md",
+    "squad-a45-p010.md"
+   ],
+   "relevant": [
+    "squad-a45-p006.md"
+   ],
+   "answer": "Richard Allen and Absalom Jones were licensed by the United Methodist Church. [1]"
+  },
+  {
+   "id": "5730b10b8ab72b1400f9c6a0",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.25,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 6.108e-05,
+   "latency_ms": 1709.0,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 655,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a45-p000.md",
+    "squad-a45-p015.md",
+    "squad-a45-p051.md",
+    "squad-a45-p050.md"
+   ],
+   "relevant": [
+    "squad-a45-p016.md"
+   ],
+   "answer": "The UMC was a founding member of the Wesleyan Holiness Consortium. [3]"
+  },
+  {
+   "id": "5730b2ac2461fd1900a9cfb3",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.458e-05,
+   "latency_ms": 1636.05,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 543,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "squad-a45-p002.md",
+    "squad-a45-p011.md",
+    "squad-a45-p003.md",
+    "squad-a45-p007.md"
+   ],
+   "relevant": [
+    "squad-a45-p019.md"
+   ],
+   "answer": "The Methodist Church has historically supported the movement that would become The United Methodist Church. [1]"
+  },
+  {
+   "id": "5730b54c069b53140083228e",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.39e-05,
+   "latency_ms": 1565.12,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 526,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "squad-a45-p020.md",
+    "squad-a45-p015.md",
+    "squad-a45-p013.md",
+    "squad-a45-p034.md"
+   ],
+   "relevant": [
+    "squad-a45-p020.md"
+   ],
+   "answer": "The UMC believes that Jesus abolished the death penalty in John 8:7. [1]"
+  },
+  {
+   "id": "5730b54c069b531400832290",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.0
+   },
+   "cost_usd": 5.7659999999999993e-05,
+   "latency_ms": 1500.42,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 596,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "squad-a45-p020.md",
+    "squad-a45-p034.md",
+    "squad-a45-p017.md"
+   ],
+   "relevant": [
+    "squad-a45-p020.md"
+   ],
+   "answer": "The United Methodist Church calls for its bishops to uphold opposition to capital punishment. [1]"
+  },
+  {
+   "id": "5730b9852461fd1900a9cff9",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.6519999999999994e-05,
+   "latency_ms": 1634.38,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 594,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "squad-a45-p015.md",
+    "squad-a45-p024.md"
+   ],
+   "relevant": [
+    "squad-a45-p024.md"
+   ],
+   "answer": "The UMC opposes conscription as incompatible with the teaching of Scripture."
+  },
+  {
+   "id": "5730c810aca1c71400fe5aab",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0
+   },
+   "cost_usd": 5.624e-05,
+   "latency_ms": 1603.66,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 599,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "squad-a45-p035.md",
+    "squad-a45-p032.md",
+    "squad-a45-p031.md"
+   ],
+   "relevant": [
+    "squad-a45-p032.md"
+   ],
+   "answer": "An Episcopal Area consists of one or more Annual Conferences."
+  },
+  {
+   "id": "5730d523aca1c71400fe5b05",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "answer_relevance": 0.75
+   },
+   "cost_usd": 5.4340000000000005e-05,
+   "latency_ms": 1615.0,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 550,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "squad-a45-p045.md",
+    "squad-a45-p040.md",
+    "squad-a45-p044.md",
+    "squad-a45-p019.md"
+   ],
+   "relevant": [
+    "squad-a45-p041.md"
+   ],
+   "answer": "Elders assist in the sacraments of Holy Communion and Baptism."
+  }
+ ]
+}

@@ -1,0 +1,962 @@
+{
+ "name": "chunker-drops-tail",
+ "kind": "regression",
+ "category": "code",
+ "description": "off-by-one in the chunker: the last partial window (and any document shorter than one chunk) is dropped",
+ "ordinary_ci": {
+  "ruff_check": {
+   "passed": true,
+   "seconds": 0.04,
+   "tail": ""
+  },
+  "ruff_format": {
+   "passed": true,
+   "seconds": 0.04,
+   "tail": ""
+  },
+  "pytest": {
+   "passed": false,
+   "seconds": 9.61,
+   "tail": "| 0.43 | sync-and-offline.md, troubleshooting.md, plans-and-billing.md |\n| `gs-04` | Where are custom templates stored? | 0.00 | 0.60 | troubleshooting.md, export-and-backup.md, security-and-encryption.md |\n| `tr-02` | What is the attachment size limit on the Free plan? | 0.00 | 0.60 | plans-and-billing.md, export-and-backup.md, api-and-integrations.md |\n\n</details>\n\n**Failing checks**\n\n- `recall_at_k` absolute: 0.821 is not >= 0.900\n- `mrr` absolute: 0.711 is not >= 0.800\n- `answer_relevance` absolute: 0.598 is not >= 0.750\n- `recall_at_k` regression: 0.821 is not >= 0.970 (baseline 1, max drop 0.03)\n- `mrr` regression: 0.711 is not >= 0.867 (baseline 0.9167, max drop 0.05)\n- `answer_relevance` regression: 0.598 is not >= 0.837 (baseline 0.8867, max drop 0.05)\n\n________________ test_pipeline_ingest_and_answer_with_citations ________________\n\n    def test_pipeline_ingest_and_answer_with_citations():\n        pipeline = make_pipeline()\n        pipeline.ingest(\"security.md\", \"# Security\\n\\nEncryption keys are rotated every 90 days.\")\n        pipeline.ingest(\"billing.md\", \"# Billing\\n\\nThe Pro plan costs 6 dollars per month.\")\n        answer = pipeline.answer(\"How often are encryption keys rotated?\")\n>       assert \"90 days\" in answer.answer\nE       AssertionError: assert '90 days' in 'I do not know based on the provided context.'\nE        +  where 'I do not know based on the provided context.' = Answer(question='How often are encryption keys rotated?', answer='I do not know based on the provided context.', citat...put_usd': 2.6399999999999997e-06, 'infrastructure_usd': 1e-05, 'total_usd': 1.674e-05}, latency_ms=0.09754200436873361).answer\n\ntests/test_pipeline_and_pricing.py:33: AssertionError\n____________________ test_chunk_windows_overlap_and_header _____________________\n\n    def test_chunk_windows_overlap_and_header():\n        chunks = chunk_document(\"docs/a.md\", DOC, ChunkingConfig(chunk_size=10, chunk_overlap=3))\n        assert all(c.text.startswith(\"Title Here\\n\") for c in chunks)\n        first, second = chunks[0].text.split(\"\\n\")[1].split(), chunks[1].text.split(\"\\n\")[1].split()\n        assert first[-3:] == second[:3]\n>       assert \"Section\" in chunks[-1].text and \"Tail\" in chunks[-1].text\nE       AssertionError: assert ('Section' in 'Title Here\\nw14 w15 w16 w17 w18 w19 w20 w21 w22 w23')\nE        +  where 'Title Here\\nw14 w15 w16 w17 w18 w19 w20 w21 w22 w23' = Chunk(key='f00cbb922d5ef4be#0002', source='docs/a.md', index=2, text='Title Here\\nw14 w15 w16 w17 w18 w19 w20 w21 w22 w23').text\n\ntests/test_text_and_chunking.py:37: AssertionError\n____________________ test_chunk_without_title_and_empty_doc ____________________\n\n    def test_chunk_without_title_and_empty_doc():\n        chunks = chunk_document(\"a.md\", DOC, ChunkingConfig(chunk_size=50, chunk_overlap=0, include_title=False))\n>       assert len(chunks) == 1 and not chunks[0].text.startswith(\"Title Here\")\nE       assert (0 == 1)\nE        +  where 0 = len([])\n\ntests/test_text_and_chunking.py:52: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_eval_harness.py::test_cli_mock_run_passes_and_writes_reports\nFAILED tests/test_eval_harness.py::test_committed_baseline_matches_current_mock_run\nFAILED tests/test_handlers.py::test_query_success_returns_answer_and_fingerprint\nFAILED tests/test_handlers.py::test_ingest_reupload_shorter_and_delete - asse...\nFAILED tests/test_handlers.py::test_query_include_context_returns_passages - ...\nFAILED tests/test_local_mode.py::test_sync_is_incremental_and_persistent - In...\nFAILED tests/test_local_mode.py::test_index_is_rebuilt_when_embedder_or_chunking_changes\nFAILED tests/test_local_mode.py::test_eval_local_mode_passes_gate_like_mock\nFAILED tests/test_pipeline_and_pricing.py::test_pipeline_ingest_and_answer_with_citations\nFAILED tests/test_text_and_chunking.py::test_chunk_windows_overlap_and_header\nFAILED tests/test_text_and_chunking.py::test_chunk_without_title_and_empty_doc\n"
+  },
+  "terraform_fmt": {
+   "passed": true,
+   "seconds": 0.07,
+   "tail": ""
+  },
+  "terraform_validate": {
+   "passed": true,
+   "seconds": 25.88,
+   "failures": []
+  }
+ },
+ "mock_gate": {
+  "exit_code": 1,
+  "seconds": 0.14,
+  "report": {
+   "passed": false,
+   "mode": "mock",
+   "config_fingerprint": "d79f5276c220",
+   "config": {
+    "chunking": {
+     "chunk_size": 120,
+     "chunk_overlap": 30,
+     "include_title": true
+    },
+    "embedding": {
+     "model_id": "amazon.titan-embed-text-v2:0",
+     "dimensions": 512
+    },
+    "retrieval": {
+     "top_k": 4,
+     "distance_metric": "cosine",
+     "min_score": 0.0
+    },
+    "generation": {
+     "model_id": "amazon.nova-lite-v1:0",
+     "max_output_tokens": 400,
+     "temperature": 0.0,
+     "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+    },
+    "local": {
+     "vector_store": "faiss",
+     "index_dir": ".local/index",
+     "embedding_provider": "hashing",
+     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+     "generation_provider": "extractive",
+     "generation_model": "llama3.2",
+     "generation_base_url": "http://localhost:11434/v1",
+     "generation_timeout_s": 120.0
+    }
+   },
+   "metrics": {
+    "recall_at_k": 0.8214,
+    "mrr": 0.7113,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5978,
+    "cost_per_query_usd": 7.634e-05,
+    "cost_per_1k_queries_usd": 0.0763,
+    "avg_input_tokens": 804.9,
+    "avg_output_tokens": 45.0,
+    "p95_latency_ms": 0.9
+   },
+   "baseline": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8867,
+    "cost_per_query_usd": 7.202e-05
+   },
+   "cost_breakdown": {
+    "embedding_usd": 2.5e-07,
+    "generation_input_usd": 4.83e-05,
+    "generation_output_usd": 1.079e-05,
+    "infrastructure_usd": 1.7e-05,
+    "total_usd": 7.634e-05
+   },
+   "checks": [
+    {
+     "metric": "recall_at_k",
+     "kind": "absolute",
+     "value": 0.8214,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "mrr",
+     "kind": "absolute",
+     "value": 0.7113,
+     "limit": 0.8,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "absolute",
+     "value": 1.0,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "absolute",
+     "value": 0.5978,
+     "limit": 0.75,
+     "comparator": ">=",
+     "passed": false,
+     "detail": ""
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "absolute",
+     "value": 7.634e-05,
+     "limit": 0.00015,
+     "comparator": "<=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "recall_at_k",
+     "kind": "regression",
+     "value": 0.8214,
+     "limit": 0.97,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 1, max drop 0.03"
+    },
+    {
+     "metric": "mrr",
+     "kind": "regression",
+     "value": 0.7113,
+     "limit": 0.8666999999999999,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 0.9167, max drop 0.05"
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "regression",
+     "value": 1.0,
+     "limit": 0.95,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 1, max drop 0.05"
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "regression",
+     "value": 0.5978,
+     "limit": 0.8367,
+     "comparator": ">=",
+     "passed": false,
+     "detail": "baseline 0.8867, max drop 0.05"
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "regression",
+     "value": 7.634e-05,
+     "limit": 8.2823e-05,
+     "comparator": "<=",
+     "passed": true,
+     "detail": "baseline 7.202e-05, max increase 15%"
+    }
+   ],
+   "examples": [
+    {
+     "id": "gs-01",
+     "question": "How long does the email verification link stay valid?",
+     "answer": "The download link stays valid for seven days. [1] A verification link is sent to the email address and expires after 24 hours. [3]",
+     "retrieved_sources": [
+      "export-and-backup.md",
+      "plans-and-billing.md",
+      "getting-started.md",
+      "sharing-and-permissions.md"
+     ],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 0.3333,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 795,
+      "output_tokens": 33
+     },
+     "cost_usd": 7.29e-05,
+     "latency_ms": 0.9615420058253221
+    },
+    {
+     "id": "gs-02",
+     "question": "How many notes can a single notebook hold?",
+     "answer": "A workspace contains notebooks, and a notebook contains notes. [1] A single notebook can hold up to 5,000 notes. [1]",
+     "retrieved_sources": [
+      "getting-started.md",
+      "sharing-and-permissions.md",
+      "troubleshooting.md",
+      "plans-and-billing.md"
+     ],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 796,
+      "output_tokens": 29
+     },
+     "cost_usd": 7.194e-05,
+     "latency_ms": 0.7912379951449111
+    },
+    {
+     "id": "gs-03",
+     "question": "Which keyboard shortcut opens the command palette?",
+     "answer": "If sync still fails, open Settings, choose Advanced and select Rebuild local cache; this downloads every note again without deleting anything on the server. [1] To force an update, open the command palette and run Reindex search. [1]",
+     "retrieved_sources": [
+      "troubleshooting.md",
+      "export-and-backup.md",
+      "security-and-encryption.md",
+      "sharing-and-permissions.md"
+     ],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.4286
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 811,
+      "output_tokens": 59
+     },
+     "cost_usd": 8.008e-05,
+     "latency_ms": 0.7752750025247224
+    },
+    {
+     "id": "gs-04",
+     "question": "Where are custom templates stored?",
+     "answer": "Entire notebooks can be exported as a ZIP archive of Markdown files, with attachments stored in a folder named assets next to each note. [2]",
+     "retrieved_sources": [
+      "troubleshooting.md",
+      "export-and-backup.md",
+      "security-and-encryption.md",
+      "sharing-and-permissions.md"
+     ],
+     "relevant_sources": [
+      "getting-started.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.6
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 807,
+      "output_tokens": 35
+     },
+     "cost_usd": 7.400000000000001e-05,
+     "latency_ms": 0.7703649971517734
+    },
+    {
+     "id": "sy-01",
+     "question": "How quickly are changes uploaded during sync?",
+     "answer": "How sync works Changes are uploaded in the background within five seconds of the last keystroke. [1] Free plan The Free plan includes up to 1,000 notes, two synced devices and 100 MB of new attachment uploads per month. [2]",
+     "retrieved_sources": [
+      "sync-and-offline.md",
+      "plans-and-billing.md",
+      "sharing-and-permissions.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 804,
+      "output_tokens": 56
+     },
+     "cost_usd": 7.892000000000001e-05,
+     "latency_ms": 0.7495489990105852
+    },
+    {
+     "id": "sy-02",
+     "question": "When are conflict copies deleted automatically?",
+     "answer": "Conflict copies When the same paragraph is edited on two devices while both are offline, Quillnote keeps the version that synced first and saves the other version as a conflict copy. [1] Conflict copies appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [1]",
+     "retrieved_sources": [
+      "sync-and-offline.md",
+      "getting-started.md",
+      "troubleshooting.md",
+      "api-and-integrations.md"
+     ],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 831,
+      "output_tokens": 76
+     },
+     "cost_usd": 8.533999999999999e-05,
+     "latency_ms": 0.7591760004288517
+    },
+    {
+     "id": "sy-03",
+     "question": "How many recently opened notes does the mobile app store for offline use?",
+     "answer": "Offline mode The desktop and mobile apps work fully offline. [1] By default the mobile app [1]",
+     "retrieved_sources": [
+      "sync-and-offline.md",
+      "troubleshooting.md",
+      "export-and-backup.md",
+      "api-and-integrations.md"
+     ],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.375
+     },
+     "usage": {
+      "embedding_tokens": 19,
+      "input_tokens": 827,
+      "output_tokens": 24
+     },
+     "cost_usd": 7.276e-05,
+     "latency_ms": 0.7639949981239624
+    },
+    {
+     "id": "sy-04",
+     "question": "What does an amber dot in the status bar mean?",
+     "answer": "Notes are not syncing First check the sync status dot in the status bar. [1]",
+     "retrieved_sources": [
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "sync-and-offline.md",
+      "security-and-encryption.md"
+     ],
+     "relevant_sources": [
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 0.3333,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.1667
+     },
+     "usage": {
+      "embedding_tokens": 12,
+      "input_tokens": 828,
+      "output_tokens": 19
+     },
+     "cost_usd": 7.147999999999999e-05,
+     "latency_ms": 0.7568849978270009
+    },
+    {
+     "id": "sh-01",
+     "question": "What can a viewer do with a shared notebook?",
+     "answer": "Notes and notebooks can be shared with other people inside or outside a workspace. [1] An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [1]",
+     "retrieved_sources": [
+      "sharing-and-permissions.md",
+      "getting-started.md",
+      "security-and-encryption.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 820,
+      "output_tokens": 49
+     },
+     "cost_usd": 7.817999999999999e-05,
+     "latency_ms": 0.740600997232832
+    },
+    {
+     "id": "sh-02",
+     "question": "Are public links enabled by default on the Team plan?",
+     "answer": "Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [1] Each public link can be given an expiry date and can be revoked at any time from the [1]",
+     "retrieved_sources": [
+      "sharing-and-permissions.md",
+      "plans-and-billing.md",
+      "export-and-backup.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 788,
+      "output_tokens": 49
+     },
+     "cost_usd": 7.632e-05,
+     "latency_ms": 0.7996019994607195
+    },
+    {
+     "id": "sh-03",
+     "question": "How many guests can a Team workspace invite at no additional cost?",
+     "answer": "Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [1] Team workspaces are billed for the number of active members at the start of each billing cycle. [1]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "sharing-and-permissions.md",
+      "getting-started.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.4286
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 802,
+      "output_tokens": 62
+     },
+     "cost_usd": 8.034e-05,
+     "latency_ms": 0.7640170006197877
+    },
+    {
+     "id": "sh-04",
+     "question": "Can a guest be the owner of a notebook?",
+     "answer": "An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [2] Every notebook has exactly one owner; ownership can be transferred to another member of the same workspace. [2]",
+     "retrieved_sources": [
+      "getting-started.md",
+      "sharing-and-permissions.md",
+      "security-and-encryption.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "sharing-and-permissions.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.4
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 819,
+      "output_tokens": 55
+     },
+     "cost_usd": 7.953999999999999e-05,
+     "latency_ms": 0.7509470015065745
+    },
+    {
+     "id": "bi-01",
+     "question": "How much does the Pro plan cost per month?",
+     "answer": "Pro plan The Pro plan costs 6 dollars per month, or 60 dollars per year when billed annually. [1] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [1]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "export-and-backup.md",
+      "sharing-and-permissions.md",
+      "security-and-encryption.md"
+     ],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 809,
+      "output_tokens": 62
+     },
+     "cost_usd": 8.064000000000001e-05,
+     "latency_ms": 0.7480800049961545
+    },
+    {
+     "id": "bi-02",
+     "question": "What is the refund policy for annual Pro subscriptions?",
+     "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Pro plan The Pro plan costs 6 dollars per month, or 60 dollars per year when billed annually. [1]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "sync-and-offline.md",
+      "sharing-and-permissions.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.0909
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 807,
+      "output_tokens": 38
+     },
+     "cost_usd": 7.482e-05,
+     "latency_ms": 0.7960689981700853
+    },
+    {
+     "id": "bi-03",
+     "question": "When does a plan downgrade take effect?",
+     "answer": "Plans and Billing [1] Changing plans and refunds Upgrades take effect immediately and are prorated for the rest of [1]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "api-and-integrations.md",
+      "export-and-backup.md",
+      "security-and-encryption.md"
+     ],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.4286
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 827,
+      "output_tokens": 30
+     },
+     "cost_usd": 7.402e-05,
+     "latency_ms": 0.7478800034732558
+    },
+    {
+     "id": "bi-04",
+     "question": "Which Team plans can pay by invoice?",
+     "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [2]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "sharing-and-permissions.md",
+      "export-and-backup.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "plans-and-billing.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.3333
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 784,
+      "output_tokens": 41
+     },
+     "cost_usd": 7.406e-05,
+     "latency_ms": 0.7335019981837831
+    },
+    {
+     "id": "se-01",
+     "question": "How often are encryption keys rotated?",
+     "answer": "Security and Encryption [1] Encryption keys are rotated every 90 days. [1]",
+     "retrieved_sources": [
+      "security-and-encryption.md",
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "getting-started.md"
+     ],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 819,
+      "output_tokens": 19
+     },
+     "cost_usd": 7.089999999999999e-05,
+     "latency_ms": 0.7228379981825128
+    },
+    {
+     "id": "se-02",
+     "question": "Can end-to-end encrypted notebooks be shared through public links?",
+     "answer": "End-to-end encrypted notebooks Pro and Team users can mark a notebook as end-to-end encrypted. [1] End-to-end encrypted notebooks cannot be searched from the web client and cannot be shared through public links. [1]",
+     "retrieved_sources": [
+      "security-and-encryption.md",
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "plans-and-billing.md"
+     ],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 819,
+      "output_tokens": 54
+     },
+     "cost_usd": 7.944000000000001e-05,
+     "latency_ms": 0.7602699988638051
+    },
+    {
+     "id": "se-03",
+     "question": "When do web client sessions expire?",
+     "answer": "Quillnote keeps notes synchronised across the desktop, mobile and web clients. [1] If it is red, sign out and sign back in to refresh the session. [2]",
+     "retrieved_sources": [
+      "sync-and-offline.md",
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "plans-and-billing.md"
+     ],
+     "relevant_sources": [
+      "security-and-encryption.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.4286
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 802,
+      "output_tokens": 38
+     },
+     "cost_usd": 7.442000000000001e-05,
+     "latency_ms": 0.8719649995327927
+    },
+    {
+     "id": "ex-01",
+     "question": "How long is the full account export download link valid?",
+     "answer": "Full account export A full account export is requested from the Data page in account settings. [1] The download link stays valid for seven days. [1]",
+     "retrieved_sources": [
+      "export-and-backup.md",
+      "sharing-and-permissions.md",
+      "getting-started.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 14,
+      "input_tokens": 796,
+      "output_tokens": 37
+     },
+     "cost_usd": 7.392e-05,
+     "latency_ms": 0.7592940019094385
+    },
+    {
+     "id": "ex-02",
+     "question": "What happens when a previous version of a note is restored?",
+     "answer": "Version history Pro and Team plans keep a version history of every note for one year. [1] A previous version can be restored from the History panel; restoring creates a [1]",
+     "retrieved_sources": [
+      "export-and-backup.md",
+      "sync-and-offline.md",
+      "sharing-and-permissions.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.375
+     },
+     "usage": {
+      "embedding_tokens": 15,
+      "input_tokens": 804,
+      "output_tokens": 43
+     },
+     "cost_usd": 7.586e-05,
+     "latency_ms": 0.7631740008946508
+    },
+    {
+     "id": "ex-03",
+     "question": "How long do deleted notes stay in the trash?",
+     "answer": "If sync still fails, open Settings, choose Advanced and select Rebuild local cache; this downloads every note again without deleting anything on the server. [2] Webhooks Webhooks notify an external URL when notes are created, updated or deleted. [4]",
+     "retrieved_sources": [
+      "sync-and-offline.md",
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "api-and-integrations.md"
+     ],
+     "relevant_sources": [
+      "export-and-backup.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.2857
+     },
+     "usage": {
+      "embedding_tokens": 11,
+      "input_tokens": 817,
+      "output_tokens": 63
+     },
+     "cost_usd": 8.136e-05,
+     "latency_ms": 0.7525850014644675
+    },
+    {
+     "id": "ap-01",
+     "question": "What is the API rate limit per token?",
+     "answer": "Authentication API requests are authenticated with personal access tokens created on the Developer page in account settings. [1] Rate limits The API allows 120 requests per minute per token. [1]",
+     "retrieved_sources": [
+      "api-and-integrations.md",
+      "troubleshooting.md",
+      "sync-and-offline.md",
+      "export-and-backup.md"
+     ],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.5833
+     },
+     "usage": {
+      "embedding_tokens": 10,
+      "input_tokens": 818,
+      "output_tokens": 49
+     },
+     "cost_usd": 7.804e-05,
+     "latency_ms": 0.733154003683012
+    },
+    {
+     "id": "ap-02",
+     "question": "How are webhook deliveries signed?",
+     "answer": "Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [1] Failed deliveries are [1]",
+     "retrieved_sources": [
+      "api-and-integrations.md",
+      "security-and-encryption.md",
+      "troubleshooting.md",
+      "sharing-and-permissions.md"
+     ],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0
+     },
+     "usage": {
+      "embedding_tokens": 9,
+      "input_tokens": 824,
+      "output_tokens": 32
+     },
+     "cost_usd": 7.43e-05,
+     "latency_ms": 0.7338790019275621
+    },
+    {
+     "id": "ap-03",
+     "question": "How many items do list endpoints return per page?",
+     "answer": "Bulk endpoints accept up to 100 notes per request. [1] Full account export A full account export is requested from the Data page in account settings. [2]",
+     "retrieved_sources": [
+      "api-and-integrations.md",
+      "export-and-backup.md",
+      "sync-and-offline.md"
+     ],
+     "relevant_sources": [
+      "api-and-integrations.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.25
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 638,
+      "output_tokens": 39
+     },
+     "cost_usd": 6.49e-05,
+     "latency_ms": 0.6644710010732524
+    },
+    {
+     "id": "tr-01",
+     "question": "What should I do if notes are not syncing and the status dot is red?",
+     "answer": "Notes are not syncing First check the sync status dot in the status bar. [1] If sync still fails, open Settings, choose Advanced and select Rebuild local cache; this downloads every note again without deleting anything on the server. [1]",
+     "retrieved_sources": [
+      "troubleshooting.md",
+      "sharing-and-permissions.md",
+      "sync-and-offline.md",
+      "security-and-encryption.md"
+     ],
+     "relevant_sources": [
+      "troubleshooting.md",
+      "sync-and-offline.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.6923
+     },
+     "usage": {
+      "embedding_tokens": 17,
+      "input_tokens": 834,
+      "output_tokens": 60
+     },
+     "cost_usd": 8.177999999999999e-05,
+     "latency_ms": 0.7331800006795675
+    },
+    {
+     "id": "tr-02",
+     "question": "What is the attachment size limit on the Free plan?",
+     "answer": "Quillnote offers three plans: Free, Pro and Team. [1] Free plan The Free plan includes up to 1,000 notes, two synced devices and 100 MB of new attachment uploads per month. [1]",
+     "retrieved_sources": [
+      "plans-and-billing.md",
+      "export-and-backup.md",
+      "api-and-integrations.md",
+      "sync-and-offline.md"
+     ],
+     "relevant_sources": [
+      "troubleshooting.md"
+     ],
+     "scores": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.6
+     },
+     "usage": {
+      "embedding_tokens": 13,
+      "input_tokens": 821,
+      "output_tokens": 44
+     },
+     "cost_usd": 7.708e-05,
+     "latency_ms": 0.7426869997289032
+    },
+    {
+     "id": "tr-03",
+     "question": "How fast does priority support respond for Team plan workspaces?",
+     "answer": "Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [1] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [3]",
+     "retrieved_sources": [
+      "sharing-and-permissions.md",
+      "export-and-backup.md",
+      "plans-and-billing.md",
+      "troubleshooting.md"
+     ],
+     "relevant_sources": [
+      "troubleshooting.md"
+     ],
+     "scores": {
+      "recall_at_k": 1.0,
+      "mrr": 0.25,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.2727
+     },
+     "usage": {
+      "embedding_tokens": 16,
+      "input_tokens": 791,
+      "output_tokens": 64
+     },
+     "cost_usd": 8.014e-05,
+     "latency_ms": 0.7443229987984523
+    }
+   ]
+  },
+  "tail": "<!-- evalgate-report -->\n## evalgate report\n\n\u274c **Eval gate failed** \u00b7 mode `mock` \u00b7 28 golden questions \u00b7 config `d79f5276c220`\n\n| Metric | Value | Baseline \u0394 | Gate | Status |\n|---|---:|---:|---|:---:|\n| Recall@k | 0.821 | -0.179 | absolute >= 0.900<br>regression >= 0.970 | \u274c |\n| MRR | 0.711 | -0.205 | absolute >= 0.800<br>regression >= 0.867 | \u274c |\n| Faithfulness | 1.000 | +0.000 | absolute >= 0.900<br>regression >= 0.950 | \u2705 |\n| Answer relevance | 0.598 | -0.289 | absolute >= 0.750<br>regression >= 0.837 | \u274c |\n| Cost / query (USD) | $0.000076 | +6.0% | absolute <= $0.000150<br>regression <= $0.000083 | \u2705 |\n\n<details><summary>Cost model and pipeline settings</summary>\n\n- Generation model: `amazon.nova-lite-v1:0` \u00b7 embedding model: `amazon.titan-embed-text-v2:0` (512d)\n- Chunking: 120 words, 30 overlap \u00b7 top_k 4\n- Avg tokens / query: 804.9 in, 45.0 out\n- Estimated cost per 1,000 queries: $0.0763\n  - embedding: $0.00000025 / query\n  - generation input: $0.00004830 / query\n  - generation output: $0.00001079 / query\n  - infrastructure: $0.00001700 / query\n\n</details>\n\n<details><summary>Lowest-scoring questions</summary>\n\n| ID | Question | Recall@k | Relevance | Retrieved |\n|---|---|---:|---:|---|\n| `ex-03` | How long do deleted notes stay in the trash? | 0.00 | 0.29 | sync-and-offline.md, troubleshooting.md, sharing-and-permissions.md |\n| `gs-03` | Which keyboard shortcut opens the command palette? | 0.00 | 0.43 | troubleshooting.md, export-and-backup.md, security-and-encryption.md |\n| `se-03` | When do web client sessions expire? | 0.00 | 0.43 | sync-and-offline.md, troubleshooting.md, sharing-and-permissions.md |\n| `gs-04` | Where are custom templates stored? | 0.00 | 0.60 | troubleshooting.md, export-and-backup.md, security-and-encryption.md |\n| `tr-02` | What is the attachment size limit on the Free plan? | 0.00 | 0.60 | plans-and-billing.md, export-and-backup.md, api-and-integrations.md |\n\n</details>\n\n**Failing checks**\n\n- `recall_at_k` absolute: 0.821 is not >= 0.900\n- `mrr` absolute: 0.711 is not >= 0.800\n- `answer_relevance` absolute: 0.598 is not >= 0.750\n- `recall_at_k` regression: 0.821 is not >= 0.970 (baseline 1, max drop 0.03)\n- `mrr` regression: 0.711 is not >= 0.867 (baseline 0.9167, max drop 0.05)\n- `answer_relevance` regression: 0.598 is not >= 0.837 (baseline 0.8867, max drop 0.05)\n\n"
+ },
+ "eval_runs": {
+  "st-golden": {
+   "exit_code": 0,
+   "seconds": 12.33,
+   "tail": ""
+  },
+  "st-squad": {
+   "exit_code": 0,
+   "seconds": 8.87,
+   "tail": ""
+  }
+ }
+}

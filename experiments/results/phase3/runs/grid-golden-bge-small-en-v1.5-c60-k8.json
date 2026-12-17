@@ -1,0 +1,816 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15
+   },
+   "retrieval": {
+    "top_k": 8
+   },
+   "local": {
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  },
+  "config": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 8,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "570f06b40bd6",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.01,
+   "queries": 0.25,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 1.0,
+  "mrr": 1.0,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8867,
+  "cost_per_query_usd": 7.356e-05,
+  "cost_per_1k_queries_usd": 0.0736,
+  "avg_input_tokens": 769.6,
+  "avg_output_tokens": 42.4,
+  "p95_latency_ms": 11.9,
+  "p50_latency_ms": 8.05,
+  "mean_latency_ms": 8.65
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.156e-05,
+   "latency_ms": 11.87,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 774,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "getting-started.md",
+    "security-and-encryption.md",
+    "export-and-backup.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.478000000000001e-05,
+   "latency_ms": 9.41,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 860,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "getting-started.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "sharing-and-permissions.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.478000000000001e-05,
+   "latency_ms": 9.96,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 804,
+    "output_tokens": 39
+   },
+   "retrieved": [
+    "getting-started.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.606e-05,
+   "latency_ms": 7.49,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 734,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ]
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.542e-05,
+   "latency_ms": 7.83,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 759,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "export-and-backup.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.78e-05,
+   "latency_ms": 12.52,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 795,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.209999999999999e-05,
+   "latency_ms": 9.89,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 852,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": null,
+   "cost_usd": 7.272e-05,
+   "latency_ms": 7.98,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 773,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "troubleshooting.md",
+    "security-and-encryption.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 7.432e-05,
+   "latency_ms": 7.84,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 824,
+    "output_tokens": 32
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.876000000000001e-05,
+   "latency_ms": 8.03,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 679,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "troubleshooting.md",
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.707999999999999e-05,
+   "latency_ms": 9.97,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 698,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.012e-05,
+   "latency_ms": 7.96,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 766,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "getting-started.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ]
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.581999999999999e-05,
+   "latency_ms": 7.69,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 729,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.172e-05,
+   "latency_ms": 8.05,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 684,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.836e-05,
+   "latency_ms": 7.26,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 669,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 6.79e-05,
+   "latency_ms": 7.67,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 673,
+    "output_tokens": 43
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ]
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.089999999999999e-05,
+   "latency_ms": 9.46,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 820,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "sync-and-offline.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.784e-05,
+   "latency_ms": 10.16,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 840,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.464e-05,
+   "latency_ms": 8.71,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 802,
+    "output_tokens": 39
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "export-and-backup.md",
+    "getting-started.md",
+    "sync-and-offline.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ]
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.086000000000001e-05,
+   "latency_ms": 7.76,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 778,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "getting-started.md",
+    "api-and-integrations.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.61e-05,
+   "latency_ms": 8.18,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 789,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.582e-05,
+   "latency_ms": 7.33,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 785,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "getting-started.md",
+    "troubleshooting.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ]
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 7.532e-05,
+   "latency_ms": 7.72,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 853,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "plans-and-billing.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.572000000000001e-05,
+   "latency_ms": 7.55,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 792,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.56e-05,
+   "latency_ms": 8.23,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 793,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "getting-started.md",
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ]
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0769
+   },
+   "judge": null,
+   "cost_usd": 7.338e-05,
+   "latency_ms": 9.59,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 782,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "sync-and-offline.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ]
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.554e-05,
+   "latency_ms": 8.29,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 728,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.874e-05,
+   "latency_ms": 7.68,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 714,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ]
+  }
+ ]
+}

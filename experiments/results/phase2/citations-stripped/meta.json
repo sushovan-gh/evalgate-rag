@@ -1,0 +1,204 @@
+{
+ "name": "citations-stripped",
+ "kind": "regression",
+ "category": "code",
+ "description": "post-processing strips [n] citation markers from answers",
+ "ordinary_ci": {
+  "ruff_check": {
+   "passed": true,
+   "seconds": 0.04,
+   "tail": ""
+  },
+  "ruff_format": {
+   "passed": true,
+   "seconds": 0.04,
+   "tail": ""
+  },
+  "pytest": {
+   "passed": true,
+   "seconds": 7.47,
+   "tail": ""
+  },
+  "terraform_fmt": {
+   "passed": true,
+   "seconds": 0.07,
+   "tail": ""
+  },
+  "terraform_validate": {
+   "passed": true,
+   "seconds": 25.09,
+   "failures": []
+  }
+ },
+ "mock_gate": {
+  "exit_code": 0,
+  "seconds": 0.14,
+  "report": {
+   "passed": true,
+   "mode": "mock",
+   "config_fingerprint": "d79f5276c220",
+   "config": {
+    "chunking": {
+     "chunk_size": 120,
+     "chunk_overlap": 30,
+     "include_title": true
+    },
+    "embedding": {
+     "model_id": "amazon.titan-embed-text-v2:0",
+     "dimensions": 512
+    },
+    "retrieval": {
+     "top_k": 4,
+     "distance_metric": "cosine",
+     "min_score": 0.0
+    },
+    "generation": {
+     "model_id": "amazon.nova-lite-v1:0",
+     "max_output_tokens": 400,
+     "temperature": 0.0,
+     "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+    },
+    "local": {
+     "vector_store": "faiss",
+     "index_dir": ".local/index",
+     "embedding_provider": "hashing",
+     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+     "generation_provider": "extractive",
+     "generation_model": "llama3.2",
+     "generation_base_url": "http://localhost:11434/v1",
+     "generation_timeout_s": 120.0
+    }
+   },
+   "metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8867,
+    "cost_per_query_usd": 7.202e-05,
+    "cost_per_1k_queries_usd": 0.072,
+    "avg_input_tokens": 731.6,
+    "avg_output_tokens": 45.3,
+    "p95_latency_ms": 1.1
+   },
+   "baseline": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9167,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8867,
+    "cost_per_query_usd": 7.202e-05
+   },
+   "cost_breakdown": {
+    "embedding_usd": 2.5e-07,
+    "generation_input_usd": 4.389e-05,
+    "generation_output_usd": 1.088e-05,
+    "infrastructure_usd": 1.7e-05,
+    "total_usd": 7.202e-05
+   },
+   "checks": [
+    {
+     "metric": "recall_at_k",
+     "kind": "absolute",
+     "value": 1.0,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "mrr",
+     "kind": "absolute",
+     "value": 0.9167,
+     "limit": 0.8,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "absolute",
+     "value": 1.0,
+     "limit": 0.9,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "absolute",
+     "value": 0.8867,
+     "limit": 0.75,
+     "comparator": ">=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "absolute",
+     "value": 7.202e-05,
+     "limit": 0.00015,
+     "comparator": "<=",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "metric": "recall_at_k",
+     "kind": "regression",
+     "value": 1.0,
+     "limit": 0.97,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 1, max drop 0.03"
+    },
+    {
+     "metric": "mrr",
+     "kind": "regression",
+     "value": 0.9167,
+     "limit": 0.8666999999999999,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 0.9167, max drop 0.05"
+    },
+    {
+     "metric": "faithfulness",
+     "kind": "regression",
+     "value": 1.0,
+     "limit": 0.95,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 1, max drop 0.05"
+    },
+    {
+     "metric": "answer_relevance",
+     "kind": "regression",
+     "value": 0.8867,
+     "limit": 0.8367,
+     "comparator": ">=",
+     "passed": true,
+     "detail": "baseline 0.8867, max drop 0.05"
+    },
+    {
+     "metric": "cost_per_query_usd",
+     "kind": "regression",
+     "value": 7.202e-05,
+     "limit": 8.2823e-05,
+     "comparator": "<=",
+     "passed": true,
+     "detail": "baseline 7.202e-05, max increase 15%"
+    }
+   ]
+  },
+  "tail": ""
+ },
+ "eval_runs": {
+  "st-golden": {
+   "exit_code": 0,
+   "seconds": 5.56,
+   "tail": ""
+  },
+  "st-squad": {
+   "exit_code": 0,
+   "seconds": 12.41,
+   "tail": ""
+  }
+ }
+}

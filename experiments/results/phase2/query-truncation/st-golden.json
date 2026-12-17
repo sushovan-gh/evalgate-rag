@@ -1,0 +1,789 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "st",
+  "sets": {},
+  "config": {
+   "chunking": {
+    "chunk_size": 120,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 4,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "d79f5276c220",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.23,
+   "queries": 0.14,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.9107,
+  "mrr": 0.875,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.8804,
+  "cost_per_query_usd": 7.082e-05,
+  "cost_per_1k_queries_usd": 0.0708,
+  "avg_input_tokens": 709.6,
+  "avg_output_tokens": 46.2,
+  "p95_latency_ms": 6.9,
+  "p50_latency_ms": 4.48,
+  "mean_latency_ms": 4.77
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.304e-05,
+   "latency_ms": 5.41,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 755,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "getting-started.md",
+    "plans-and-billing.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Creating an account Sign up with an email address and a password of at least 12 characters. [2] A verification link is sent to the email address and expires after 24 hours. [2]"
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.192e-05,
+   "latency_ms": 5.07,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 813,
+    "output_tokens": 25
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A single notebook can hold up to 5,000 notes. [1] A single notebook can hold up to 5,000 notes. [2]"
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.628e-05,
+   "latency_ms": 4.68,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 830,
+    "output_tokens": 39
+   },
+   "retrieved": [
+    "getting-started.md",
+    "security-and-encryption.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Keyboard shortcuts Press Ctrl+K (Cmd+K on macOS) to open the command palette. [1] To force an update, open the command palette and run Reindex search. [4]"
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.694e-05,
+   "latency_ms": 4.38,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 721,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Templates Quillnote ships with eight built-in templates, including meeting notes, a daily journal and a project brief. [1] Custom templates are stored in a notebook named Templates, and any note placed in that notebook becomes available from the New from template menu. [1]"
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.242e-05,
+   "latency_ms": 6.23,
+   "usage": {
+    "embedding_tokens": 5,
+    "input_tokens": 710,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "plans-and-billing.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "How sync works Changes are uploaded in the background within five seconds of the last keystroke. [1] An amber dot means changes are waiting to upload, and a red dot means sync has failed and needs attention. [4]"
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.164e-05,
+   "latency_ms": 4.19,
+   "usage": {
+    "embedding_tokens": 5,
+    "input_tokens": 693,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Conflict copies appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [2] appear in the notebook with the suffix (conflict) and are deleted automatically after 30 days. [3]"
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.375
+   },
+   "judge": null,
+   "cost_usd": 7.586e-05,
+   "latency_ms": 4.26,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 735,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Custom templates are stored in a notebook named Templates, and any note placed in that notebook becomes available from the New from template menu. [1] The app is slow on large notebooks Notebooks with more than 2,000 notes load more slowly [4]"
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.947999999999999e-05,
+   "latency_ms": 4.48,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 688,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Sync status A green dot in the status bar means everything is synced. [1] An amber dot means changes are waiting to upload, and a red dot means sync has failed and needs attention. [1]"
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.0
+   },
+   "judge": null,
+   "cost_usd": 6.926e-05,
+   "latency_ms": 4.3,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 672,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Notes and notebooks can be shared with other people inside or outside a workspace. [1] An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [1]"
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.209999999999999e-05,
+   "latency_ms": 5.81,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 736,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Public links are disabled by default on the Team plan and must be enabled by a workspace administrator. [1] on the Team plan and must be enabled by a workspace administrator. [2]"
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.795999999999999e-05,
+   "latency_ms": 4.22,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 699,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Guests People outside the workspace can be invited as guests. [1] On the Team plan a workspace may invite up to 50 guests at no additional cost. [1]"
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.482e-05,
+   "latency_ms": 4.26,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 630,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "Guests can only be viewers or editors, never owners. [1] An owner can do everything an editor can, and can also change sharing settings and delete the notebook. [2]"
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.138000000000001e-05,
+   "latency_ms": 4.16,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 656,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Pro plan The Pro plan costs 6 dollars per month, or 60 dollars per year when billed annually. [1] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [1]"
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.762e-05,
+   "latency_ms": 4.47,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 665,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Annual Pro subscriptions can be refunded in full within 14 days of purchase; monthly subscriptions are not refundable. [1] Quillnote offers three plans: Free, Pro and Team. [3]"
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.664e-05,
+   "latency_ms": 4.37,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 661,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Downgrades take effect at the end of the current billing cycle. [1] Changing plans and refunds Upgrades take effect immediately and are prorated for the rest of [3]"
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 7.02e-05,
+   "latency_ms": 7.05,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 688,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Payment methods Quillnote accepts major credit cards and, for Team plans with more than 20 members, payment by invoice. [2] on the Team plan and must be enabled by a workspace administrator. [3]"
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.319999999999999e-05,
+   "latency_ms": 4.31,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 692,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "plans-and-billing.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Security and Encryption [1] Encryption keys are rotated every 90 days. [2]"
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.516e-05,
+   "latency_ms": 6.86,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 745,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "troubleshooting.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "End-to-end encrypted notebooks cannot be searched from the web client and cannot be shared through public links. [1] in end-to-end encrypted notebooks are only searchable on devices where the notebook is unlocked. [2]"
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.01e-05,
+   "latency_ms": 4.51,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 628,
+    "output_tokens": 22
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Session management Sessions on the web client expire after 14 days of inactivity. [1]"
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.1667
+   },
+   "judge": null,
+   "cost_usd": 6.48e-05,
+   "latency_ms": 4.32,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 690,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "getting-started.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Workspaces and notebooks Each account starts with one personal workspace. [3] through public links. [4]"
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.066e-05,
+   "latency_ms": 4.87,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 680,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "A previous version can be restored from the History panel; restoring creates a new version rather than deleting newer ones. [1] A previous version can be restored from the History panel; restoring creates a [2]"
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.018e-05,
+   "latency_ms": 4.75,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 692,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Trash Deleted notes move to the trash and are permanently removed after 30 days. [1] Workspace administrators on the Team plan can restore notes from any member's trash during that period. [1]"
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5833
+   },
+   "judge": null,
+   "cost_usd": 7.2e-05,
+   "latency_ms": 4.55,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 718,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Authentication API requests are authenticated with personal access tokens created on the Developer page in account settings. [1] Rate limits The API allows 120 requests per minute per token. [1]"
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.409999999999999e-05,
+   "latency_ms": 4.34,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 741,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [1] Each webhook delivery is signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header. [2]"
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.234e-05,
+   "latency_ms": 4.61,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 740,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Pagination List endpoints return at most 50 items per page and include a next_page token when more results are available. [1] Bulk endpoints accept up to 100 notes per request. [2]"
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6923
+   },
+   "judge": null,
+   "cost_usd": 7.494e-05,
+   "latency_ms": 4.72,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 723,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "export-and-backup.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "answer": "Notes are not syncing First check the sync status dot in the status bar. [1] If sync still fails, open Settings, choose Advanced and select Rebuild local cache; this downloads every note again without deleting anything on the server. [1]"
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.216e-05,
+   "latency_ms": 4.26,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 729,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "api-and-integrations.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Attachments fail to upload Single attachments are limited to 200 MB on Pro and Team plans and 25 MB on the Free plan. [1] Rate limits The API allows 120 requests per minute per token. [2]"
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.58e-05,
+   "latency_ms": 4.14,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 738,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Team plan workspaces get priority support with a response within four business hours. [2] Team plan The Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [4]"
+  }
+ ]
+}

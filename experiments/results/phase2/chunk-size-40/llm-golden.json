@@ -1,0 +1,748 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "llm",
+  "sets": {},
+  "config": {
+   "chunking": {
+    "chunk_size": 40,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 4,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "ollama",
+    "generation_model": "qwen2.5:1.5b",
+    "generation_base_url": "http://127.0.0.1:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "9eb83aa6095d",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 0.37,
+   "queries": 34.76,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 1.0,
+  "mrr": 0.9821,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.7662,
+  "cost_per_query_usd": 3.995e-05,
+  "cost_per_1k_queries_usd": 0.0399,
+  "avg_input_tokens": 299.0,
+  "avg_output_tokens": 20.0,
+  "p95_latency_ms": 1938.2,
+  "p50_latency_ms": 1155.58,
+  "mean_latency_ms": 1241.31
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8
+   },
+   "judge": null,
+   "cost_usd": 3.97e-05,
+   "latency_ms": 975.84,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 311,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "getting-started.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "The email verification link stays valid for 24 hours. [1]"
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.0820000000000006e-05,
+   "latency_ms": 1207.8,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 330,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A single notebook can hold up to 5,000 notes."
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8571
+   },
+   "judge": null,
+   "cost_usd": 4.358e-05,
+   "latency_ms": 1395.35,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 348,
+    "output_tokens": 23
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "The keyboard shortcut that opens the command palette is Ctrl+K (Cmd+K on macOS). [1]"
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.814e-05,
+   "latency_ms": 765.16,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 306,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "getting-started.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Custom templates are stored in a notebook named Templates."
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.828e-05,
+   "latency_ms": 1082.49,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 288,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Changes are uploaded in the background within five seconds of the last keystroke."
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.3333
+   },
+   "judge": null,
+   "cost_usd": 3.7e-05,
+   "latency_ms": 997.17,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 291,
+    "output_tokens": 10
+   },
+   "retrieved": [
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "After 30 days. [1]"
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.01e-05,
+   "latency_ms": 1155.58,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 308,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "The mobile app stores the 500 most recently opened notes for offline use."
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.8520000000000004e-05,
+   "latency_ms": 1134.08,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 283,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "An amber dot in the status bar means changes are waiting to upload. [1]"
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.7600000000000006e-05,
+   "latency_ms": 1063.58,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 280,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "A viewer can read and comment with a shared notebook. [1]"
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6667
+   },
+   "judge": null,
+   "cost_usd": 3.7500000000000003e-05,
+   "latency_ms": 1080.58,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 270,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "No, public links are disabled by default on the Team plan. [1]"
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7143
+   },
+   "judge": null,
+   "cost_usd": 3.8639999999999996e-05,
+   "latency_ms": 870.29,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 296,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "50 guests can be invited at no additional cost. [1]"
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.15e-05,
+   "latency_ms": 1477.57,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 285,
+    "output_tokens": 30
+   },
+   "retrieved": [
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "No, a guest cannot be the owner of a notebook. [1] explicitly states that guests can only be viewers or editors, never owners."
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5556
+   },
+   "judge": null,
+   "cost_usd": 3.868e-05,
+   "latency_ms": 1021.97,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 314,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "The Pro plan costs 6 dollars per month."
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7273
+   },
+   "judge": null,
+   "cost_usd": 4.13e-05,
+   "latency_ms": 1374.0,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 297,
+    "output_tokens": 26
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "The refund policy for annual Pro subscriptions is that they can be fully refunded within 14 days of purchase. [1]"
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.884e-05,
+   "latency_ms": 1370.94,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 289,
+    "output_tokens": 18
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "A plan downgrade takes effect at the end of the current billing cycle. [1]"
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 5.566e-05,
+   "latency_ms": 2940.96,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 301,
+    "output_tokens": 85
+   },
+   "retrieved": [
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "The Team plan can pay by invoice. [1] and [2] both mention that the Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs. [3] and [4] both mention that the Team plan costs 10 dollars per member per month and adds shared workspaces, administrator controls, single sign-on and audit logs."
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 3.772e-05,
+   "latency_ms": 928.55,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 315,
+    "output_tokens": 7
+   },
+   "retrieved": [
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Every 90 days."
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7
+   },
+   "judge": null,
+   "cost_usd": 4.2499999999999996e-05,
+   "latency_ms": 1521.62,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 287,
+    "output_tokens": 33
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "No, end-to-end encrypted notebooks cannot be shared through public links. [2] explicitly states \"End-to-end encrypted notebooks cannot be shared through public links.\""
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.7739999999999994e-05,
+   "latency_ms": 1189.95,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 287,
+    "output_tokens": 14
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Web client sessions expire after 14 days of inactivity."
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 3.744000000000001e-05,
+   "latency_ms": 1067.09,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 273,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "The full account export download link is valid for seven days. [1]"
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 3.884e-05,
+   "latency_ms": 1539.49,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 280,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Restoring a previous version of a note creates a new version rather than deleting the newer ones."
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2857
+   },
+   "judge": null,
+   "cost_usd": 3.4720000000000006e-05,
+   "latency_ms": 933.87,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 276,
+    "output_tokens": 4
+   },
+   "retrieved": [
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "30 days"
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 4.016e-05,
+   "latency_ms": 1251.53,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 307,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "The API rate limit per token is 120 requests per minute. [1]"
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.404e-05,
+   "latency_ms": 1456.15,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 340,
+    "output_tokens": 27
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Webhook deliveries are signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header."
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.375
+   },
+   "judge": null,
+   "cost_usd": 3.8100000000000005e-05,
+   "latency_ms": 907.18,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 324,
+    "output_tokens": 6
+   },
+   "retrieved": [
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "50 items per page"
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 4.494e-05,
+   "latency_ms": 1938.23,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 284,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "answer": "If notes are not syncing and the status dot is red, you should sign out and sign back in to refresh the session. If that still fails, open Settings, choose Advanced, and select Rebuild local cache."
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 4.026e-05,
+   "latency_ms": 1249.75,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 308,
+    "output_tokens": 19
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "The attachment size limit on the Free plan is 100 MB. [1]"
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2727
+   },
+   "judge": null,
+   "cost_usd": 3.616e-05,
+   "latency_ms": 860.01,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 295,
+    "output_tokens": 5
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Four business hours."
+  }
+ ]
+}

@@ -28,6 +28,8 @@ local = ["faiss-cpu>=1.9", "numpy>=1.26", "fastapi>=0.115", "uvicorn[standard]>=
 local-ml = ["evalgate-rag[local]", "sentence-transformers>=3.0"]
 # Streamlit demo UI.
 demo = ["streamlit>=1.50", "pandas>=2.2"]
+# Paper experiments (experiments/): real embeddings plus plotting. Ollama is installed separately.
+experiments = ["evalgate-rag[local-ml]", "matplotlib>=3.8"]
 
 [project.scripts]
 evalgate = "evalgate.cli:main"
@@ -55,3 +57,5 @@ ignore = ["S101", "SIM905"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "B"]
+# Research scripts: subprocess calls with fixed argument lists and long literal patch strings.
+"experiments/**" = ["S603", "S607", "E501"]

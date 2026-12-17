@@ -1,0 +1,56 @@
+[
+ {
+  "mode": "mock",
+  "repeat": 0,
+  "seconds": 0.14,
+  "exit_code": 0
+ },
+ {
+  "mode": "mock",
+  "repeat": 1,
+  "seconds": 0.13,
+  "exit_code": 0
+ },
+ {
+  "mode": "mock",
+  "repeat": 2,
+  "seconds": 0.13,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-extractive",
+  "repeat": 0,
+  "seconds": 5.68,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-extractive",
+  "repeat": 1,
+  "seconds": 5.92,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-extractive",
+  "repeat": 2,
+  "seconds": 6.26,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-ollama-qwen2.5-1.5b",
+  "repeat": 0,
+  "seconds": 59.02,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-ollama-qwen2.5-1.5b",
+  "repeat": 1,
+  "seconds": 41.57,
+  "exit_code": 0
+ },
+ {
+  "mode": "local-st-ollama-qwen2.5-1.5b",
+  "repeat": 2,
+  "seconds": 40.57,
+  "exit_code": 0
+ }
+]
