@@ -199,6 +199,11 @@
    "exit_code": 0,
    "seconds": 12.41,
    "tail": ""
+  },
+  "llm-golden": {
+   "exit_code": 0,
+   "seconds": 42.4,
+   "tail": ""
   }
  }
 }

@@ -1,0 +1,7904 @@
+{
+ "meta": {
+  "dataset": "scifact",
+  "dataset_has_answers": false,
+  "questions": 300,
+  "documents": 5183,
+  "track": "st",
+  "sets": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15
+   },
+   "retrieval": {
+    "top_k": 8
+   },
+   "local": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+   }
+  },
+  "config": {
+   "chunking": {
+    "chunk_size": 60,
+    "chunk_overlap": 15,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 8,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question using only the numbered context passages. Cite passages like [1]. If the context does not contain the answer, say you do not know."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "extractive",
+    "generation_model": "llama3.2",
+    "generation_base_url": "http://localhost:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "570f06b40bd6",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 9.19,
+   "queries": 5.4,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.7345,
+  "mrr": 0.6188,
+  "faithfulness": 1.0,
+  "answer_relevance": 1.0,
+  "cost_per_query_usd": 9.709e-05,
+  "cost_per_1k_queries_usd": 0.0971,
+  "avg_input_tokens": 1045.5,
+  "avg_output_tokens": 70.6,
+  "p95_latency_ms": 28.7,
+  "p50_latency_ms": 16.75,
+  "mean_latency_ms": 17.4
+ },
+ "examples": [
+  {
+   "id": "scifact-1",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.382000000000002e-05,
+   "latency_ms": 21.36,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1072,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "scifact-4346436.md",
+    "scifact-25404036.md",
+    "scifact-10786948.md",
+    "scifact-31715818.md",
+    "scifact-3874000.md",
+    "scifact-29638116.md",
+    "scifact-19855358.md"
+   ],
+   "relevant": [
+    "scifact-31715818.md"
+   ]
+  },
+  {
+   "id": "scifact-3",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001068,
+   "latency_ms": 20.36,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 992,
+    "output_tokens": 124
+   },
+   "retrieved": [
+    "scifact-14717500.md",
+    "scifact-2739854.md",
+    "scifact-23389795.md",
+    "scifact-19058822.md"
+   ],
+   "relevant": [
+    "scifact-14717500.md"
+   ]
+  },
+  {
+   "id": "scifact-5",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.61e-05,
+   "latency_ms": 17.35,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1018,
+    "output_tokens": 74
+   },
+   "retrieved": [
+    "scifact-13734012.md",
+    "scifact-18617259.md",
+    "scifact-19945096.md",
+    "scifact-3413083.md",
+    "scifact-25451374.md",
+    "scifact-8582337.md"
+   ],
+   "relevant": [
+    "scifact-13734012.md"
+   ]
+  },
+  {
+   "id": "scifact-13",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.377999999999999e-05,
+   "latency_ms": 16.08,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 967,
+    "output_tokens": 77
+   },
+   "retrieved": [
+    "scifact-1263446.md",
+    "scifact-37480103.md",
+    "scifact-17450673.md",
+    "scifact-4791384.md",
+    "scifact-7662395.md",
+    "scifact-11360768.md"
+   ],
+   "relevant": [
+    "scifact-1606628.md"
+   ]
+  },
+  {
+   "id": "scifact-36",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010856,
+   "latency_ms": 15.33,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1113,
+    "output_tokens": 102
+   },
+   "retrieved": [
+    "scifact-18557974.md",
+    "scifact-16252863.md",
+    "scifact-11705328.md",
+    "scifact-21636085.md",
+    "scifact-33409100.md"
+   ],
+   "relevant": [
+    "scifact-5152028.md",
+    "scifact-11705328.md"
+   ]
+  },
+  {
+   "id": "scifact-42",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010276000000000003,
+   "latency_ms": 11.14,
+   "usage": {
+    "embedding_tokens": 31,
+    "input_tokens": 1167,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-40913091.md",
+    "scifact-18174210.md"
+   ],
+   "relevant": [
+    "scifact-18174210.md"
+   ]
+  },
+  {
+   "id": "scifact-48",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.826e-05,
+   "latency_ms": 11.68,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 912,
+    "output_tokens": 67
+   },
+   "retrieved": [
+    "scifact-18617259.md",
+    "scifact-24512064.md",
+    "scifact-5850219.md",
+    "scifact-11349166.md",
+    "scifact-43587663.md"
+   ],
+   "relevant": [
+    "scifact-13734012.md"
+   ]
+  },
+  {
+   "id": "scifact-49",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001069,
+   "latency_ms": 18.87,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1081,
+    "output_tokens": 103
+   },
+   "retrieved": [
+    "scifact-5953485.md",
+    "scifact-5702790.md",
+    "scifact-23913146.md",
+    "scifact-86602746.md",
+    "scifact-42662816.md",
+    "scifact-1333643.md"
+   ],
+   "relevant": [
+    "scifact-5953485.md"
+   ]
+  },
+  {
+   "id": "scifact-50",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.740000000000001e-05,
+   "latency_ms": 11.34,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1005,
+    "output_tokens": 83
+   },
+   "retrieved": [
+    "scifact-12580014.md",
+    "scifact-39559521.md",
+    "scifact-4561402.md",
+    "scifact-25738896.md"
+   ],
+   "relevant": [
+    "scifact-12580014.md"
+   ]
+  },
+  {
+   "id": "scifact-51",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.23e-05,
+   "latency_ms": 30.03,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1063,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-45638119.md",
+    "scifact-32001951.md",
+    "scifact-43385013.md"
+   ],
+   "relevant": [
+    "scifact-45638119.md"
+   ]
+  },
+  {
+   "id": "scifact-53",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.14e-05,
+   "latency_ms": 20.71,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1019,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "scifact-45638119.md",
+    "scifact-32001951.md",
+    "scifact-8963413.md"
+   ],
+   "relevant": [
+    "scifact-45638119.md"
+   ]
+  },
+  {
+   "id": "scifact-54",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.494000000000001e-05,
+   "latency_ms": 25.02,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 960,
+    "output_tokens": 83
+   },
+   "retrieved": [
+    "scifact-49556906.md",
+    "scifact-1590744.md",
+    "scifact-3973445.md"
+   ],
+   "relevant": [
+    "scifact-49556906.md"
+   ]
+  },
+  {
+   "id": "scifact-56",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001016,
+   "latency_ms": 22.83,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1036,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-4709641.md",
+    "scifact-22185730.md",
+    "scifact-22116439.md",
+    "scifact-15347087.md"
+   ],
+   "relevant": [
+    "scifact-4709641.md"
+   ]
+  },
+  {
+   "id": "scifact-57",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010168000000000002,
+   "latency_ms": 18.4,
+   "usage": {
+    "embedding_tokens": 31,
+    "input_tokens": 1037,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-4709641.md",
+    "scifact-22185730.md",
+    "scifact-22116439.md",
+    "scifact-15347087.md"
+   ],
+   "relevant": [
+    "scifact-4709641.md"
+   ]
+  },
+  {
+   "id": "scifact-70",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.996000000000001e-05,
+   "latency_ms": 17.08,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 900,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-31624828.md",
+    "scifact-9483851.md",
+    "scifact-27949347.md",
+    "scifact-9169645.md",
+    "scifact-28107602.md",
+    "scifact-43880096.md",
+    "scifact-4389394.md"
+   ],
+   "relevant": [
+    "scifact-5956380.md",
+    "scifact-4414547.md"
+   ]
+  },
+  {
+   "id": "scifact-72",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010176,
+   "latency_ms": 22.37,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1135,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-6076903.md",
+    "scifact-20544428.md",
+    "scifact-5700349.md",
+    "scifact-3506723.md",
+    "scifact-25970224.md",
+    "scifact-14492964.md"
+   ],
+   "relevant": [
+    "scifact-6076903.md"
+   ]
+  },
+  {
+   "id": "scifact-75",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.486e-05,
+   "latency_ms": 15.91,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1101,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-4387784.md",
+    "scifact-36233757.md",
+    "scifact-37768883.md"
+   ],
+   "relevant": [
+    "scifact-4387784.md"
+   ]
+  },
+  {
+   "id": "scifact-94",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.494000000000001e-05,
+   "latency_ms": 18.77,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1073,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "scifact-20428155.md",
+    "scifact-1215116.md",
+    "scifact-39424916.md",
+    "scifact-18321590.md",
+    "scifact-11441172.md",
+    "scifact-35321950.md",
+    "scifact-3935126.md"
+   ],
+   "relevant": [
+    "scifact-1215116.md"
+   ]
+  },
+  {
+   "id": "scifact-99",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011794,
+   "latency_ms": 7.91,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1097,
+    "output_tokens": 145
+   },
+   "retrieved": [
+    "scifact-18810195.md",
+    "scifact-20313748.md",
+    "scifact-21754541.md",
+    "scifact-22191759.md",
+    "scifact-10660080.md",
+    "scifact-30208015.md"
+   ],
+   "relevant": [
+    "scifact-18810195.md"
+   ]
+  },
+  {
+   "id": "scifact-100",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.678e-05,
+   "latency_ms": 18.66,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 978,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "scifact-4381486.md",
+    "scifact-34982259.md",
+    "scifact-14550841.md",
+    "scifact-92499.md",
+    "scifact-13116880.md"
+   ],
+   "relevant": [
+    "scifact-4381486.md"
+   ]
+  },
+  {
+   "id": "scifact-113",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00012912,
+   "latency_ms": 8.55,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1342,
+    "output_tokens": 130
+   },
+   "retrieved": [
+    "scifact-6157837.md",
+    "scifact-25816994.md"
+   ],
+   "relevant": [
+    "scifact-6157837.md"
+   ]
+  },
+  {
+   "id": "scifact-115",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.952e-05,
+   "latency_ms": 18.01,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 932,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-33872649.md",
+    "scifact-23686039.md",
+    "scifact-39668245.md",
+    "scifact-34760396.md"
+   ],
+   "relevant": [
+    "scifact-33872649.md"
+   ]
+  },
+  {
+   "id": "scifact-118",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010183999999999999,
+   "latency_ms": 9.09,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1143,
+    "output_tokens": 66
+   },
+   "retrieved": [
+    "scifact-6372244.md",
+    "scifact-4465735.md"
+   ],
+   "relevant": [
+    "scifact-6372244.md"
+   ]
+  },
+  {
+   "id": "scifact-124",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.256e-05,
+   "latency_ms": 18.3,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1065,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-4883040.md",
+    "scifact-7111021.md",
+    "scifact-21479231.md"
+   ],
+   "relevant": [
+    "scifact-4883040.md"
+   ]
+  },
+  {
+   "id": "scifact-127",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.222000000000001e-05,
+   "latency_ms": 19.23,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 933,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-21598000.md",
+    "scifact-35231675.md",
+    "scifact-38623601.md",
+    "scifact-22938539.md"
+   ],
+   "relevant": [
+    "scifact-21598000.md"
+   ]
+  },
+  {
+   "id": "scifact-128",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.005999999999999e-05,
+   "latency_ms": 8.22,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1025,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-1122279.md",
+    "scifact-4890578.md",
+    "scifact-79447.md",
+    "scifact-12549585.md",
+    "scifact-22867765.md",
+    "scifact-87758.md"
+   ],
+   "relevant": [
+    "scifact-8290953.md"
+   ]
+  },
+  {
+   "id": "scifact-129",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.092e-05,
+   "latency_ms": 15.4,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 916,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "scifact-27768226.md"
+   ],
+   "relevant": [
+    "scifact-27768226.md"
+   ]
+  },
+  {
+   "id": "scifact-130",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.092e-05,
+   "latency_ms": 17.55,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 916,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "scifact-27768226.md"
+   ],
+   "relevant": [
+    "scifact-27768226.md"
+   ]
+  },
+  {
+   "id": "scifact-132",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.174000000000001e-05,
+   "latency_ms": 20.45,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 911,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-6945691.md",
+    "scifact-36838958.md",
+    "scifact-7613033.md",
+    "scifact-44387884.md",
+    "scifact-6407356.md"
+   ],
+   "relevant": [
+    "scifact-7975937.md"
+   ]
+  },
+  {
+   "id": "scifact-133",
+   "scores": {
+    "recall_at_k": 0.4,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.798000000000001e-05,
+   "latency_ms": 22.87,
+   "usage": {
+    "embedding_tokens": 47,
+    "input_tokens": 1126,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "scifact-86694016.md",
+    "scifact-12640810.md",
+    "scifact-17934082.md",
+    "scifact-22025252.md"
+   ],
+   "relevant": [
+    "scifact-38485364.md",
+    "scifact-6969753.md",
+    "scifact-17934082.md",
+    "scifact-16280642.md",
+    "scifact-12640810.md"
+   ]
+  },
+  {
+   "id": "scifact-137",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010345999999999999,
+   "latency_ms": 16.0,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1099,
+    "output_tokens": 84
+   },
+   "retrieved": [
+    "scifact-26016929.md",
+    "scifact-24735908.md",
+    "scifact-457630.md"
+   ],
+   "relevant": [
+    "scifact-26016929.md"
+   ]
+  },
+  {
+   "id": "scifact-141",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.822000000000002e-05,
+   "latency_ms": 18.82,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1120,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-14437255.md",
+    "scifact-6955746.md"
+   ],
+   "relevant": [
+    "scifact-6955746.md",
+    "scifact-14437255.md"
+   ]
+  },
+  {
+   "id": "scifact-142",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00012304,
+   "latency_ms": 19.04,
+   "usage": {
+    "embedding_tokens": 37,
+    "input_tokens": 1163,
+    "output_tokens": 148
+   },
+   "retrieved": [
+    "scifact-10582939.md"
+   ],
+   "relevant": [
+    "scifact-10582939.md"
+   ]
+  },
+  {
+   "id": "scifact-143",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001228,
+   "latency_ms": 19.78,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1160,
+    "output_tokens": 148
+   },
+   "retrieved": [
+    "scifact-10582939.md"
+   ],
+   "relevant": [
+    "scifact-10582939.md"
+   ]
+  },
+  {
+   "id": "scifact-146",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00012282,
+   "latency_ms": 23.11,
+   "usage": {
+    "embedding_tokens": 32,
+    "input_tokens": 1161,
+    "output_tokens": 148
+   },
+   "retrieved": [
+    "scifact-10582939.md"
+   ],
+   "relevant": [
+    "scifact-10582939.md"
+   ]
+  },
+  {
+   "id": "scifact-148",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.816e-05,
+   "latency_ms": 21.61,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1010,
+    "output_tokens": 85
+   },
+   "retrieved": [
+    "scifact-15728433.md",
+    "scifact-1084345.md",
+    "scifact-52887689.md"
+   ],
+   "relevant": [
+    "scifact-1084345.md"
+   ]
+  },
+  {
+   "id": "scifact-163",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.908000000000001e-05,
+   "latency_ms": 21.6,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1156,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "scifact-43220289.md",
+    "scifact-18872233.md"
+   ],
+   "relevant": [
+    "scifact-18872233.md"
+   ]
+  },
+  {
+   "id": "scifact-171",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010681999999999998,
+   "latency_ms": 17.35,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1089,
+    "output_tokens": 100
+   },
+   "retrieved": [
+    "scifact-12670680.md",
+    "scifact-28149602.md",
+    "scifact-28015516.md"
+   ],
+   "relevant": [
+    "scifact-12670680.md"
+   ]
+  },
+  {
+   "id": "scifact-179",
+   "scores": {
+    "recall_at_k": 0.75,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010006000000000001,
+   "latency_ms": 6.19,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 929,
+    "output_tokens": 113
+   },
+   "retrieved": [
+    "scifact-27123743.md",
+    "scifact-37480103.md",
+    "scifact-17450673.md",
+    "scifact-16322674.md"
+   ],
+   "relevant": [
+    "scifact-16322674.md",
+    "scifact-27123743.md",
+    "scifact-23557241.md",
+    "scifact-17450673.md"
+   ]
+  },
+  {
+   "id": "scifact-180",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010498000000000001,
+   "latency_ms": 15.47,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1067,
+    "output_tokens": 97
+   },
+   "retrieved": [
+    "scifact-16966326.md",
+    "scifact-9217800.md",
+    "scifact-1964163.md"
+   ],
+   "relevant": [
+    "scifact-16966326.md"
+   ]
+  },
+  {
+   "id": "scifact-183",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010164000000000001,
+   "latency_ms": 22.63,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1067,
+    "output_tokens": 85
+   },
+   "retrieved": [
+    "scifact-12827098.md",
+    "scifact-22406695.md",
+    "scifact-3495456.md",
+    "scifact-25068298.md",
+    "scifact-7521113.md"
+   ],
+   "relevant": [
+    "scifact-12827098.md"
+   ]
+  },
+  {
+   "id": "scifact-185",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.1429,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.91e-05,
+   "latency_ms": 7.68,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1009,
+    "output_tokens": 89
+   },
+   "retrieved": [
+    "scifact-22975806.md",
+    "scifact-17088791.md",
+    "scifact-3285322.md",
+    "scifact-12762485.md",
+    "scifact-20280410.md",
+    "scifact-1866911.md",
+    "scifact-18340282.md",
+    "scifact-27123743.md"
+   ],
+   "relevant": [
+    "scifact-18340282.md"
+   ]
+  },
+  {
+   "id": "scifact-198",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.394000000000001e-05,
+   "latency_ms": 10.77,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 902,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "scifact-29347970.md",
+    "scifact-17934603.md",
+    "scifact-3462075.md",
+    "scifact-15795880.md",
+    "scifact-29366489.md"
+   ],
+   "relevant": [
+    "scifact-2177022.md"
+   ]
+  },
+  {
+   "id": "scifact-208",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.460000000000002e-05,
+   "latency_ms": 11.57,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 1106,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "scifact-13519661.md",
+    "scifact-7821634.md",
+    "scifact-22482820.md"
+   ],
+   "relevant": [
+    "scifact-13519661.md"
+   ]
+  },
+  {
+   "id": "scifact-212",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.606e-05,
+   "latency_ms": 15.59,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 892,
+    "output_tokens": 64
+   },
+   "retrieved": [
+    "scifact-9291668.md",
+    "scifact-7808055.md",
+    "scifact-4434951.md"
+   ],
+   "relevant": [
+    "scifact-22038539.md"
+   ]
+  },
+  {
+   "id": "scifact-213",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011672000000000001,
+   "latency_ms": 14.84,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1070,
+    "output_tokens": 146
+   },
+   "retrieved": [
+    "scifact-27054878.md",
+    "scifact-750781.md",
+    "scifact-20887554.md"
+   ],
+   "relevant": [
+    "scifact-13625993.md"
+   ]
+  },
+  {
+   "id": "scifact-216",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.148000000000001e-05,
+   "latency_ms": 23.73,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 964,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-21366394.md",
+    "scifact-34905328.md",
+    "scifact-36271512.md"
+   ],
+   "relevant": [
+    "scifact-21366394.md"
+   ]
+  },
+  {
+   "id": "scifact-217",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.438e-05,
+   "latency_ms": 11.59,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1053,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-21366394.md",
+    "scifact-34905328.md",
+    "scifact-22210434.md"
+   ],
+   "relevant": [
+    "scifact-21366394.md"
+   ]
+  },
+  {
+   "id": "scifact-218",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.8e-05,
+   "latency_ms": 15.68,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1113,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-21366394.md",
+    "scifact-1800734.md"
+   ],
+   "relevant": [
+    "scifact-21366394.md"
+   ]
+  },
+  {
+   "id": "scifact-219",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.802000000000001e-05,
+   "latency_ms": 15.48,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1113,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-21366394.md",
+    "scifact-1800734.md"
+   ],
+   "relevant": [
+    "scifact-21366394.md"
+   ]
+  },
+  {
+   "id": "scifact-230",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.924e-05,
+   "latency_ms": 18.96,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1076,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "scifact-3067015.md",
+    "scifact-1148122.md",
+    "scifact-19487477.md",
+    "scifact-45638119.md"
+   ],
+   "relevant": [
+    "scifact-3067015.md"
+   ]
+  },
+  {
+   "id": "scifact-232",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.304000000000002e-05,
+   "latency_ms": 18.73,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 931,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-7655029.md",
+    "scifact-10536636.md",
+    "scifact-29090823.md"
+   ],
+   "relevant": [
+    "scifact-10536636.md"
+   ]
+  },
+  {
+   "id": "scifact-233",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.72e-05,
+   "latency_ms": 7.8,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 878,
+    "output_tokens": 30
+   },
+   "retrieved": [
+    "scifact-4388470.md",
+    "scifact-28928964.md",
+    "scifact-36708463.md",
+    "scifact-23581096.md"
+   ],
+   "relevant": [
+    "scifact-4388470.md"
+   ]
+  },
+  {
+   "id": "scifact-236",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.132000000000001e-05,
+   "latency_ms": 20.73,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 947,
+    "output_tokens": 30
+   },
+   "retrieved": [
+    "scifact-4388470.md",
+    "scifact-28928964.md",
+    "scifact-14225271.md",
+    "scifact-36708463.md"
+   ],
+   "relevant": [
+    "scifact-4388470.md"
+   ]
+  },
+  {
+   "id": "scifact-237",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.389999999999998e-05,
+   "latency_ms": 14.26,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1031,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-12881593.md",
+    "scifact-4942718.md"
+   ],
+   "relevant": [
+    "scifact-4942718.md"
+   ]
+  },
+  {
+   "id": "scifact-238",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.2,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.512e-05,
+   "latency_ms": 7.47,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 918,
+    "output_tokens": 95
+   },
+   "retrieved": [
+    "scifact-2619579.md",
+    "scifact-28704738.md",
+    "scifact-8006440.md",
+    "scifact-4463811.md",
+    "scifact-2251426.md",
+    "scifact-13290521.md"
+   ],
+   "relevant": [
+    "scifact-2251426.md"
+   ]
+  },
+  {
+   "id": "scifact-239",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.287999999999999e-05,
+   "latency_ms": 7.25,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 859,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "scifact-4326318.md",
+    "scifact-6599693.md",
+    "scifact-2466614.md",
+    "scifact-7514614.md",
+    "scifact-16693950.md",
+    "scifact-15521377.md",
+    "scifact-22264117.md"
+   ],
+   "relevant": [
+    "scifact-14079881.md"
+   ]
+  },
+  {
+   "id": "scifact-248",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.826e-05,
+   "latency_ms": 18.89,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1003,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "scifact-1568684.md",
+    "scifact-5775033.md",
+    "scifact-23369842.md"
+   ],
+   "relevant": [
+    "scifact-1568684.md"
+   ]
+  },
+  {
+   "id": "scifact-249",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.49e-05,
+   "latency_ms": 15.51,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 979,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-1568684.md",
+    "scifact-5775033.md",
+    "scifact-23369842.md",
+    "scifact-3285059.md"
+   ],
+   "relevant": [
+    "scifact-1568684.md"
+   ]
+  },
+  {
+   "id": "scifact-261",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.506e-05,
+   "latency_ms": 8.28,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1070,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "scifact-25822299.md",
+    "scifact-17097974.md",
+    "scifact-46743299.md",
+    "scifact-10697096.md",
+    "scifact-32322418.md"
+   ],
+   "relevant": [
+    "scifact-1122279.md",
+    "scifact-10697096.md"
+   ]
+  },
+  {
+   "id": "scifact-268",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.224e-05,
+   "latency_ms": 8.99,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 996,
+    "output_tokens": 64
+   },
+   "retrieved": [
+    "scifact-34582256.md",
+    "scifact-4319174.md",
+    "scifact-970012.md",
+    "scifact-7198295.md",
+    "scifact-34121231.md"
+   ],
+   "relevant": [
+    "scifact-970012.md"
+   ]
+  },
+  {
+   "id": "scifact-269",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.894e-05,
+   "latency_ms": 12.24,
+   "usage": {
+    "embedding_tokens": 6,
+    "input_tokens": 993,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "scifact-34582256.md",
+    "scifact-970012.md",
+    "scifact-4319174.md",
+    "scifact-7198295.md",
+    "scifact-13000926.md"
+   ],
+   "relevant": [
+    "scifact-970012.md"
+   ]
+  },
+  {
+   "id": "scifact-274",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00012110000000000002,
+   "latency_ms": 17.75,
+   "usage": {
+    "embedding_tokens": 39,
+    "input_tokens": 1146,
+    "output_tokens": 144
+   },
+   "retrieved": [
+    "scifact-11614737.md"
+   ],
+   "relevant": [
+    "scifact-11614737.md"
+   ]
+  },
+  {
+   "id": "scifact-275",
+   "scores": {
+    "recall_at_k": 0.6667,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.91e-05,
+   "latency_ms": 13.8,
+   "usage": {
+    "embedding_tokens": 28,
+    "input_tokens": 1063,
+    "output_tokens": 74
+   },
+   "retrieved": [
+    "scifact-1285713.md",
+    "scifact-4920376.md",
+    "scifact-4961038.md",
+    "scifact-14819804.md"
+   ],
+   "relevant": [
+    "scifact-4961038.md",
+    "scifact-14241418.md",
+    "scifact-14819804.md"
+   ]
+  },
+  {
+   "id": "scifact-279",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001026,
+   "latency_ms": 10.92,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1107,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-14376683.md",
+    "scifact-37677954.md"
+   ],
+   "relevant": [
+    "scifact-14376683.md"
+   ]
+  },
+  {
+   "id": "scifact-294",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010182,
+   "latency_ms": 15.48,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1095,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-17240457.md",
+    "scifact-406733.md",
+    "scifact-1259280.md",
+    "scifact-9451052.md",
+    "scifact-5116145.md",
+    "scifact-23664875.md"
+   ],
+   "relevant": [
+    "scifact-10874408.md"
+   ]
+  },
+  {
+   "id": "scifact-295",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.976000000000001e-05,
+   "latency_ms": 11.61,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1112,
+    "output_tokens": 64
+   },
+   "retrieved": [
+    "scifact-29423324.md",
+    "scifact-20310709.md",
+    "scifact-1022115.md"
+   ],
+   "relevant": [
+    "scifact-20310709.md"
+   ]
+  },
+  {
+   "id": "scifact-298",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.936e-05,
+   "latency_ms": 11.36,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 981,
+    "output_tokens": 96
+   },
+   "retrieved": [
+    "scifact-39381118.md",
+    "scifact-23887844.md",
+    "scifact-23403754.md",
+    "scifact-34439544.md"
+   ],
+   "relevant": [
+    "scifact-39381118.md"
+   ]
+  },
+  {
+   "id": "scifact-300",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010656000000000001,
+   "latency_ms": 19.43,
+   "usage": {
+    "embedding_tokens": 41,
+    "input_tokens": 1111,
+    "output_tokens": 92
+   },
+   "retrieved": [
+    "scifact-16120395.md",
+    "scifact-39929509.md",
+    "scifact-935538.md",
+    "scifact-3553087.md"
+   ],
+   "relevant": [
+    "scifact-3553087.md"
+   ]
+  },
+  {
+   "id": "scifact-303",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010560000000000002,
+   "latency_ms": 8.1,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1169,
+    "output_tokens": 75
+   },
+   "retrieved": [
+    "scifact-5278233.md",
+    "scifact-4085204.md",
+    "scifact-41548287.md",
+    "scifact-13639330.md"
+   ],
+   "relevant": [
+    "scifact-4388470.md"
+   ]
+  },
+  {
+   "id": "scifact-312",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.206000000000001e-05,
+   "latency_ms": 9.9,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 906,
+    "output_tokens": 43
+   },
+   "retrieved": [
+    "scifact-14464451.md",
+    "scifact-32770503.md"
+   ],
+   "relevant": [
+    "scifact-6173523.md"
+   ]
+  },
+  {
+   "id": "scifact-314",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010842,
+   "latency_ms": 12.46,
+   "usage": {
+    "embedding_tokens": 32,
+    "input_tokens": 1017,
+    "output_tokens": 124
+   },
+   "retrieved": [
+    "scifact-2638387.md",
+    "scifact-544971.md",
+    "scifact-2319305.md"
+   ],
+   "relevant": [
+    "scifact-4347374.md"
+   ]
+  },
+  {
+   "id": "scifact-324",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.858e-05,
+   "latency_ms": 15.42,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1077,
+    "output_tokens": 28
+   },
+   "retrieved": [
+    "scifact-22174015.md",
+    "scifact-4658268.md",
+    "scifact-2014909.md",
+    "scifact-29288582.md",
+    "scifact-6313547.md",
+    "scifact-6962472.md",
+    "scifact-4474874.md"
+   ],
+   "relevant": [
+    "scifact-2014909.md"
+   ]
+  },
+  {
+   "id": "scifact-327",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.334e-05,
+   "latency_ms": 14.97,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1026,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "scifact-17997584.md",
+    "scifact-20460020.md",
+    "scifact-24423427.md",
+    "scifact-28006126.md",
+    "scifact-8038329.md"
+   ],
+   "relevant": [
+    "scifact-17997584.md"
+   ]
+  },
+  {
+   "id": "scifact-338",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010234,
+   "latency_ms": 8.17,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1094,
+    "output_tokens": 81
+   },
+   "retrieved": [
+    "scifact-23349986.md",
+    "scifact-24211561.md"
+   ],
+   "relevant": [
+    "scifact-23349986.md"
+   ]
+  },
+  {
+   "id": "scifact-343",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011262000000000002,
+   "latency_ms": 23.48,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1174,
+    "output_tokens": 103
+   },
+   "retrieved": [
+    "scifact-5884524.md",
+    "scifact-23783727.md",
+    "scifact-16760369.md"
+   ],
+   "relevant": [
+    "scifact-7873737.md",
+    "scifact-5884524.md"
+   ]
+  },
+  {
+   "id": "scifact-350",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.444e-05,
+   "latency_ms": 6.64,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 953,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-16927286.md",
+    "scifact-35448676.md",
+    "scifact-2479538.md",
+    "scifact-40447899.md"
+   ],
+   "relevant": [
+    "scifact-16927286.md"
+   ]
+  },
+  {
+   "id": "scifact-354",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.812000000000002e-05,
+   "latency_ms": 14.86,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1116,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-8774475.md",
+    "scifact-1241113.md",
+    "scifact-2576811.md",
+    "scifact-1866911.md"
+   ],
+   "relevant": [
+    "scifact-8774475.md"
+   ]
+  },
+  {
+   "id": "scifact-362",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.764e-05,
+   "latency_ms": 23.37,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 962,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "scifact-38587347.md",
+    "scifact-15488881.md",
+    "scifact-8629328.md",
+    "scifact-10354110.md"
+   ],
+   "relevant": [
+    "scifact-38587347.md"
+   ]
+  },
+  {
+   "id": "scifact-380",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.345999999999999e-05,
+   "latency_ms": 19.82,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1005,
+    "output_tokens": 66
+   },
+   "retrieved": [
+    "scifact-26068103.md",
+    "scifact-19005293.md",
+    "scifact-26030079.md",
+    "scifact-23509113.md"
+   ],
+   "relevant": [
+    "scifact-19005293.md"
+   ]
+  },
+  {
+   "id": "scifact-384",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010880000000000002,
+   "latency_ms": 19.61,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1167,
+    "output_tokens": 89
+   },
+   "retrieved": [
+    "scifact-51972698.md",
+    "scifact-581832.md",
+    "scifact-25691878.md",
+    "scifact-13770184.md",
+    "scifact-8582337.md"
+   ],
+   "relevant": [
+    "scifact-13770184.md"
+   ]
+  },
+  {
+   "id": "scifact-385",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.198000000000002e-05,
+   "latency_ms": 8.19,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1090,
+    "output_tokens": 38
+   },
+   "retrieved": [
+    "scifact-1032372.md",
+    "scifact-9767444.md",
+    "scifact-9955779.md"
+   ],
+   "relevant": [
+    "scifact-9955779.md",
+    "scifact-9767444.md"
+   ]
+  },
+  {
+   "id": "scifact-386",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.69e-05,
+   "latency_ms": 18.39,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1029,
+    "output_tokens": 74
+   },
+   "retrieved": [
+    "scifact-16495649.md",
+    "scifact-21260231.md"
+   ],
+   "relevant": [
+    "scifact-16495649.md"
+   ]
+  },
+  {
+   "id": "scifact-388",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010704,
+   "latency_ms": 16.45,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1157,
+    "output_tokens": 85
+   },
+   "retrieved": [
+    "scifact-1148122.md",
+    "scifact-21602220.md"
+   ],
+   "relevant": [
+    "scifact-1148122.md"
+   ]
+  },
+  {
+   "id": "scifact-399",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.868e-05,
+   "latency_ms": 14.5,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1109,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-791050.md",
+    "scifact-32357890.md"
+   ],
+   "relevant": [
+    "scifact-791050.md"
+   ]
+  },
+  {
+   "id": "scifact-410",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010092,
+   "latency_ms": 11.45,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1034,
+    "output_tokens": 90
+   },
+   "retrieved": [
+    "scifact-14924526.md",
+    "scifact-1410197.md",
+    "scifact-116792.md",
+    "scifact-25416944.md",
+    "scifact-13757347.md"
+   ],
+   "relevant": [
+    "scifact-14924526.md"
+   ]
+  },
+  {
+   "id": "scifact-411",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.396000000000003e-05,
+   "latency_ms": 15.45,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1054,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "scifact-14924526.md",
+    "scifact-1410197.md",
+    "scifact-116792.md",
+    "scifact-25416944.md",
+    "scifact-13757347.md"
+   ],
+   "relevant": [
+    "scifact-14924526.md"
+   ]
+  },
+  {
+   "id": "scifact-415",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.697999999999998e-05,
+   "latency_ms": 15.01,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1041,
+    "output_tokens": 71
+   },
+   "retrieved": [
+    "scifact-20937018.md",
+    "scifact-51386222.md",
+    "scifact-18852643.md"
+   ],
+   "relevant": [
+    "scifact-6309659.md"
+   ]
+  },
+  {
+   "id": "scifact-421",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.263999999999998e-05,
+   "latency_ms": 24.11,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1134,
+    "output_tokens": 30
+   },
+   "retrieved": [
+    "scifact-1065627.md",
+    "scifact-6944800.md",
+    "scifact-25435456.md",
+    "scifact-17388232.md",
+    "scifact-12866641.md",
+    "scifact-10812605.md"
+   ],
+   "relevant": [
+    "scifact-11172205.md"
+   ]
+  },
+  {
+   "id": "scifact-431",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010418,
+   "latency_ms": 8.68,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1066,
+    "output_tokens": 95
+   },
+   "retrieved": [
+    "scifact-14496749.md",
+    "scifact-19922508.md",
+    "scifact-25251625.md",
+    "scifact-23403754.md",
+    "scifact-29429111.md",
+    "scifact-16728949.md"
+   ],
+   "relevant": [
+    "scifact-28937856.md"
+   ]
+  },
+  {
+   "id": "scifact-436",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.516e-05,
+   "latency_ms": 10.62,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1000,
+    "output_tokens": 74
+   },
+   "retrieved": [
+    "scifact-14637235.md",
+    "scifact-36831892.md",
+    "scifact-12588500.md",
+    "scifact-32638085.md"
+   ],
+   "relevant": [
+    "scifact-14637235.md"
+   ]
+  },
+  {
+   "id": "scifact-437",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001001,
+   "latency_ms": 19.58,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1031,
+    "output_tokens": 86
+   },
+   "retrieved": [
+    "scifact-3391547.md",
+    "scifact-2359152.md",
+    "scifact-5765455.md"
+   ],
+   "relevant": [
+    "scifact-18399038.md"
+   ]
+  },
+  {
+   "id": "scifact-439",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.752e-05,
+   "latency_ms": 11.09,
+   "usage": {
+    "embedding_tokens": 27,
+    "input_tokens": 1105,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-9629682.md",
+    "scifact-5395426.md",
+    "scifact-4423559.md",
+    "scifact-22178316.md",
+    "scifact-39291138.md"
+   ],
+   "relevant": [
+    "scifact-4423559.md"
+   ]
+  },
+  {
+   "id": "scifact-440",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.69e-05,
+   "latency_ms": 15.59,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1095,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-9629682.md",
+    "scifact-4423559.md",
+    "scifact-5395426.md",
+    "scifact-39291138.md",
+    "scifact-22178316.md"
+   ],
+   "relevant": [
+    "scifact-4423559.md"
+   ]
+  },
+  {
+   "id": "scifact-443",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.208e-05,
+   "latency_ms": 11.42,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 918,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "scifact-10165258.md",
+    "scifact-9911547.md",
+    "scifact-12462961.md"
+   ],
+   "relevant": [
+    "scifact-10165258.md"
+   ]
+  },
+  {
+   "id": "scifact-452",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.438e-05,
+   "latency_ms": 9.25,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1093,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "scifact-8290760.md",
+    "scifact-9154703.md",
+    "scifact-4632921.md",
+    "scifact-13592721.md",
+    "scifact-2380002.md"
+   ],
+   "relevant": [
+    "scifact-12804937.md",
+    "scifact-464511.md"
+   ]
+  },
+  {
+   "id": "scifact-475",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010034,
+   "latency_ms": 6.5,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1107,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "scifact-23576165.md",
+    "scifact-18810195.md",
+    "scifact-195689757.md",
+    "scifact-3468459.md",
+    "scifact-7548577.md"
+   ],
+   "relevant": [
+    "scifact-18678095.md"
+   ]
+  },
+  {
+   "id": "scifact-478",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010267999999999999,
+   "latency_ms": 9.9,
+   "usage": {
+    "embedding_tokens": 39,
+    "input_tokens": 1015,
+    "output_tokens": 100
+   },
+   "retrieved": [
+    "scifact-14767844.md",
+    "scifact-34854444.md",
+    "scifact-29015485.md",
+    "scifact-5508750.md",
+    "scifact-3788528.md"
+   ],
+   "relevant": [
+    "scifact-14767844.md"
+   ]
+  },
+  {
+   "id": "scifact-491",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011210000000000001,
+   "latency_ms": 21.08,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 915,
+    "output_tokens": 166
+   },
+   "retrieved": [
+    "scifact-56893404.md",
+    "scifact-17695748.md",
+    "scifact-13450938.md",
+    "scifact-14864285.md",
+    "scifact-5567005.md"
+   ],
+   "relevant": [
+    "scifact-56893404.md"
+   ]
+  },
+  {
+   "id": "scifact-501",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.662e-05,
+   "latency_ms": 18.93,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1080,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-17930286.md",
+    "scifact-24510595.md"
+   ],
+   "relevant": [
+    "scifact-17930286.md"
+   ]
+  },
+  {
+   "id": "scifact-502",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.03e-05,
+   "latency_ms": 19.72,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 927,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "scifact-31019903.md",
+    "scifact-70516463.md",
+    "scifact-21377587.md",
+    "scifact-38180456.md",
+    "scifact-3222122.md",
+    "scifact-143796742.md"
+   ],
+   "relevant": [
+    "scifact-13071728.md"
+   ]
+  },
+  {
+   "id": "scifact-507",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010350000000000002,
+   "latency_ms": 15.81,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1117,
+    "output_tokens": 79
+   },
+   "retrieved": [
+    "scifact-7433668.md",
+    "scifact-30774694.md"
+   ],
+   "relevant": [
+    "scifact-30774694.md"
+   ]
+  },
+  {
+   "id": "scifact-508",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.636e-05,
+   "latency_ms": 18.75,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1133,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "scifact-25516011.md",
+    "scifact-25985964.md",
+    "scifact-4381486.md",
+    "scifact-14550841.md",
+    "scifact-18374364.md",
+    "scifact-40234452.md"
+   ],
+   "relevant": [
+    "scifact-13980338.md"
+   ]
+  },
+  {
+   "id": "scifact-513",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.603999999999998e-05,
+   "latency_ms": 8.12,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1025,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "scifact-12770738.md",
+    "scifact-13230773.md"
+   ],
+   "relevant": [
+    "scifact-13230773.md"
+   ]
+  },
+  {
+   "id": "scifact-514",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.497999999999999e-05,
+   "latency_ms": 19.49,
+   "usage": {
+    "embedding_tokens": 32,
+    "input_tokens": 1013,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "scifact-16256507.md",
+    "scifact-9555784.md"
+   ],
+   "relevant": [
+    "scifact-16256507.md"
+   ]
+  },
+  {
+   "id": "scifact-516",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.706e-05,
+   "latency_ms": 18.91,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 995,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-29564505.md",
+    "scifact-40935722.md",
+    "scifact-18988265.md"
+   ],
+   "relevant": [
+    "scifact-29564505.md"
+   ]
+  },
+  {
+   "id": "scifact-517",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010092,
+   "latency_ms": 11.77,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1095,
+    "output_tokens": 75
+   },
+   "retrieved": [
+    "scifact-19658917.md",
+    "scifact-25135304.md"
+   ],
+   "relevant": [
+    "scifact-15663829.md"
+   ]
+  },
+  {
+   "id": "scifact-521",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011664,
+   "latency_ms": 18.98,
+   "usage": {
+    "embedding_tokens": 41,
+    "input_tokens": 1239,
+    "output_tokens": 102
+   },
+   "retrieved": [
+    "scifact-34873974.md"
+   ],
+   "relevant": [
+    "scifact-34873974.md"
+   ]
+  },
+  {
+   "id": "scifact-525",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.816e-05,
+   "latency_ms": 15.09,
+   "usage": {
+    "embedding_tokens": 29,
+    "input_tokens": 1119,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "scifact-13639330.md",
+    "scifact-23195302.md",
+    "scifact-6455142.md",
+    "scifact-8548635.md",
+    "scifact-13790144.md",
+    "scifact-2754534.md"
+   ],
+   "relevant": [
+    "scifact-13639330.md"
+   ]
+  },
+  {
+   "id": "scifact-527",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010442,
+   "latency_ms": 27.47,
+   "usage": {
+    "embedding_tokens": 39,
+    "input_tokens": 1160,
+    "output_tokens": 71
+   },
+   "retrieved": [
+    "scifact-1617327.md",
+    "scifact-7506409.md",
+    "scifact-3863543.md",
+    "scifact-18489989.md",
+    "scifact-27822315.md"
+   ],
+   "relevant": [
+    "scifact-3863543.md"
+   ]
+  },
+  {
+   "id": "scifact-528",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010763999999999999,
+   "latency_ms": 25.57,
+   "usage": {
+    "embedding_tokens": 62,
+    "input_tokens": 1166,
+    "output_tokens": 81
+   },
+   "retrieved": [
+    "scifact-5476778.md",
+    "scifact-23326722.md",
+    "scifact-13322804.md",
+    "scifact-10450300.md",
+    "scifact-1471041.md",
+    "scifact-18938992.md"
+   ],
+   "relevant": [
+    "scifact-5476778.md"
+   ]
+  },
+  {
+   "id": "scifact-532",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010154000000000001,
+   "latency_ms": 17.22,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1090,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-12991445.md",
+    "scifact-21164071.md"
+   ],
+   "relevant": [
+    "scifact-12991445.md"
+   ]
+  },
+  {
+   "id": "scifact-533",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.584e-05,
+   "latency_ms": 12.45,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1047,
+    "output_tokens": 65
+   },
+   "retrieved": [
+    "scifact-12991445.md",
+    "scifact-21164071.md",
+    "scifact-1387104.md"
+   ],
+   "relevant": [
+    "scifact-12991445.md"
+   ]
+  },
+  {
+   "id": "scifact-535",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.604000000000001e-05,
+   "latency_ms": 14.85,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 935,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "scifact-5567005.md",
+    "scifact-39368721.md",
+    "scifact-13448422.md",
+    "scifact-27428509.md"
+   ],
+   "relevant": [
+    "scifact-39368721.md"
+   ]
+  },
+  {
+   "id": "scifact-536",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011062,
+   "latency_ms": 11.94,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1095,
+    "output_tokens": 115
+   },
+   "retrieved": [
+    "scifact-16056514.md",
+    "scifact-25440070.md",
+    "scifact-2158500.md",
+    "scifact-2436602.md"
+   ],
+   "relevant": [
+    "scifact-16056514.md"
+   ]
+  },
+  {
+   "id": "scifact-539",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.445999999999999e-05,
+   "latency_ms": 7.27,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1047,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "scifact-13282296.md"
+   ],
+   "relevant": [
+    "scifact-13282296.md"
+   ]
+  },
+  {
+   "id": "scifact-540",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 0.2,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010386,
+   "latency_ms": 8.0,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1097,
+    "output_tokens": 86
+   },
+   "retrieved": [
+    "scifact-14782049.md",
+    "scifact-6565037.md",
+    "scifact-45154987.md",
+    "scifact-2225918.md",
+    "scifact-11886686.md",
+    "scifact-23869951.md"
+   ],
+   "relevant": [
+    "scifact-11886686.md",
+    "scifact-25007443.md"
+   ]
+  },
+  {
+   "id": "scifact-544",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.660000000000002e-05,
+   "latency_ms": 7.1,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 894,
+    "output_tokens": 65
+   },
+   "retrieved": [
+    "scifact-37727521.md",
+    "scifact-10627801.md",
+    "scifact-5137019.md",
+    "scifact-26731863.md",
+    "scifact-1970884.md",
+    "scifact-2947124.md",
+    "scifact-11784947.md"
+   ],
+   "relevant": [
+    "scifact-24221369.md"
+   ]
+  },
+  {
+   "id": "scifact-549",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010172,
+   "latency_ms": 20.2,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1043,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-2274272.md",
+    "scifact-9433958.md",
+    "scifact-3107733.md",
+    "scifact-26731863.md",
+    "scifact-35760786.md",
+    "scifact-7820043.md"
+   ],
+   "relevant": [
+    "scifact-9433958.md"
+   ]
+  },
+  {
+   "id": "scifact-551",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.714000000000001e-05,
+   "latency_ms": 14.42,
+   "usage": {
+    "embedding_tokens": 42,
+    "input_tokens": 923,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-8903143.md",
+    "scifact-2825380.md",
+    "scifact-36271512.md",
+    "scifact-994800.md"
+   ],
+   "relevant": [
+    "scifact-33499189.md"
+   ]
+  },
+  {
+   "id": "scifact-552",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010126000000000002,
+   "latency_ms": 11.85,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1093,
+    "output_tokens": 75
+   },
+   "retrieved": [
+    "scifact-1471041.md",
+    "scifact-13578199.md",
+    "scifact-27772649.md"
+   ],
+   "relevant": [
+    "scifact-1471041.md"
+   ]
+  },
+  {
+   "id": "scifact-554",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.522e-05,
+   "latency_ms": 15.17,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1049,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-52925737.md",
+    "scifact-9878167.md",
+    "scifact-3330111.md",
+    "scifact-29399239.md",
+    "scifact-9225850.md"
+   ],
+   "relevant": [
+    "scifact-1049501.md"
+   ]
+  },
+  {
+   "id": "scifact-560",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010606000000000002,
+   "latency_ms": 15.62,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1102,
+    "output_tokens": 94
+   },
+   "retrieved": [
+    "scifact-11233339.md",
+    "scifact-1855679.md",
+    "scifact-45096063.md",
+    "scifact-39084565.md",
+    "scifact-51952430.md"
+   ],
+   "relevant": [
+    "scifact-40096222.md"
+   ]
+  },
+  {
+   "id": "scifact-569",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.726e-05,
+   "latency_ms": 16.55,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 855,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-37311371.md",
+    "scifact-3155731.md",
+    "scifact-23460562.md",
+    "scifact-5508750.md",
+    "scifact-36271512.md",
+    "scifact-21320417.md"
+   ],
+   "relevant": [
+    "scifact-23460562.md"
+   ]
+  },
+  {
+   "id": "scifact-575",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.196000000000001e-05,
+   "latency_ms": 14.31,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 926,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-4421746.md",
+    "scifact-9548440.md",
+    "scifact-9704467.md",
+    "scifact-10300888.md"
+   ],
+   "relevant": [
+    "scifact-10300888.md"
+   ]
+  },
+  {
+   "id": "scifact-577",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.669999999999999e-05,
+   "latency_ms": 11.75,
+   "usage": {
+    "embedding_tokens": 35,
+    "input_tokens": 938,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "scifact-21392703.md",
+    "scifact-8133050.md",
+    "scifact-20419913.md",
+    "scifact-1852826.md"
+   ],
+   "relevant": [
+    "scifact-5289038.md"
+   ]
+  },
+  {
+   "id": "scifact-578",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.264000000000001e-05,
+   "latency_ms": 11.43,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1044,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "scifact-8764879.md",
+    "scifact-33796570.md",
+    "scifact-22358449.md"
+   ],
+   "relevant": [
+    "scifact-8764879.md"
+   ]
+  },
+  {
+   "id": "scifact-587",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010868,
+   "latency_ms": 18.37,
+   "usage": {
+    "embedding_tokens": 39,
+    "input_tokens": 1091,
+    "output_tokens": 106
+   },
+   "retrieved": [
+    "scifact-40558887.md",
+    "scifact-14191255.md",
+    "scifact-23208167.md",
+    "scifact-8290760.md",
+    "scifact-7142113.md",
+    "scifact-5085118.md"
+   ],
+   "relevant": [
+    "scifact-16999023.md"
+   ]
+  },
+  {
+   "id": "scifact-589",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010182,
+   "latency_ms": 22.8,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1013,
+    "output_tokens": 98
+   },
+   "retrieved": [
+    "scifact-10984005.md"
+   ],
+   "relevant": [
+    "scifact-10984005.md"
+   ]
+  },
+  {
+   "id": "scifact-593",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.976000000000001e-05,
+   "latency_ms": 16.4,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 995,
+    "output_tokens": 95
+   },
+   "retrieved": [
+    "scifact-19675911.md",
+    "scifact-20945963.md",
+    "scifact-13481731.md"
+   ],
+   "relevant": [
+    "scifact-19675911.md"
+   ]
+  },
+  {
+   "id": "scifact-597",
+   "scores": {
+    "recall_at_k": 0.6667,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.882e-05,
+   "latency_ms": 17.66,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1045,
+    "output_tokens": 79
+   },
+   "retrieved": [
+    "scifact-23136735.md",
+    "scifact-12779444.md",
+    "scifact-76415938.md",
+    "scifact-5433667.md",
+    "scifact-25742130.md",
+    "scifact-46695481.md"
+   ],
+   "relevant": [
+    "scifact-12779444.md",
+    "scifact-36355784.md",
+    "scifact-25742130.md"
+   ]
+  },
+  {
+   "id": "scifact-598",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.2,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001124,
+   "latency_ms": 22.76,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1190,
+    "output_tokens": 98
+   },
+   "retrieved": [
+    "scifact-27446873.md",
+    "scifact-6561200.md",
+    "scifact-27873158.md",
+    "scifact-7650066.md",
+    "scifact-25742130.md"
+   ],
+   "relevant": [
+    "scifact-25742130.md"
+   ]
+  },
+  {
+   "id": "scifact-613",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010138000000000001,
+   "latency_ms": 19.12,
+   "usage": {
+    "embedding_tokens": 25,
+    "input_tokens": 1142,
+    "output_tokens": 64
+   },
+   "retrieved": [
+    "scifact-9638032.md",
+    "scifact-7549811.md",
+    "scifact-4658268.md",
+    "scifact-11200685.md"
+   ],
+   "relevant": [
+    "scifact-9638032.md"
+   ]
+  },
+  {
+   "id": "scifact-619",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.816e-05,
+   "latency_ms": 7.59,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 980,
+    "output_tokens": 50
+   },
+   "retrieved": [
+    "scifact-37578311.md",
+    "scifact-21258863.md",
+    "scifact-12358173.md",
+    "scifact-20127522.md",
+    "scifact-10812605.md"
+   ],
+   "relevant": [
+    "scifact-20888849.md",
+    "scifact-2565138.md"
+   ]
+  },
+  {
+   "id": "scifact-623",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.23e-05,
+   "latency_ms": 14.86,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 923,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "scifact-22843838.md",
+    "scifact-23267371.md",
+    "scifact-25599283.md",
+    "scifact-36960449.md"
+   ],
+   "relevant": [
+    "scifact-17000834.md"
+   ]
+  },
+  {
+   "id": "scifact-628",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.805999999999999e-05,
+   "latency_ms": 15.69,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1031,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-29134911.md",
+    "scifact-18938992.md",
+    "scifact-601033.md",
+    "scifact-5476778.md",
+    "scifact-5398179.md"
+   ],
+   "relevant": [
+    "scifact-24512064.md"
+   ]
+  },
+  {
+   "id": "scifact-636",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011093999999999999,
+   "latency_ms": 9.02,
+   "usage": {
+    "embedding_tokens": 38,
+    "input_tokens": 1061,
+    "output_tokens": 123
+   },
+   "retrieved": [
+    "scifact-24294572.md",
+    "scifact-42708716.md",
+    "scifact-22025252.md"
+   ],
+   "relevant": [
+    "scifact-24294572.md"
+   ]
+  },
+  {
+   "id": "scifact-637",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.564e-05,
+   "latency_ms": 24.35,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 887,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-31019903.md",
+    "scifact-154243324.md",
+    "scifact-25649714.md",
+    "scifact-33135135.md",
+    "scifact-6129301.md"
+   ],
+   "relevant": [
+    "scifact-25649714.md"
+   ]
+  },
+  {
+   "id": "scifact-641",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.932000000000002e-05,
+   "latency_ms": 23.55,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1096,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-5912283.md"
+   ],
+   "relevant": [
+    "scifact-5912283.md",
+    "scifact-31554917.md"
+   ]
+  },
+  {
+   "id": "scifact-644",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.633999999999999e-05,
+   "latency_ms": 34.52,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 909,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-8839502.md",
+    "scifact-195352.md",
+    "scifact-27449472.md",
+    "scifact-28207326.md"
+   ],
+   "relevant": [
+    "scifact-13619127.md"
+   ]
+  },
+  {
+   "id": "scifact-649",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010093999999999999,
+   "latency_ms": 16.57,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1025,
+    "output_tokens": 92
+   },
+   "retrieved": [
+    "scifact-12789595.md",
+    "scifact-13906581.md"
+   ],
+   "relevant": [
+    "scifact-12789595.md"
+   ]
+  },
+  {
+   "id": "scifact-659",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.576000000000002e-05,
+   "latency_ms": 23.34,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1056,
+    "output_tokens": 21
+   },
+   "retrieved": [
+    "scifact-34481589.md",
+    "scifact-52887689.md",
+    "scifact-2947124.md",
+    "scifact-38043606.md",
+    "scifact-13070316.md",
+    "scifact-2274272.md",
+    "scifact-21258863.md",
+    "scifact-14082855.md"
+   ],
+   "relevant": [
+    "scifact-1215116.md"
+   ]
+  },
+  {
+   "id": "scifact-660",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.089999999999999e-05,
+   "latency_ms": 16.42,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 884,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "scifact-3308636.md",
+    "scifact-12489688.md",
+    "scifact-24211561.md",
+    "scifact-34935825.md"
+   ],
+   "relevant": [
+    "scifact-1215116.md"
+   ]
+  },
+  {
+   "id": "scifact-674",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.643999999999999e-05,
+   "latency_ms": 14.83,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1059,
+    "output_tokens": 65
+   },
+   "retrieved": [
+    "scifact-7662206.md",
+    "scifact-9814332.md",
+    "scifact-2095573.md",
+    "scifact-15360986.md"
+   ],
+   "relevant": [
+    "scifact-2095573.md"
+   ]
+  },
+  {
+   "id": "scifact-684",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.389999999999998e-05,
+   "latency_ms": 20.22,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1031,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-12881593.md",
+    "scifact-4942718.md"
+   ],
+   "relevant": [
+    "scifact-4942718.md"
+   ]
+  },
+  {
+   "id": "scifact-690",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.827999999999999e-05,
+   "latency_ms": 14.73,
+   "usage": {
+    "embedding_tokens": 41,
+    "input_tokens": 1029,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-2344892.md",
+    "scifact-834336.md",
+    "scifact-15692098.md",
+    "scifact-32263707.md"
+   ],
+   "relevant": [
+    "scifact-18750453.md"
+   ]
+  },
+  {
+   "id": "scifact-691",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.274000000000001e-05,
+   "latency_ms": 15.61,
+   "usage": {
+    "embedding_tokens": 25,
+    "input_tokens": 910,
+    "output_tokens": 86
+   },
+   "retrieved": [
+    "scifact-33076846.md",
+    "scifact-29073751.md",
+    "scifact-24881307.md",
+    "scifact-18041692.md",
+    "scifact-4373445.md"
+   ],
+   "relevant": [
+    "scifact-10991183.md"
+   ]
+  },
+  {
+   "id": "scifact-692",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001003,
+   "latency_ms": 12.17,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1131,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-24088502.md",
+    "scifact-11156883.md"
+   ],
+   "relevant": [
+    "scifact-24088502.md"
+   ]
+  },
+  {
+   "id": "scifact-693",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010024,
+   "latency_ms": 11.21,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1130,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-24088502.md",
+    "scifact-11156883.md"
+   ],
+   "relevant": [
+    "scifact-24088502.md"
+   ]
+  },
+  {
+   "id": "scifact-700",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.530000000000001e-05,
+   "latency_ms": 10.25,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1111,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-16557565.md",
+    "scifact-4350400.md",
+    "scifact-14926162.md"
+   ],
+   "relevant": [
+    "scifact-4350400.md"
+   ]
+  },
+  {
+   "id": "scifact-702",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.538000000000003e-05,
+   "latency_ms": 12.02,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1112,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-16557565.md",
+    "scifact-4350400.md",
+    "scifact-38675228.md"
+   ],
+   "relevant": [
+    "scifact-4350400.md"
+   ]
+  },
+  {
+   "id": "scifact-715",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.942000000000002e-05,
+   "latency_ms": 39.46,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1046,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-13290521.md",
+    "scifact-19047331.md",
+    "scifact-14581009.md",
+    "scifact-5409325.md"
+   ],
+   "relevant": [
+    "scifact-18421962.md"
+   ]
+  },
+  {
+   "id": "scifact-716",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.992e-05,
+   "latency_ms": 8.89,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1006,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "scifact-13290521.md",
+    "scifact-14581009.md",
+    "scifact-86602746.md",
+    "scifact-2619579.md"
+   ],
+   "relevant": [
+    "scifact-18421962.md"
+   ]
+  },
+  {
+   "id": "scifact-718",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.616e-05,
+   "latency_ms": 17.09,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 982,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-17587795.md",
+    "scifact-18895793.md",
+    "scifact-25254425.md"
+   ],
+   "relevant": [
+    "scifact-17587795.md"
+   ]
+  },
+  {
+   "id": "scifact-721",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.906000000000002e-05,
+   "latency_ms": 39.98,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1111,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-1834762.md",
+    "scifact-14853989.md",
+    "scifact-9784254.md",
+    "scifact-5476778.md",
+    "scifact-12670680.md",
+    "scifact-5448119.md"
+   ],
+   "relevant": [
+    "scifact-1834762.md"
+   ]
+  },
+  {
+   "id": "scifact-723",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010096000000000001,
+   "latency_ms": 47.6,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1056,
+    "output_tokens": 84
+   },
+   "retrieved": [
+    "scifact-5531479.md",
+    "scifact-20608982.md",
+    "scifact-1871230.md"
+   ],
+   "relevant": [
+    "scifact-5531479.md"
+   ]
+  },
+  {
+   "id": "scifact-727",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010474,
+   "latency_ms": 21.41,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1135,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-22406695.md",
+    "scifact-36444198.md",
+    "scifact-7521113.md",
+    "scifact-17934603.md",
+    "scifact-22621251.md"
+   ],
+   "relevant": [
+    "scifact-7521113.md"
+   ]
+  },
+  {
+   "id": "scifact-728",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010448,
+   "latency_ms": 24.3,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1131,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-22406695.md",
+    "scifact-36444198.md",
+    "scifact-7521113.md",
+    "scifact-22621251.md",
+    "scifact-17934603.md"
+   ],
+   "relevant": [
+    "scifact-7521113.md",
+    "scifact-36444198.md"
+   ]
+  },
+  {
+   "id": "scifact-729",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.172e-05,
+   "latency_ms": 13.01,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1030,
+    "output_tokens": 52
+   },
+   "retrieved": [
+    "scifact-26851674.md",
+    "scifact-18038250.md",
+    "scifact-8133180.md",
+    "scifact-3173489.md",
+    "scifact-1336292.md"
+   ],
+   "relevant": [
+    "scifact-26851674.md"
+   ]
+  },
+  {
+   "id": "scifact-742",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010454,
+   "latency_ms": 18.93,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1142,
+    "output_tokens": 78
+   },
+   "retrieved": [
+    "scifact-32159283.md",
+    "scifact-3984231.md",
+    "scifact-6853699.md",
+    "scifact-17897801.md",
+    "scifact-10576136.md"
+   ],
+   "relevant": [
+    "scifact-32159283.md"
+   ]
+  },
+  {
+   "id": "scifact-743",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.764e-05,
+   "latency_ms": 8.41,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1192,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-32159283.md",
+    "scifact-3984231.md",
+    "scifact-6270720.md",
+    "scifact-27460509.md",
+    "scifact-17897801.md",
+    "scifact-1905095.md"
+   ],
+   "relevant": [
+    "scifact-32159283.md"
+   ]
+  },
+  {
+   "id": "scifact-744",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.923999999999998e-05,
+   "latency_ms": 18.08,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1020,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "scifact-4138659.md",
+    "scifact-8460275.md",
+    "scifact-6454371.md"
+   ],
+   "relevant": [
+    "scifact-8460275.md"
+   ]
+  },
+  {
+   "id": "scifact-756",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010300000000000001,
+   "latency_ms": 8.84,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1118,
+    "output_tokens": 77
+   },
+   "retrieved": [
+    "scifact-27134527.md",
+    "scifact-2831620.md",
+    "scifact-17919731.md",
+    "scifact-8646760.md",
+    "scifact-6669242.md"
+   ],
+   "relevant": [
+    "scifact-2831620.md"
+   ]
+  },
+  {
+   "id": "scifact-759",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.542e-05,
+   "latency_ms": 15.47,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1053,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-1805641.md",
+    "scifact-12409683.md",
+    "scifact-10617916.md"
+   ],
+   "relevant": [
+    "scifact-1805641.md"
+   ]
+  },
+  {
+   "id": "scifact-768",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.816e-05,
+   "latency_ms": 10.54,
+   "usage": {
+    "embedding_tokens": 35,
+    "input_tokens": 1065,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "scifact-1373287.md",
+    "scifact-12217662.md",
+    "scifact-19497526.md"
+   ],
+   "relevant": [
+    "scifact-6421792.md"
+   ]
+  },
+  {
+   "id": "scifact-770",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010438,
+   "latency_ms": 10.57,
+   "usage": {
+    "embedding_tokens": 40,
+    "input_tokens": 1151,
+    "output_tokens": 73
+   },
+   "retrieved": [
+    "scifact-15476777.md"
+   ],
+   "relevant": [
+    "scifact-15476777.md"
+   ]
+  },
+  {
+   "id": "scifact-775",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.439999999999999e-05,
+   "latency_ms": 16.34,
+   "usage": {
+    "embedding_tokens": 33,
+    "input_tokens": 1051,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-11569583.md",
+    "scifact-27635177.md",
+    "scifact-31293581.md",
+    "scifact-12552297.md",
+    "scifact-43014661.md"
+   ],
+   "relevant": [
+    "scifact-32275758.md"
+   ]
+  },
+  {
+   "id": "scifact-781",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010324,
+   "latency_ms": 13.97,
+   "usage": {
+    "embedding_tokens": 25,
+    "input_tokens": 1109,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-24338780.md",
+    "scifact-8246922.md"
+   ],
+   "relevant": [
+    "scifact-24338780.md"
+   ]
+  },
+  {
+   "id": "scifact-783",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010104,
+   "latency_ms": 16.99,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1109,
+    "output_tokens": 71
+   },
+   "retrieved": [
+    "scifact-8246922.md",
+    "scifact-24338780.md",
+    "scifact-39084565.md"
+   ],
+   "relevant": [
+    "scifact-40632104.md"
+   ]
+  },
+  {
+   "id": "scifact-784",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.862e-05,
+   "latency_ms": 18.29,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1141,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "scifact-16627684.md",
+    "scifact-2356950.md",
+    "scifact-42662816.md",
+    "scifact-2619579.md"
+   ],
+   "relevant": [
+    "scifact-2356950.md"
+   ]
+  },
+  {
+   "id": "scifact-785",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.23e-05,
+   "latency_ms": 16.4,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1029,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "scifact-54440.md",
+    "scifact-24234341.md"
+   ],
+   "relevant": [
+    "scifact-12471115.md"
+   ]
+  },
+  {
+   "id": "scifact-793",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.806e-05,
+   "latency_ms": 7.94,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 917,
+    "output_tokens": 24
+   },
+   "retrieved": [
+    "scifact-23403754.md",
+    "scifact-8551160.md",
+    "scifact-39381118.md",
+    "scifact-28249680.md",
+    "scifact-935034.md"
+   ],
+   "relevant": [
+    "scifact-8551160.md"
+   ]
+  },
+  {
+   "id": "scifact-800",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.530000000000001e-05,
+   "latency_ms": 13.61,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 877,
+    "output_tokens": 105
+   },
+   "retrieved": [
+    "scifact-22264117.md",
+    "scifact-6040392.md",
+    "scifact-4434951.md",
+    "scifact-9291668.md"
+   ],
+   "relevant": [
+    "scifact-22543403.md"
+   ]
+  },
+  {
+   "id": "scifact-805",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.618000000000002e-05,
+   "latency_ms": 31.88,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1078,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "scifact-22180793.md",
+    "scifact-17188921.md",
+    "scifact-3727986.md"
+   ],
+   "relevant": [
+    "scifact-22180793.md"
+   ]
+  },
+  {
+   "id": "scifact-808",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010358000000000001,
+   "latency_ms": 8.3,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1075,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-36606083.md",
+    "scifact-20821402.md",
+    "scifact-41852733.md"
+   ],
+   "relevant": [
+    "scifact-36606083.md"
+   ]
+  },
+  {
+   "id": "scifact-811",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.736e-05,
+   "latency_ms": 13.9,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1072,
+    "output_tokens": 65
+   },
+   "retrieved": [
+    "scifact-19799455.md",
+    "scifact-23868856.md"
+   ],
+   "relevant": [
+    "scifact-19799455.md"
+   ]
+  },
+  {
+   "id": "scifact-814",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.195999999999998e-05,
+   "latency_ms": 16.75,
+   "usage": {
+    "embedding_tokens": 37,
+    "input_tokens": 1045,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "scifact-33387953.md",
+    "scifact-25328476.md",
+    "scifact-40710501.md",
+    "scifact-9641846.md"
+   ],
+   "relevant": [
+    "scifact-33387953.md"
+   ]
+  },
+  {
+   "id": "scifact-820",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.083999999999999e-05,
+   "latency_ms": 17.46,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 939,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "scifact-11011905.md",
+    "scifact-4465762.md",
+    "scifact-16167746.md",
+    "scifact-35448676.md",
+    "scifact-21853444.md",
+    "scifact-17539488.md",
+    "scifact-3893473.md"
+   ],
+   "relevant": [
+    "scifact-8646760.md"
+   ]
+  },
+  {
+   "id": "scifact-821",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.162e-05,
+   "latency_ms": 9.43,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 952,
+    "output_tokens": 72
+   },
+   "retrieved": [
+    "scifact-11011905.md",
+    "scifact-18111172.md",
+    "scifact-4465762.md",
+    "scifact-21853444.md",
+    "scifact-16167746.md",
+    "scifact-35448676.md",
+    "scifact-3893473.md"
+   ],
+   "relevant": [
+    "scifact-8646760.md"
+   ]
+  },
+  {
+   "id": "scifact-823",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010302,
+   "latency_ms": 18.87,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1040,
+    "output_tokens": 97
+   },
+   "retrieved": [
+    "scifact-15319019.md"
+   ],
+   "relevant": [
+    "scifact-15319019.md"
+   ]
+  },
+  {
+   "id": "scifact-830",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.620000000000001e-05,
+   "latency_ms": 13.98,
+   "usage": {
+    "embedding_tokens": 39,
+    "input_tokens": 1111,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "scifact-12737132.md",
+    "scifact-11535539.md",
+    "scifact-735130.md",
+    "scifact-8417211.md",
+    "scifact-14328288.md"
+   ],
+   "relevant": [
+    "scifact-1897324.md"
+   ]
+  },
+  {
+   "id": "scifact-831",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.179999999999998e-05,
+   "latency_ms": 28.73,
+   "usage": {
+    "embedding_tokens": 29,
+    "input_tokens": 1041,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "scifact-12737132.md",
+    "scifact-11535539.md",
+    "scifact-735130.md",
+    "scifact-9217800.md",
+    "scifact-28086354.md",
+    "scifact-14328288.md"
+   ],
+   "relevant": [
+    "scifact-1897324.md"
+   ]
+  },
+  {
+   "id": "scifact-832",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010526,
+   "latency_ms": 39.82,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1102,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-30303335.md",
+    "scifact-19205437.md",
+    "scifact-6936141.md"
+   ],
+   "relevant": [
+    "scifact-30303335.md"
+   ]
+  },
+  {
+   "id": "scifact-834",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010032000000000002,
+   "latency_ms": 16.32,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1098,
+    "output_tokens": 71
+   },
+   "retrieved": [
+    "scifact-23100962.md",
+    "scifact-8536018.md",
+    "scifact-23122306.md",
+    "scifact-14848619.md"
+   ],
+   "relevant": [
+    "scifact-5483793.md"
+   ]
+  },
+  {
+   "id": "scifact-837",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.109999999999999e-05,
+   "latency_ms": 30.43,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1018,
+    "output_tokens": 53
+   },
+   "retrieved": [
+    "scifact-16346504.md",
+    "scifact-15928989.md",
+    "scifact-26121646.md",
+    "scifact-9239963.md"
+   ],
+   "relevant": [
+    "scifact-15928989.md"
+   ]
+  },
+  {
+   "id": "scifact-839",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010334,
+   "latency_ms": 48.48,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1051,
+    "output_tokens": 95
+   },
+   "retrieved": [
+    "scifact-1469751.md",
+    "scifact-6219790.md",
+    "scifact-25435456.md",
+    "scifact-22482820.md",
+    "scifact-8182950.md"
+   ],
+   "relevant": [
+    "scifact-1469751.md"
+   ]
+  },
+  {
+   "id": "scifact-845",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.1667,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.552000000000001e-05,
+   "latency_ms": 25.01,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 997,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "scifact-29399239.md",
+    "scifact-9878167.md",
+    "scifact-2236768.md",
+    "scifact-20608982.md",
+    "scifact-11328820.md",
+    "scifact-17741440.md"
+   ],
+   "relevant": [
+    "scifact-17741440.md"
+   ]
+  },
+  {
+   "id": "scifact-847",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.284000000000001e-05,
+   "latency_ms": 24.53,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 974,
+    "output_tokens": 29
+   },
+   "retrieved": [
+    "scifact-16787954.md",
+    "scifact-4424888.md",
+    "scifact-341324.md",
+    "scifact-32023005.md"
+   ],
+   "relevant": [
+    "scifact-16787954.md"
+   ]
+  },
+  {
+   "id": "scifact-852",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.990000000000002e-05,
+   "latency_ms": 23.47,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1124,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-474325.md",
+    "scifact-13843341.md",
+    "scifact-8190282.md"
+   ],
+   "relevant": [
+    "scifact-13843341.md"
+   ]
+  },
+  {
+   "id": "scifact-859",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.888e-05,
+   "latency_ms": 16.87,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1018,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "scifact-1982286.md",
+    "scifact-9076196.md",
+    "scifact-22049489.md",
+    "scifact-15946643.md"
+   ],
+   "relevant": [
+    "scifact-1982286.md"
+   ]
+  },
+  {
+   "id": "scifact-870",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010080000000000001,
+   "latency_ms": 27.38,
+   "usage": {
+    "embedding_tokens": 5,
+    "input_tokens": 943,
+    "output_tokens": 113
+   },
+   "retrieved": [
+    "scifact-4345757.md",
+    "scifact-35495268.md",
+    "scifact-41310252.md",
+    "scifact-1456068.md"
+   ],
+   "relevant": [
+    "scifact-195689316.md"
+   ]
+  },
+  {
+   "id": "scifact-873",
+   "scores": {
+    "recall_at_k": 0.2,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010272000000000002,
+   "latency_ms": 22.79,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 934,
+    "output_tokens": 123
+   },
+   "retrieved": [
+    "scifact-41310252.md",
+    "scifact-4345757.md",
+    "scifact-3315558.md"
+   ],
+   "relevant": [
+    "scifact-1180972.md",
+    "scifact-19307912.md",
+    "scifact-27393799.md",
+    "scifact-29025270.md",
+    "scifact-3315558.md"
+   ]
+  },
+  {
+   "id": "scifact-879",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010186,
+   "latency_ms": 15.71,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1000,
+    "output_tokens": 102
+   },
+   "retrieved": [
+    "scifact-8426046.md",
+    "scifact-26112624.md",
+    "scifact-8126244.md",
+    "scifact-6670101.md",
+    "scifact-3052642.md"
+   ],
+   "relevant": [
+    "scifact-8426046.md"
+   ]
+  },
+  {
+   "id": "scifact-880",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010112000000000001,
+   "latency_ms": 10.89,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 988,
+    "output_tokens": 102
+   },
+   "retrieved": [
+    "scifact-26112624.md",
+    "scifact-8426046.md",
+    "scifact-6670101.md",
+    "scifact-20725212.md",
+    "scifact-18467982.md"
+   ],
+   "relevant": [
+    "scifact-8426046.md"
+   ]
+  },
+  {
+   "id": "scifact-882",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010454,
+   "latency_ms": 18.64,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1147,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "scifact-14803797.md",
+    "scifact-6327940.md",
+    "scifact-12709184.md",
+    "scifact-44624045.md"
+   ],
+   "relevant": [
+    "scifact-14803797.md"
+   ]
+  },
+  {
+   "id": "scifact-887",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.512e-05,
+   "latency_ms": 23.5,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1093,
+    "output_tokens": 51
+   },
+   "retrieved": [
+    "scifact-16712164.md",
+    "scifact-2140513.md",
+    "scifact-26596106.md",
+    "scifact-10482574.md",
+    "scifact-24530633.md",
+    "scifact-6599693.md"
+   ],
+   "relevant": [
+    "scifact-18855191.md"
+   ]
+  },
+  {
+   "id": "scifact-903",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010702000000000002,
+   "latency_ms": 19.5,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1147,
+    "output_tokens": 87
+   },
+   "retrieved": [
+    "scifact-10648422.md",
+    "scifact-9334631.md",
+    "scifact-5752492.md"
+   ],
+   "relevant": [
+    "scifact-10648422.md"
+   ]
+  },
+  {
+   "id": "scifact-904",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010409999999999998,
+   "latency_ms": 28.18,
+   "usage": {
+    "embedding_tokens": 41,
+    "input_tokens": 1182,
+    "output_tokens": 64
+   },
+   "retrieved": [
+    "scifact-7370282.md",
+    "scifact-5700349.md",
+    "scifact-43224840.md"
+   ],
+   "relevant": [
+    "scifact-7370282.md"
+   ]
+  },
+  {
+   "id": "scifact-907",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.548e-05,
+   "latency_ms": 15.59,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1057,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-6923961.md",
+    "scifact-57783564.md",
+    "scifact-25238950.md",
+    "scifact-21181273.md",
+    "scifact-4422868.md"
+   ],
+   "relevant": [
+    "scifact-6923961.md"
+   ]
+  },
+  {
+   "id": "scifact-911",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010924,
+   "latency_ms": 14.27,
+   "usage": {
+    "embedding_tokens": 25,
+    "input_tokens": 1201,
+    "output_tokens": 82
+   },
+   "retrieved": [
+    "scifact-11254556.md",
+    "scifact-19843244.md"
+   ],
+   "relevant": [
+    "scifact-11254556.md"
+   ]
+  },
+  {
+   "id": "scifact-913",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.68e-05,
+   "latency_ms": 27.39,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1009,
+    "output_tokens": 79
+   },
+   "retrieved": [
+    "scifact-9956893.md",
+    "scifact-22116439.md",
+    "scifact-712078.md",
+    "scifact-23938319.md",
+    "scifact-24150328.md"
+   ],
+   "relevant": [
+    "scifact-3203590.md"
+   ]
+  },
+  {
+   "id": "scifact-914",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010016000000000002,
+   "latency_ms": 23.45,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 985,
+    "output_tokens": 99
+   },
+   "retrieved": [
+    "scifact-23938319.md",
+    "scifact-3203590.md",
+    "scifact-8005007.md",
+    "scifact-9956893.md",
+    "scifact-22116439.md"
+   ],
+   "relevant": [
+    "scifact-3203590.md"
+   ]
+  },
+  {
+   "id": "scifact-921",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.737999999999999e-05,
+   "latency_ms": 16.29,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 1092,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-1642727.md"
+   ],
+   "relevant": [
+    "scifact-1642727.md"
+   ]
+  },
+  {
+   "id": "scifact-922",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010102,
+   "latency_ms": 11.43,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1100,
+    "output_tokens": 74
+   },
+   "retrieved": [
+    "scifact-17077004.md",
+    "scifact-46353045.md",
+    "scifact-14319754.md"
+   ],
+   "relevant": [
+    "scifact-17077004.md"
+   ]
+  },
+  {
+   "id": "scifact-936",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.104e-05,
+   "latency_ms": 31.73,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 928,
+    "output_tokens": 75
+   },
+   "retrieved": [
+    "scifact-5483793.md",
+    "scifact-24069089.md",
+    "scifact-2417551.md",
+    "scifact-36271512.md",
+    "scifact-20381484.md",
+    "scifact-994800.md"
+   ],
+   "relevant": [
+    "scifact-5483793.md"
+   ]
+  },
+  {
+   "id": "scifact-956",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011090000000000001,
+   "latency_ms": 19.35,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1101,
+    "output_tokens": 114
+   },
+   "retrieved": [
+    "scifact-12956194.md",
+    "scifact-3610282.md",
+    "scifact-3127341.md",
+    "scifact-31107919.md",
+    "scifact-21754541.md"
+   ],
+   "relevant": [
+    "scifact-12956194.md"
+   ]
+  },
+  {
+   "id": "scifact-957",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.034e-05,
+   "latency_ms": 11.2,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 950,
+    "output_tokens": 67
+   },
+   "retrieved": [
+    "scifact-13492264.md",
+    "scifact-14965508.md",
+    "scifact-21369472.md"
+   ],
+   "relevant": [
+    "scifact-123859.md"
+   ]
+  },
+  {
+   "id": "scifact-960",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.624000000000001e-05,
+   "latency_ms": 18.07,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1070,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-8780599.md",
+    "scifact-25974070.md"
+   ],
+   "relevant": [
+    "scifact-8780599.md"
+   ]
+  },
+  {
+   "id": "scifact-967",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.188e-05,
+   "latency_ms": 19.23,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1072,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "scifact-8997410.md",
+    "scifact-2119889.md",
+    "scifact-6157837.md",
+    "scifact-22767022.md"
+   ],
+   "relevant": [
+    "scifact-2119889.md",
+    "scifact-8997410.md"
+   ]
+  },
+  {
+   "id": "scifact-971",
+   "scores": {
+    "recall_at_k": 0.25,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010866,
+   "latency_ms": 29.07,
+   "usage": {
+    "embedding_tokens": 29,
+    "input_tokens": 1126,
+    "output_tokens": 98
+   },
+   "retrieved": [
+    "scifact-6561200.md",
+    "scifact-27446873.md",
+    "scifact-27873158.md"
+   ],
+   "relevant": [
+    "scifact-46695481.md",
+    "scifact-27873158.md",
+    "scifact-28617573.md",
+    "scifact-9764256.md"
+   ]
+  },
+  {
+   "id": "scifact-975",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.978e-05,
+   "latency_ms": 17.27,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1011,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "scifact-2844490.md",
+    "scifact-10359591.md",
+    "scifact-44724517.md",
+    "scifact-44935041.md"
+   ],
+   "relevant": [
+    "scifact-5304891.md"
+   ]
+  },
+  {
+   "id": "scifact-982",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.675999999999999e-05,
+   "latency_ms": 22.9,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 975,
+    "output_tokens": 45
+   },
+   "retrieved": [
+    "scifact-2988714.md",
+    "scifact-6422576.md",
+    "scifact-29557235.md",
+    "scifact-7451607.md"
+   ],
+   "relevant": [
+    "scifact-2988714.md"
+   ]
+  },
+  {
+   "id": "scifact-985",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.598000000000001e-05,
+   "latency_ms": 27.98,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 945,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-6828370.md",
+    "scifact-13964633.md",
+    "scifact-16364639.md",
+    "scifact-24294572.md",
+    "scifact-15113221.md",
+    "scifact-32324430.md"
+   ],
+   "relevant": [
+    "scifact-6828370.md"
+   ]
+  },
+  {
+   "id": "scifact-993",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010122000000000001,
+   "latency_ms": 26.22,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1172,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "scifact-26118532.md",
+    "scifact-16472469.md",
+    "scifact-26607366.md"
+   ],
+   "relevant": [
+    "scifact-16472469.md"
+   ]
+  },
+  {
+   "id": "scifact-1012",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.182e-05,
+   "latency_ms": 13.81,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 954,
+    "output_tokens": 30
+   },
+   "retrieved": [
+    "scifact-9745001.md",
+    "scifact-6751418.md"
+   ],
+   "relevant": [
+    "scifact-9745001.md"
+   ]
+  },
+  {
+   "id": "scifact-1014",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.083999999999999e-05,
+   "latency_ms": 11.13,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1041,
+    "output_tokens": 46
+   },
+   "retrieved": [
+    "scifact-6277638.md",
+    "scifact-86160128.md",
+    "scifact-20829129.md",
+    "scifact-4680262.md"
+   ],
+   "relevant": [
+    "scifact-6277638.md"
+   ]
+  },
+  {
+   "id": "scifact-1019",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010556000000000001,
+   "latency_ms": 18.85,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1155,
+    "output_tokens": 79
+   },
+   "retrieved": [
+    "scifact-196664003.md",
+    "scifact-11603066.md",
+    "scifact-1225513.md",
+    "scifact-12370190.md",
+    "scifact-21578627.md"
+   ],
+   "relevant": [
+    "scifact-11603066.md"
+   ]
+  },
+  {
+   "id": "scifact-1020",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010508000000000002,
+   "latency_ms": 21.48,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1066,
+    "output_tokens": 98
+   },
+   "retrieved": [
+    "scifact-10559501.md",
+    "scifact-9433958.md"
+   ],
+   "relevant": [
+    "scifact-9433958.md"
+   ]
+  },
+  {
+   "id": "scifact-1021",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010502,
+   "latency_ms": 9.48,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1065,
+    "output_tokens": 98
+   },
+   "retrieved": [
+    "scifact-10559501.md",
+    "scifact-9433958.md"
+   ],
+   "relevant": [
+    "scifact-9433958.md"
+   ]
+  },
+  {
+   "id": "scifact-1024",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.458e-05,
+   "latency_ms": 26.75,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1131,
+    "output_tokens": 39
+   },
+   "retrieved": [
+    "scifact-8494570.md",
+    "scifact-4926049.md",
+    "scifact-14530534.md"
+   ],
+   "relevant": [
+    "scifact-5373138.md"
+   ]
+  },
+  {
+   "id": "scifact-1029",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010455999999999999,
+   "latency_ms": 22.68,
+   "usage": {
+    "embedding_tokens": 31,
+    "input_tokens": 1009,
+    "output_tokens": 110
+   },
+   "retrieved": [
+    "scifact-11899391.md",
+    "scifact-13940200.md",
+    "scifact-2388819.md",
+    "scifact-13923140.md"
+   ],
+   "relevant": [
+    "scifact-13923140.md",
+    "scifact-13940200.md",
+    "scifact-11899391.md"
+   ]
+  },
+  {
+   "id": "scifact-1041",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010125999999999999,
+   "latency_ms": 18.3,
+   "usage": {
+    "embedding_tokens": 31,
+    "input_tokens": 1174,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "scifact-15778034.md",
+    "scifact-9451052.md",
+    "scifact-2817000.md",
+    "scifact-18038955.md"
+   ],
+   "relevant": [
+    "scifact-25254425.md",
+    "scifact-16626264.md"
+   ]
+  },
+  {
+   "id": "scifact-1049",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010156,
+   "latency_ms": 16.86,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1032,
+    "output_tokens": 93
+   },
+   "retrieved": [
+    "scifact-8925851.md",
+    "scifact-6670101.md",
+    "scifact-26112624.md",
+    "scifact-24737389.md"
+   ],
+   "relevant": [
+    "scifact-12486491.md"
+   ]
+  },
+  {
+   "id": "scifact-1062",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.234e-05,
+   "latency_ms": 16.31,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 928,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-20381484.md",
+    "scifact-17919731.md",
+    "scifact-32638085.md",
+    "scifact-25748308.md"
+   ],
+   "relevant": [
+    "scifact-20381484.md"
+   ]
+  },
+  {
+   "id": "scifact-1086",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010306,
+   "latency_ms": 24.95,
+   "usage": {
+    "embedding_tokens": 28,
+    "input_tokens": 1121,
+    "output_tokens": 76
+   },
+   "retrieved": [
+    "scifact-39281140.md",
+    "scifact-3981244.md"
+   ],
+   "relevant": [
+    "scifact-39281140.md"
+   ]
+  },
+  {
+   "id": "scifact-1088",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.318e-05,
+   "latency_ms": 16.33,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1092,
+    "output_tokens": 43
+   },
+   "retrieved": [
+    "scifact-37549932.md",
+    "scifact-34439544.md",
+    "scifact-11900630.md",
+    "scifact-8496132.md"
+   ],
+   "relevant": [
+    "scifact-37549932.md"
+   ]
+  },
+  {
+   "id": "scifact-1089",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.79e-05,
+   "latency_ms": 19.13,
+   "usage": {
+    "embedding_tokens": 28,
+    "input_tokens": 1031,
+    "output_tokens": 77
+   },
+   "retrieved": [
+    "scifact-17628888.md",
+    "scifact-21948782.md",
+    "scifact-23577014.md",
+    "scifact-86231298.md"
+   ],
+   "relevant": [
+    "scifact-17628888.md"
+   ]
+  },
+  {
+   "id": "scifact-1099",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010776000000000001,
+   "latency_ms": 18.79,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1050,
+    "output_tokens": 115
+   },
+   "retrieved": [
+    "scifact-21557614.md",
+    "scifact-5698494.md",
+    "scifact-30981192.md",
+    "scifact-7454794.md",
+    "scifact-22420524.md"
+   ],
+   "relevant": [
+    "scifact-7662206.md"
+   ]
+  },
+  {
+   "id": "scifact-1100",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.096000000000001e-05,
+   "latency_ms": 11.7,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 1062,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "scifact-21557614.md",
+    "scifact-5698494.md",
+    "scifact-30981192.md",
+    "scifact-22420524.md"
+   ],
+   "relevant": [
+    "scifact-7662206.md"
+   ]
+  },
+  {
+   "id": "scifact-1104",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010556000000000001,
+   "latency_ms": 15.62,
+   "usage": {
+    "embedding_tokens": 33,
+    "input_tokens": 1141,
+    "output_tokens": 81
+   },
+   "retrieved": [
+    "scifact-3898784.md"
+   ],
+   "relevant": [
+    "scifact-3898784.md"
+   ]
+  },
+  {
+   "id": "scifact-1107",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010116000000000001,
+   "latency_ms": 19.3,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1078,
+    "output_tokens": 80
+   },
+   "retrieved": [
+    "scifact-14865329.md",
+    "scifact-29381091.md",
+    "scifact-20532591.md"
+   ],
+   "relevant": [
+    "scifact-20532591.md"
+   ]
+  },
+  {
+   "id": "scifact-1110",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.254e-05,
+   "latency_ms": 11.1,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1003,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-20288322.md",
+    "scifact-9244474.md",
+    "scifact-36558211.md",
+    "scifact-8529693.md",
+    "scifact-27449472.md",
+    "scifact-24273592.md"
+   ],
+   "relevant": [
+    "scifact-13770184.md"
+   ]
+  },
+  {
+   "id": "scifact-1121",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001106,
+   "latency_ms": 11.44,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1140,
+    "output_tokens": 103
+   },
+   "retrieved": [
+    "scifact-10009203.md",
+    "scifact-4456756.md",
+    "scifact-10790846.md"
+   ],
+   "relevant": [
+    "scifact-4456756.md"
+   ]
+  },
+  {
+   "id": "scifact-1130",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.558e-05,
+   "latency_ms": 22.48,
+   "usage": {
+    "embedding_tokens": 29,
+    "input_tokens": 1080,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "scifact-17997584.md",
+    "scifact-29015485.md",
+    "scifact-19005293.md",
+    "scifact-12100963.md"
+   ],
+   "relevant": [
+    "scifact-17997584.md"
+   ]
+  },
+  {
+   "id": "scifact-1132",
+   "scores": {
+    "recall_at_k": 0.5,
+    "mrr": 0.2,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.03e-05,
+   "latency_ms": 11.42,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 997,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "scifact-24069089.md",
+    "scifact-2714623.md",
+    "scifact-6936141.md",
+    "scifact-41982985.md",
+    "scifact-33499189.md"
+   ],
+   "relevant": [
+    "scifact-33499189.md",
+    "scifact-9283422.md"
+   ]
+  },
+  {
+   "id": "scifact-1137",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.586e-05,
+   "latency_ms": 13.97,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1049,
+    "output_tokens": 65
+   },
+   "retrieved": [
+    "scifact-33370.md",
+    "scifact-6363093.md",
+    "scifact-470625.md",
+    "scifact-5123516.md",
+    "scifact-38355793.md",
+    "scifact-1836154.md"
+   ],
+   "relevant": [
+    "scifact-33370.md"
+   ]
+  },
+  {
+   "id": "scifact-1140",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.386e-05,
+   "latency_ms": 20.66,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1047,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-12009265.md",
+    "scifact-4500832.md"
+   ],
+   "relevant": [
+    "scifact-12009265.md"
+   ]
+  },
+  {
+   "id": "scifact-1144",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.992e-05,
+   "latency_ms": 13.41,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1107,
+    "output_tokens": 67
+   },
+   "retrieved": [
+    "scifact-10071552.md"
+   ],
+   "relevant": [
+    "scifact-10071552.md"
+   ]
+  },
+  {
+   "id": "scifact-1146",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011146000000000002,
+   "latency_ms": 13.66,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1102,
+    "output_tokens": 117
+   },
+   "retrieved": [
+    "scifact-13906581.md",
+    "scifact-21377587.md"
+   ],
+   "relevant": [
+    "scifact-13906581.md"
+   ]
+  },
+  {
+   "id": "scifact-1150",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.94e-05,
+   "latency_ms": 20.09,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1003,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "scifact-11369420.md",
+    "scifact-25832301.md"
+   ],
+   "relevant": [
+    "scifact-11369420.md"
+   ]
+  },
+  {
+   "id": "scifact-1163",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.816e-05,
+   "latency_ms": 13.77,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 988,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "scifact-15305881.md",
+    "scifact-18261004.md",
+    "scifact-799586.md",
+    "scifact-19149247.md"
+   ],
+   "relevant": [
+    "scifact-15305881.md"
+   ]
+  },
+  {
+   "id": "scifact-1175",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.46e-05,
+   "latency_ms": 12.03,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 954,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "scifact-20725212.md",
+    "scifact-16058322.md",
+    "scifact-31387717.md",
+    "scifact-29807737.md",
+    "scifact-3085264.md"
+   ],
+   "relevant": [
+    "scifact-31272411.md"
+   ]
+  },
+  {
+   "id": "scifact-1179",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.280000000000001e-05,
+   "latency_ms": 11.23,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 856,
+    "output_tokens": 17
+   },
+   "retrieved": [
+    "scifact-20725212.md",
+    "scifact-21330280.md",
+    "scifact-7860396.md",
+    "scifact-1383826.md"
+   ],
+   "relevant": [
+    "scifact-31272411.md"
+   ]
+  },
+  {
+   "id": "scifact-1180",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.2,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.946e-05,
+   "latency_ms": 14.75,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 923,
+    "output_tokens": 70
+   },
+   "retrieved": [
+    "scifact-2566674.md",
+    "scifact-8005007.md",
+    "scifact-20725212.md",
+    "scifact-44366096.md",
+    "scifact-31272411.md"
+   ],
+   "relevant": [
+    "scifact-31272411.md"
+   ]
+  },
+  {
+   "id": "scifact-1185",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.580000000000002e-05,
+   "latency_ms": 15.11,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1054,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-16737210.md",
+    "scifact-21859699.md",
+    "scifact-41774099.md"
+   ],
+   "relevant": [
+    "scifact-16737210.md"
+   ]
+  },
+  {
+   "id": "scifact-1187",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010024,
+   "latency_ms": 12.39,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1076,
+    "output_tokens": 75
+   },
+   "retrieved": [
+    "scifact-52873726.md",
+    "scifact-12737132.md",
+    "scifact-11535539.md",
+    "scifact-36310858.md"
+   ],
+   "relevant": [
+    "scifact-52873726.md"
+   ]
+  },
+  {
+   "id": "scifact-1191",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.455999999999999e-05,
+   "latency_ms": 24.12,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 886,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "scifact-4283694.md",
+    "scifact-20375264.md",
+    "scifact-12030680.md",
+    "scifact-36450001.md",
+    "scifact-7808055.md",
+    "scifact-15926408.md"
+   ],
+   "relevant": [
+    "scifact-30655442.md"
+   ]
+  },
+  {
+   "id": "scifact-1194",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.572000000000001e-05,
+   "latency_ms": 14.74,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1110,
+    "output_tokens": 48
+   },
+   "retrieved": [
+    "scifact-24706198.md",
+    "scifact-11419230.md",
+    "scifact-22561064.md"
+   ],
+   "relevant": [
+    "scifact-11419230.md"
+   ]
+  },
+  {
+   "id": "scifact-1196",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.004e-05,
+   "latency_ms": 11.63,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 878,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "scifact-31019903.md",
+    "scifact-33135135.md",
+    "scifact-154243324.md",
+    "scifact-25649714.md",
+    "scifact-20334484.md"
+   ],
+   "relevant": [
+    "scifact-25649714.md"
+   ]
+  },
+  {
+   "id": "scifact-1197",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 7.999999999999999e-05,
+   "latency_ms": 19.07,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 877,
+    "output_tokens": 42
+   },
+   "retrieved": [
+    "scifact-31019903.md",
+    "scifact-33135135.md",
+    "scifact-154243324.md",
+    "scifact-25649714.md",
+    "scifact-20334484.md"
+   ],
+   "relevant": [
+    "scifact-25649714.md"
+   ]
+  },
+  {
+   "id": "scifact-1199",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.476e-05,
+   "latency_ms": 18.82,
+   "usage": {
+    "embedding_tokens": 24,
+    "input_tokens": 1040,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-7454794.md",
+    "scifact-5698494.md",
+    "scifact-22420524.md"
+   ],
+   "relevant": [
+    "scifact-16760369.md"
+   ]
+  },
+  {
+   "id": "scifact-1200",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.1667,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.890000000000002e-05,
+   "latency_ms": 12.25,
+   "usage": {
+    "embedding_tokens": 40,
+    "input_tokens": 937,
+    "output_tokens": 62
+   },
+   "retrieved": [
+    "scifact-11831598.md",
+    "scifact-493346.md",
+    "scifact-16270577.md",
+    "scifact-23938319.md",
+    "scifact-17402386.md",
+    "scifact-3441524.md"
+   ],
+   "relevant": [
+    "scifact-3441524.md"
+   ]
+  },
+  {
+   "id": "scifact-1202",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010608000000000001,
+   "latency_ms": 22.11,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1082,
+    "output_tokens": 99
+   },
+   "retrieved": [
+    "scifact-3475317.md",
+    "scifact-34615397.md",
+    "scifact-24612804.md"
+   ],
+   "relevant": [
+    "scifact-3475317.md"
+   ]
+  },
+  {
+   "id": "scifact-1204",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010574,
+   "latency_ms": 16.31,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 1085,
+    "output_tokens": 96
+   },
+   "retrieved": [
+    "scifact-31141365.md",
+    "scifact-15907458.md",
+    "scifact-8548635.md",
+    "scifact-6441369.md",
+    "scifact-1744097.md"
+   ],
+   "relevant": [
+    "scifact-31141365.md"
+   ]
+  },
+  {
+   "id": "scifact-1207",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010484,
+   "latency_ms": 11.29,
+   "usage": {
+    "embedding_tokens": 36,
+    "input_tokens": 1144,
+    "output_tokens": 77
+   },
+   "retrieved": [
+    "scifact-18909530.md",
+    "scifact-38380061.md",
+    "scifact-735130.md",
+    "scifact-344240.md",
+    "scifact-7114092.md",
+    "scifact-40367499.md"
+   ],
+   "relevant": [
+    "scifact-18909530.md"
+   ]
+  },
+  {
+   "id": "scifact-1213",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.232000000000001e-05,
+   "latency_ms": 11.01,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1053,
+    "output_tokens": 49
+   },
+   "retrieved": [
+    "scifact-14492339.md",
+    "scifact-17934603.md",
+    "scifact-2192419.md",
+    "scifact-36444198.md",
+    "scifact-6853699.md"
+   ],
+   "relevant": [
+    "scifact-14407673.md"
+   ]
+  },
+  {
+   "id": "scifact-1216",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.588000000000001e-05,
+   "latency_ms": 22.82,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 906,
+    "output_tokens": 59
+   },
+   "retrieved": [
+    "scifact-24142891.md",
+    "scifact-13868795.md",
+    "scifact-2825380.md",
+    "scifact-37311371.md"
+   ],
+   "relevant": [
+    "scifact-24142891.md"
+   ]
+  },
+  {
+   "id": "scifact-1221",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.28e-05,
+   "latency_ms": 12.3,
+   "usage": {
+    "embedding_tokens": 22,
+    "input_tokens": 1080,
+    "output_tokens": 44
+   },
+   "retrieved": [
+    "scifact-8989616.md",
+    "scifact-4489217.md",
+    "scifact-13916484.md",
+    "scifact-1866911.md",
+    "scifact-42836872.md"
+   ],
+   "relevant": [
+    "scifact-19736671.md"
+   ]
+  },
+  {
+   "id": "scifact-1225",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.306000000000001e-05,
+   "latency_ms": 17.52,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 898,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-9650982.md",
+    "scifact-6923961.md",
+    "scifact-9558539.md",
+    "scifact-6078882.md",
+    "scifact-43334921.md"
+   ],
+   "relevant": [
+    "scifact-9650982.md"
+   ]
+  },
+  {
+   "id": "scifact-1226",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.878e-05,
+   "latency_ms": 25.28,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1084,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-11951999.md",
+    "scifact-23036207.md",
+    "scifact-25832301.md",
+    "scifact-25036988.md"
+   ],
+   "relevant": [
+    "scifact-13777138.md"
+   ]
+  },
+  {
+   "id": "scifact-1232",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011082000000000003,
+   "latency_ms": 11.64,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1116,
+    "output_tokens": 110
+   },
+   "retrieved": [
+    "scifact-13905670.md",
+    "scifact-5922085.md",
+    "scifact-4427060.md",
+    "scifact-1265945.md",
+    "scifact-9244474.md"
+   ],
+   "relevant": [
+    "scifact-13905670.md"
+   ]
+  },
+  {
+   "id": "scifact-1241",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010394000000000001,
+   "latency_ms": 15.49,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 1099,
+    "output_tokens": 86
+   },
+   "retrieved": [
+    "scifact-2828460.md",
+    "scifact-4427392.md",
+    "scifact-32797183.md",
+    "scifact-14060030.md",
+    "scifact-2973910.md"
+   ],
+   "relevant": [
+    "scifact-4427392.md"
+   ]
+  },
+  {
+   "id": "scifact-1245",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.076e-05,
+   "latency_ms": 10.44,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 993,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-7662395.md",
+    "scifact-11748341.md",
+    "scifact-49429882.md",
+    "scifact-25690564.md",
+    "scifact-4791384.md",
+    "scifact-13071728.md"
+   ],
+   "relevant": [
+    "scifact-7662395.md"
+   ]
+  },
+  {
+   "id": "scifact-1259",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001025,
+   "latency_ms": 21.55,
+   "usage": {
+    "embedding_tokens": 33,
+    "input_tokens": 1162,
+    "output_tokens": 63
+   },
+   "retrieved": [
+    "scifact-24341590.md",
+    "scifact-13069283.md"
+   ],
+   "relevant": [
+    "scifact-24341590.md"
+   ]
+  },
+  {
+   "id": "scifact-1262",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.282000000000002e-05,
+   "latency_ms": 29.78,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 927,
+    "output_tokens": 41
+   },
+   "retrieved": [
+    "scifact-44172171.md",
+    "scifact-21561474.md",
+    "scifact-20420780.md",
+    "scifact-12552297.md",
+    "scifact-30122260.md"
+   ],
+   "relevant": [
+    "scifact-44172171.md"
+   ]
+  },
+  {
+   "id": "scifact-1266",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010015999999999999,
+   "latency_ms": 20.34,
+   "usage": {
+    "embedding_tokens": 33,
+    "input_tokens": 999,
+    "output_tokens": 94
+   },
+   "retrieved": [
+    "scifact-37480103.md",
+    "scifact-27123743.md",
+    "scifact-16098747.md"
+   ],
+   "relevant": [
+    "scifact-37480103.md"
+   ]
+  },
+  {
+   "id": "scifact-1270",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.496e-05,
+   "latency_ms": 28.81,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1122,
+    "output_tokens": 43
+   },
+   "retrieved": [
+    "scifact-13900610.md"
+   ],
+   "relevant": [
+    "scifact-13900610.md"
+   ]
+  },
+  {
+   "id": "scifact-1271",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.9e-05,
+   "latency_ms": 12.49,
+   "usage": {
+    "embedding_tokens": 29,
+    "input_tokens": 1137,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "scifact-13768432.md",
+    "scifact-38040186.md",
+    "scifact-32671519.md"
+   ],
+   "relevant": [
+    "scifact-13768432.md"
+   ]
+  },
+  {
+   "id": "scifact-1272",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.5e-05,
+   "latency_ms": 25.15,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1049,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-36860856.md",
+    "scifact-13757347.md",
+    "scifact-15685921.md",
+    "scifact-14308244.md",
+    "scifact-19521501.md",
+    "scifact-4345605.md",
+    "scifact-8629328.md"
+   ],
+   "relevant": [
+    "scifact-17081238.md"
+   ]
+  },
+  {
+   "id": "scifact-1273",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010048000000000001,
+   "latency_ms": 16.76,
+   "usage": {
+    "embedding_tokens": 19,
+    "input_tokens": 1121,
+    "output_tokens": 66
+   },
+   "retrieved": [
+    "scifact-11041152.md",
+    "scifact-1889358.md",
+    "scifact-24555417.md"
+   ],
+   "relevant": [
+    "scifact-11041152.md"
+   ]
+  },
+  {
+   "id": "scifact-1274",
+   "scores": {
+    "recall_at_k": 0.6667,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.668e-05,
+   "latency_ms": 24.27,
+   "usage": {
+    "embedding_tokens": 42,
+    "input_tokens": 1046,
+    "output_tokens": 67
+   },
+   "retrieved": [
+    "scifact-27731651.md",
+    "scifact-7481159.md",
+    "scifact-22632303.md",
+    "scifact-7145763.md",
+    "scifact-4406819.md",
+    "scifact-23440856.md"
+   ],
+   "relevant": [
+    "scifact-12428814.md",
+    "scifact-27731651.md",
+    "scifact-4406819.md"
+   ]
+  },
+  {
+   "id": "scifact-1278",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.650000000000001e-05,
+   "latency_ms": 24.01,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1042,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "scifact-11335781.md",
+    "scifact-12705056.md",
+    "scifact-4468861.md",
+    "scifact-24726600.md",
+    "scifact-46565020.md",
+    "scifact-22968257.md"
+   ],
+   "relevant": [
+    "scifact-11335781.md"
+   ]
+  },
+  {
+   "id": "scifact-1279",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.59e-05,
+   "latency_ms": 22.11,
+   "usage": {
+    "embedding_tokens": 21,
+    "input_tokens": 1032,
+    "output_tokens": 69
+   },
+   "retrieved": [
+    "scifact-11335781.md",
+    "scifact-46565020.md",
+    "scifact-9909405.md",
+    "scifact-24726600.md",
+    "scifact-22968257.md",
+    "scifact-12705056.md"
+   ],
+   "relevant": [
+    "scifact-11335781.md"
+   ]
+  },
+  {
+   "id": "scifact-1280",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010782000000000001,
+   "latency_ms": 12.36,
+   "usage": {
+    "embedding_tokens": 32,
+    "input_tokens": 1127,
+    "output_tokens": 94
+   },
+   "retrieved": [
+    "scifact-37768883.md",
+    "scifact-36233757.md",
+    "scifact-29214508.md"
+   ],
+   "relevant": [
+    "scifact-4387784.md"
+   ]
+  },
+  {
+   "id": "scifact-1281",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010902000000000001,
+   "latency_ms": 17.81,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 1152,
+    "output_tokens": 94
+   },
+   "retrieved": [
+    "scifact-29214508.md",
+    "scifact-37768883.md",
+    "scifact-36233757.md"
+   ],
+   "relevant": [
+    "scifact-4387784.md"
+   ]
+  },
+  {
+   "id": "scifact-1282",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.005999999999999e-05,
+   "latency_ms": 8.45,
+   "usage": {
+    "embedding_tokens": 26,
+    "input_tokens": 1065,
+    "output_tokens": 36
+   },
+   "retrieved": [
+    "scifact-23649163.md",
+    "scifact-20761364.md",
+    "scifact-19532163.md"
+   ],
+   "relevant": [
+    "scifact-23649163.md"
+   ]
+  },
+  {
+   "id": "scifact-1290",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.711999999999999e-05,
+   "latency_ms": 18.31,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 951,
+    "output_tokens": 95
+   },
+   "retrieved": [
+    "scifact-4687948.md"
+   ],
+   "relevant": [
+    "scifact-4687948.md"
+   ]
+  },
+  {
+   "id": "scifact-1292",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.0001049,
+   "latency_ms": 28.18,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 924,
+    "output_tokens": 134
+   },
+   "retrieved": [
+    "scifact-56893404.md",
+    "scifact-13450938.md",
+    "scifact-27449472.md",
+    "scifact-5567005.md",
+    "scifact-25571386.md",
+    "scifact-14864285.md"
+   ],
+   "relevant": [
+    "scifact-56893404.md"
+   ]
+  },
+  {
+   "id": "scifact-1298",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011144,
+   "latency_ms": 18.28,
+   "usage": {
+    "embedding_tokens": 33,
+    "input_tokens": 1199,
+    "output_tokens": 91
+   },
+   "retrieved": [
+    "scifact-11718220.md",
+    "scifact-34338075.md"
+   ],
+   "relevant": [
+    "scifact-11718220.md"
+   ]
+  },
+  {
+   "id": "scifact-1303",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.320000000000002e-05,
+   "latency_ms": 24.94,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 959,
+    "output_tokens": 35
+   },
+   "retrieved": [
+    "scifact-12631697.md",
+    "scifact-2475059.md",
+    "scifact-37037012.md",
+    "scifact-323335.md",
+    "scifact-43566999.md"
+   ],
+   "relevant": [
+    "scifact-12631697.md"
+   ]
+  },
+  {
+   "id": "scifact-1316",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.092e-05,
+   "latency_ms": 30.51,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1000,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "scifact-3155731.md",
+    "scifact-24879055.md",
+    "scifact-21320417.md",
+    "scifact-37311371.md",
+    "scifact-991137.md",
+    "scifact-5508750.md"
+   ],
+   "relevant": [
+    "scifact-27910499.md"
+   ]
+  },
+  {
+   "id": "scifact-1319",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.876000000000001e-05,
+   "latency_ms": 25.5,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1126,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-16284655.md",
+    "scifact-9988425.md",
+    "scifact-14192687.md",
+    "scifact-22682497.md",
+    "scifact-46193388.md",
+    "scifact-2437807.md"
+   ],
+   "relevant": [
+    "scifact-16284655.md"
+   ]
+  },
+  {
+   "id": "scifact-1320",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.594e-05,
+   "latency_ms": 21.13,
+   "usage": {
+    "embedding_tokens": 23,
+    "input_tokens": 1076,
+    "output_tokens": 58
+   },
+   "retrieved": [
+    "scifact-16284655.md",
+    "scifact-14192687.md",
+    "scifact-2437807.md",
+    "scifact-36637129.md",
+    "scifact-9988425.md",
+    "scifact-16375102.md"
+   ],
+   "relevant": [
+    "scifact-16284655.md"
+   ]
+  },
+  {
+   "id": "scifact-1332",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.688000000000001e-05,
+   "latency_ms": 21.25,
+   "usage": {
+    "embedding_tokens": 40,
+    "input_tokens": 978,
+    "output_tokens": 85
+   },
+   "retrieved": [
+    "scifact-44935041.md",
+    "scifact-12705056.md",
+    "scifact-24998637.md",
+    "scifact-5991309.md",
+    "scifact-40963697.md"
+   ],
+   "relevant": [
+    "scifact-5304891.md"
+   ]
+  },
+  {
+   "id": "scifact-1335",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010444,
+   "latency_ms": 18.68,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 1081,
+    "output_tokens": 93
+   },
+   "retrieved": [
+    "scifact-27910499.md",
+    "scifact-27243019.md",
+    "scifact-33535222.md",
+    "scifact-20220731.md"
+   ],
+   "relevant": [
+    "scifact-27910499.md"
+   ]
+  },
+  {
+   "id": "scifact-1336",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010795999999999999,
+   "latency_ms": 20.52,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 1140,
+    "output_tokens": 93
+   },
+   "retrieved": [
+    "scifact-27910499.md",
+    "scifact-27243019.md",
+    "scifact-33535222.md",
+    "scifact-20220731.md"
+   ],
+   "relevant": [
+    "scifact-27910499.md"
+   ]
+  },
+  {
+   "id": "scifact-1337",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.25,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.320000000000002e-05,
+   "latency_ms": 33.76,
+   "usage": {
+    "embedding_tokens": 30,
+    "input_tokens": 992,
+    "output_tokens": 67
+   },
+   "retrieved": [
+    "scifact-7820043.md",
+    "scifact-29557235.md",
+    "scifact-6784372.md",
+    "scifact-20231138.md",
+    "scifact-12225214.md",
+    "scifact-13277623.md",
+    "scifact-6422576.md"
+   ],
+   "relevant": [
+    "scifact-20231138.md"
+   ]
+  },
+  {
+   "id": "scifact-1339",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011592000000000001,
+   "latency_ms": 18.43,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1056,
+    "output_tokens": 147
+   },
+   "retrieved": [
+    "scifact-15482274.md",
+    "scifact-52874170.md",
+    "scifact-11933721.md"
+   ],
+   "relevant": [
+    "scifact-15482274.md"
+   ]
+  },
+  {
+   "id": "scifact-1344",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.474e-05,
+   "latency_ms": 27.71,
+   "usage": {
+    "embedding_tokens": 35,
+    "input_tokens": 1040,
+    "output_tokens": 61
+   },
+   "retrieved": [
+    "scifact-6896063.md",
+    "scifact-9559146.md",
+    "scifact-9483851.md",
+    "scifact-15521377.md"
+   ],
+   "relevant": [
+    "scifact-9559146.md"
+   ]
+  },
+  {
+   "id": "scifact-1352",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.264000000000001e-05,
+   "latency_ms": 19.27,
+   "usage": {
+    "embedding_tokens": 20,
+    "input_tokens": 1014,
+    "output_tokens": 60
+   },
+   "retrieved": [
+    "scifact-12885341.md",
+    "scifact-34287602.md",
+    "scifact-38376189.md"
+   ],
+   "relevant": [
+    "scifact-12885341.md"
+   ]
+  },
+  {
+   "id": "scifact-1359",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00011692000000000001,
+   "latency_ms": 21.43,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1142,
+    "output_tokens": 128
+   },
+   "retrieved": [
+    "scifact-11614737.md"
+   ],
+   "relevant": [
+    "scifact-11614737.md"
+   ]
+  },
+  {
+   "id": "scifact-1362",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.090000000000001e-05,
+   "latency_ms": 18.17,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 1039,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "scifact-1122279.md",
+    "scifact-4890578.md",
+    "scifact-79447.md",
+    "scifact-87758.md",
+    "scifact-24974080.md",
+    "scifact-12549585.md",
+    "scifact-22867765.md"
+   ],
+   "relevant": [
+    "scifact-8290953.md"
+   ]
+  },
+  {
+   "id": "scifact-1363",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.412e-05,
+   "latency_ms": 15.46,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1064,
+    "output_tokens": 54
+   },
+   "retrieved": [
+    "scifact-25175997.md",
+    "scifact-4890578.md",
+    "scifact-3896759.md",
+    "scifact-1122279.md",
+    "scifact-7764903.md",
+    "scifact-9185195.md"
+   ],
+   "relevant": [
+    "scifact-8290953.md"
+   ]
+  },
+  {
+   "id": "scifact-1368",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.798000000000001e-05,
+   "latency_ms": 16.3,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1032,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-23267371.md",
+    "scifact-9555784.md",
+    "scifact-2425364.md",
+    "scifact-30720103.md",
+    "scifact-275294.md"
+   ],
+   "relevant": [
+    "scifact-2425364.md"
+   ]
+  },
+  {
+   "id": "scifact-1370",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 8.852e-05,
+   "latency_ms": 10.78,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1041,
+    "output_tokens": 37
+   },
+   "retrieved": [
+    "scifact-2425364.md",
+    "scifact-9555784.md",
+    "scifact-21553394.md"
+   ],
+   "relevant": [
+    "scifact-2425364.md"
+   ]
+  },
+  {
+   "id": "scifact-1379",
+   "scores": {
+    "recall_at_k": 0.75,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 0.00010584,
+   "latency_ms": 19.69,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 991,
+    "output_tokens": 121
+   },
+   "retrieved": [
+    "scifact-27123743.md",
+    "scifact-37480103.md",
+    "scifact-17450673.md",
+    "scifact-25973484.md",
+    "scifact-16322674.md"
+   ],
+   "relevant": [
+    "scifact-16322674.md",
+    "scifact-27123743.md",
+    "scifact-23557241.md",
+    "scifact-17450673.md"
+   ]
+  },
+  {
+   "id": "scifact-1382",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.727999999999999e-05,
+   "latency_ms": 14.1,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 1061,
+    "output_tokens": 68
+   },
+   "retrieved": [
+    "scifact-17755060.md",
+    "scifact-3831884.md",
+    "scifact-22914228.md",
+    "scifact-5256564.md"
+   ],
+   "relevant": [
+    "scifact-17755060.md"
+   ]
+  },
+  {
+   "id": "scifact-1385",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.727999999999999e-05,
+   "latency_ms": 9.48,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 1115,
+    "output_tokens": 55
+   },
+   "retrieved": [
+    "scifact-9283422.md",
+    "scifact-306006.md",
+    "scifact-3559136.md",
+    "scifact-36345185.md"
+   ],
+   "relevant": [
+    "scifact-306006.md"
+   ]
+  },
+  {
+   "id": "scifact-1389",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.177999999999999e-05,
+   "latency_ms": 26.7,
+   "usage": {
+    "embedding_tokens": 16,
+    "input_tokens": 1013,
+    "output_tokens": 57
+   },
+   "retrieved": [
+    "scifact-23895668.md",
+    "scifact-8460275.md",
+    "scifact-1227277.md",
+    "scifact-4658268.md"
+   ],
+   "relevant": [
+    "scifact-23895668.md"
+   ]
+  },
+  {
+   "id": "scifact-1395",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 9.28e-05,
+   "latency_ms": 19.41,
+   "usage": {
+    "embedding_tokens": 34,
+    "input_tokens": 1092,
+    "output_tokens": 40
+   },
+   "retrieved": [
+    "scifact-36399107.md",
+    "scifact-17717391.md",
+    "scifact-18218379.md",
+    "scifact-19343151.md"
+   ],
+   "relevant": [
+    "scifact-17717391.md"
+   ]
+  }
+ ]
+}

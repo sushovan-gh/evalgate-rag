@@ -1,0 +1,789 @@
+{
+ "meta": {
+  "dataset": "golden",
+  "dataset_has_answers": true,
+  "questions": 28,
+  "documents": 8,
+  "track": "llm",
+  "sets": {},
+  "config": {
+   "chunking": {
+    "chunk_size": 120,
+    "chunk_overlap": 30,
+    "include_title": true
+   },
+   "embedding": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dimensions": 512
+   },
+   "retrieval": {
+    "top_k": 4,
+    "distance_metric": "cosine",
+    "min_score": 0.0
+   },
+   "generation": {
+    "model_id": "amazon.nova-lite-v1:0",
+    "max_output_tokens": 400,
+    "temperature": 0.0,
+    "system_prompt": "You are a precise assistant. Answer the question."
+   },
+   "local": {
+    "vector_store": "faiss",
+    "index_dir": ".local/index",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation_provider": "ollama",
+    "generation_model": "qwen2.5:1.5b",
+    "generation_base_url": "http://127.0.0.1:11434/v1",
+    "generation_timeout_s": 120.0
+   }
+  },
+  "config_fingerprint": "641b2cd07812",
+  "judge_model": null,
+  "timings_s": {
+   "ingest": 4.1,
+   "queries": 60.1,
+   "judge": 0.0
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpus": 8
+ },
+ "metrics": {
+  "recall_at_k": 0.9643,
+  "mrr": 0.9107,
+  "faithfulness": 0.9643,
+  "answer_relevance": 0.7966,
+  "cost_per_query_usd": 5.665e-05,
+  "cost_per_1k_queries_usd": 0.0566,
+  "avg_input_tokens": 574.7,
+  "avg_output_tokens": 20.6,
+  "p95_latency_ms": 3715.6,
+  "p50_latency_ms": 1866.51,
+  "mean_latency_ms": 2145.8
+ },
+ "examples": [
+  {
+   "id": "gs-01",
+   "scores": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 0.0,
+    "answer_relevance": 0.8
+   },
+   "judge": null,
+   "cost_usd": 6.0100000000000004e-05,
+   "latency_ms": 4528.72,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 527,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "The email verification link in Quillnote typically stays valid for 24 hours. This is a standard practice in many email verification systems to ensure that users can quickly verify their email addresses without having to wait for a longer period."
+  },
+  {
+   "id": "gs-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.056000000000001e-05,
+   "latency_ms": 3516.65,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 659,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "A single notebook can hold up to 5,000 notes."
+  },
+  {
+   "id": "gs-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4286
+   },
+   "judge": null,
+   "cost_usd": 5.9300000000000005e-05,
+   "latency_ms": 1695.27,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 658,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "getting-started.md",
+    "security-and-encryption.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Ctrl+K (Cmd+K on macOS)"
+  },
+  {
+   "id": "gs-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.452e-05,
+   "latency_ms": 1866.51,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 579,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "getting-started.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "getting-started.md"
+   ],
+   "answer": "Custom templates are stored in a notebook named Templates."
+  },
+  {
+   "id": "sy-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.778e-05,
+   "latency_ms": 3259.65,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 613,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Changes are uploaded in the background within five seconds of the last keystroke."
+  },
+  {
+   "id": "sy-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.2180000000000005e-05,
+   "latency_ms": 2896.7,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 536,
+    "output_tokens": 12
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "Conflict copies are deleted automatically after 30 days."
+  },
+  {
+   "id": "sy-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.588e-05,
+   "latency_ms": 2906.08,
+   "usage": {
+    "embedding_tokens": 15,
+    "input_tokens": 563,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "export-and-backup.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "The mobile app stores the 500 most recently opened notes for offline use by default."
+  },
+  {
+   "id": "sy-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 5.5860000000000004e-05,
+   "latency_ms": 3715.56,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 580,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "sync-and-offline.md"
+   ],
+   "answer": "An amber dot in the status bar indicates that changes are waiting to upload."
+  },
+  {
+   "id": "sh-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.662e-05,
+   "latency_ms": 2500.23,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 609,
+    "output_tokens": 12
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "A viewer can read and comment on a shared notebook."
+  },
+  {
+   "id": "sh-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.6667
+   },
+   "judge": null,
+   "cost_usd": 5.2980000000000004e-05,
+   "latency_ms": 2716.19,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 540,
+    "output_tokens": 14
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "No, public links are disabled by default on the Team plan."
+  },
+  {
+   "id": "sh-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.1429
+   },
+   "judge": null,
+   "cost_usd": 5.52e-05,
+   "latency_ms": 2310.72,
+   "usage": {
+    "embedding_tokens": 14,
+    "input_tokens": 620,
+    "output_tokens": 3
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "plans-and-billing.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "50"
+  },
+  {
+   "id": "sh-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.52e-05,
+   "latency_ms": 2191.6,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 612,
+    "output_tokens": 47
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "getting-started.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "sharing-and-permissions.md"
+   ],
+   "answer": "No, a guest cannot be the owner of a notebook. According to the context passages, guests can only be viewers or editors, never owners. The passage states: \"Guests can only be viewers or editors, never owners.\""
+  },
+  {
+   "id": "bi-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.4444
+   },
+   "judge": null,
+   "cost_usd": 5.2119999999999996e-05,
+   "latency_ms": 1496.48,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 542,
+    "output_tokens": 10
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "The Pro plan costs $6 per month."
+  },
+  {
+   "id": "bi-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7273
+   },
+   "judge": null,
+   "cost_usd": 5.528e-05,
+   "latency_ms": 1801.35,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 542,
+    "output_tokens": 23
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "The refund policy for annual Pro subscriptions is that they can be fully refunded within 14 days of purchase."
+  },
+  {
+   "id": "bi-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.2820000000000006e-05,
+   "latency_ms": 1359.29,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 534,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "A plan downgrade takes effect at the end of the current billing cycle."
+  },
+  {
+   "id": "bi-04",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.6319999999999996e-05,
+   "latency_ms": 1220.69,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 592,
+    "output_tokens": 15
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "sharing-and-permissions.md",
+    "api-and-integrations.md"
+   ],
+   "relevant": [
+    "plans-and-billing.md"
+   ],
+   "answer": "Team plans with more than 20 members can pay by invoice."
+  },
+  {
+   "id": "se-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.224000000000001e-05,
+   "latency_ms": 1424.37,
+   "usage": {
+    "embedding_tokens": 7,
+    "input_tokens": 541,
+    "output_tokens": 11
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "plans-and-billing.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Encryption keys are rotated every 90 days."
+  },
+  {
+   "id": "se-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.7
+   },
+   "judge": null,
+   "cost_usd": 7.352000000000001e-05,
+   "latency_ms": 3188.19,
+   "usage": {
+    "embedding_tokens": 18,
+    "input_tokens": 600,
+    "output_tokens": 84
+   },
+   "retrieved": [
+    "sharing-and-permissions.md",
+    "security-and-encryption.md",
+    "troubleshooting.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "No, end-to-end encrypted notebooks cannot be shared through public links. According to the context, end-to-end encrypted notebooks are \"end-to-end encrypted\" and \"cannot be shared through public links.\" This means that the content of an end-to-end encrypted notebook is encrypted on the device with a key derived from a separate passphrase, and the service cannot read it. Therefore, they cannot be shared via public links."
+  },
+  {
+   "id": "se-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.0639999999999996e-05,
+   "latency_ms": 1126.53,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 494,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "security-and-encryption.md",
+    "api-and-integrations.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "security-and-encryption.md"
+   ],
+   "answer": "Sessions on the web client expire after 14 days of inactivity."
+  },
+  {
+   "id": "ex-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8333
+   },
+   "judge": null,
+   "cost_usd": 4.884e-05,
+   "latency_ms": 1497.11,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 475,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md",
+    "security-and-encryption.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "The full account export download link is valid for seven days."
+  },
+  {
+   "id": "ex-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.875
+   },
+   "judge": null,
+   "cost_usd": 5.45e-05,
+   "latency_ms": 1810.38,
+   "usage": {
+    "embedding_tokens": 12,
+    "input_tokens": 541,
+    "output_tokens": 20
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "Restoring a previous version of a note creates a new version rather than deleting the newer versions."
+  },
+  {
+   "id": "ex-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.2857
+   },
+   "judge": null,
+   "cost_usd": 5.05e-05,
+   "latency_ms": 374.7,
+   "usage": {
+    "embedding_tokens": 10,
+    "input_tokens": 539,
+    "output_tokens": 4
+   },
+   "retrieved": [
+    "export-and-backup.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "export-and-backup.md"
+   ],
+   "answer": "30 days"
+  },
+  {
+   "id": "ap-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 5.5520000000000004e-05,
+   "latency_ms": 1753.12,
+   "usage": {
+    "embedding_tokens": 9,
+    "input_tokens": 575,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "plans-and-billing.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "The API rate limit per token is 120 requests per minute."
+  },
+  {
+   "id": "ap-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 5.8679999999999994e-05,
+   "latency_ms": 2333.14,
+   "usage": {
+    "embedding_tokens": 8,
+    "input_tokens": 584,
+    "output_tokens": 27
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "security-and-encryption.md",
+    "sync-and-offline.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "Webhook deliveries are signed with an HMAC-SHA256 signature in the X-Quillnote-Signature header."
+  },
+  {
+   "id": "ap-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.75
+   },
+   "judge": null,
+   "cost_usd": 5.7719999999999996e-05,
+   "latency_ms": 1164.05,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 623,
+    "output_tokens": 13
+   },
+   "retrieved": [
+    "api-and-integrations.md",
+    "getting-started.md"
+   ],
+   "relevant": [
+    "api-and-integrations.md"
+   ],
+   "answer": "List endpoints return at most 50 items per page."
+  },
+  {
+   "id": "tr-01",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0
+   },
+   "judge": null,
+   "cost_usd": 6.768e-05,
+   "latency_ms": 2361.1,
+   "usage": {
+    "embedding_tokens": 17,
+    "input_tokens": 615,
+    "output_tokens": 56
+   },
+   "retrieved": [
+    "sync-and-offline.md",
+    "troubleshooting.md",
+    "export-and-backup.md"
+   ],
+   "relevant": [
+    "troubleshooting.md",
+    "sync-and-offline.md"
+   ],
+   "answer": "If notes are not syncing and the status dot is red, you should sign out and sign back in to refresh the session. If the sync still fails, open Settings, choose Advanced, and select Rebuild local cache to download every note again without deleting anything on the server."
+  },
+  {
+   "id": "tr-02",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.5
+   },
+   "judge": null,
+   "cost_usd": 5.862e-05,
+   "latency_ms": 1432.98,
+   "usage": {
+    "embedding_tokens": 11,
+    "input_tokens": 626,
+    "output_tokens": 16
+   },
+   "retrieved": [
+    "plans-and-billing.md",
+    "troubleshooting.md",
+    "getting-started.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "The attachment size limit on the Free plan is 100 MB."
+  },
+  {
+   "id": "tr-03",
+   "scores": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 0.8182
+   },
+   "judge": null,
+   "cost_usd": 5.5e-05,
+   "latency_ms": 1635.16,
+   "usage": {
+    "embedding_tokens": 13,
+    "input_tokens": 573,
+    "output_tokens": 14
+   },
+   "retrieved": [
+    "troubleshooting.md",
+    "plans-and-billing.md",
+    "sharing-and-permissions.md"
+   ],
+   "relevant": [
+    "troubleshooting.md"
+   ],
+   "answer": "Priority support for Team plan workspaces responds within four business hours."
+  }
+ ]
+}
