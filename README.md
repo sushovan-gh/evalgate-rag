@@ -70,10 +70,10 @@ like tests and security scans:
 
 ```text
 $ evalgate run --profile eval/profiles/expensive-model.yaml
-❌ Eval gate failed · mode mock · 28 golden questions
-| Recall@k           | 1.000     | +0.000   | ✅ |
-| Answer relevance   | 0.887     | +0.000   | ✅ |
-| Cost / query (USD) | $0.001264 | +1654.4% | ❌ |   <- larger model + top_k 8, blocked
+FAIL: Eval gate failed · mode mock · 28 golden questions
+| Recall@k           | 1.000     | +0.000   | PASS |
+| Answer relevance   | 0.887     | +0.000   | PASS |
+| Cost / query (USD) | $0.001264 | +1654.4% | FAIL |   <- larger model + top_k 8, blocked
 ```
 
 ## Architecture
@@ -241,3 +241,16 @@ environment-bound deploy role. The query API uses IAM (SigV4) authorization by d
 ## License
 
 [Apache License 2.0](LICENSE) · Copyright 2026 Sushovan Mandal
+
+## Citation
+
+If you use this repository in your work, please cite:
+
+```bibtex
+@misc{mandal2026evalgaterag,
+  author       = {Sushovan Mandal},
+  title        = {Ordinary CI Is Not Enough for RAG: An Empirical Study of Evaluation Gates for Quality and Cost Regressions},
+  year         = {2026},
+  howpublished = {\url{https://github.com/sushovan-gh/evalgate-rag}}
+}
+```
