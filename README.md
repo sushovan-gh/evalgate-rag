@@ -241,16 +241,3 @@ environment-bound deploy role. The query API uses IAM (SigV4) authorization by d
 ## License
 
 [Apache License 2.0](LICENSE) · Copyright 2026 Sushovan Mandal
-
-## Citation
-
-If you use this repository in your work, please cite:
-
-```bibtex
-@misc{mandal2026evalgaterag,
-  author       = {Sushovan Mandal},
-  title        = {Ordinary CI Is Not Enough for RAG: An Empirical Study of Evaluation Gates for Quality and Cost Regressions},
-  year         = {2026},
-  howpublished = {\url{https://github.com/sushovan-gh/evalgate-rag}}
-}
-```
